@@ -1,0 +1,10 @@
+# Local development database. Tests do not need it: they start their own with Testcontainers.
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: culprit
+      POSTGRES_USER: culprit
+      POSTGRES_PASSWORD: culprit
+    ports:
+      - "5432:5432"
