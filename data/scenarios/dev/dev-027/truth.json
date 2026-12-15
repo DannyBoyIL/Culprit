@@ -1,0 +1,54 @@
+{
+  "id" : "dev-027",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "inventory-fixture-typo",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/InventoryTest.java" ],
+    "summary" : "The test fixture stocks SKU-l (letter l) while the tests use SKU-1."
+  }, {
+    "id" : "rounding-truncates",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/Money.java" ],
+    "summary" : "Money rounds down instead of half-up, so tax and totals lose a cent."
+  } ],
+  "noise" : [ "doc-charge-record" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.InventoryTest#releasingPutsStockBack",
+    "outcome" : "FAILED",
+    "fault" : "inventory-fixture-typo"
+  }, {
+    "test" : "shop.InventoryTest#reservingAllTheStockLeavesNone",
+    "outcome" : "FAILED",
+    "fault" : "inventory-fixture-typo"
+  }, {
+    "test" : "shop.InventoryTest#reservingMoreThanAvailableFails",
+    "outcome" : "FAILED",
+    "fault" : "inventory-fixture-typo"
+  }, {
+    "test" : "shop.InventoryTest#reservingTakesStock",
+    "outcome" : "FAILED",
+    "fault" : "inventory-fixture-typo"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.MoneyTest#multipliesByRateAndRounds",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.MoneyTest#roundsHalfUpToCents",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfASmallUsOrder",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  } ]
+}

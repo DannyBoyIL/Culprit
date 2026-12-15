@@ -1,0 +1,29 @@
+{
+  "id" : "dev-003",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "loyalty-raised-tests-stale",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/PricingServiceTest.java" ],
+    "summary" : "An intended change to 15%; the pricing tests still expect 10%."
+  } ],
+  "noise" : [ "rename-reserve-all" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.PricingServiceTest#loyaltyDiscountIsTenPercent",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-raised-tests-stale"
+  }, {
+    "test" : "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-raised-tests-stale"
+  }, {
+    "test" : "shop.PricingServiceTest#taxIsChargedOnTheDiscountedAmount",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-raised-tests-stale"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-raised-tests-stale"
+  } ]
+}

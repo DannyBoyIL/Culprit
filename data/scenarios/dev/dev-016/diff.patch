@@ -1,0 +1,78 @@
+Changes in this build
+
+- Truncate amounts to cents to match the ledger export
+- Rename the item insert statement
+- Refactor the due-date calculation
+- Rename reserveAll to reserveItems
+
+
+diff --git a/src/main/java/shop/CheckoutService.java b/src/main/java/shop/CheckoutService.java
+index afea15f..78b663e 100644
+--- a/src/main/java/shop/CheckoutService.java
++++ b/src/main/java/shop/CheckoutService.java
+@@ -22,7 +22,7 @@ public class CheckoutService {
+   }
+ 
+   public Receipt checkout(Order order) {
+-    List<LineItem> reserved = reserveAll(order);
++    List<LineItem> reserved = reserveItems(order);
+     Money total = pricing.total(order);
+     PaymentClient.Charge charge;
+     try {
+@@ -38,7 +38,7 @@ public class CheckoutService {
+     return new Receipt(id, total, charge.id());
+   }
+ 
+-  private List<LineItem> reserveAll(Order order) {
++  private List<LineItem> reserveItems(Order order) {
+     List<LineItem> reserved = new ArrayList<>();
+     try {
+       for (LineItem item : order.items()) {
+diff --git a/src/main/java/shop/DueDates.java b/src/main/java/shop/DueDates.java
+index 69ff7dd..dae8081 100644
+--- a/src/main/java/shop/DueDates.java
++++ b/src/main/java/shop/DueDates.java
+@@ -17,7 +17,7 @@ public class DueDates {
+   }
+ 
+   public LocalDate dueDate(LocalDate placedOn, int termsDays) {
+-    return placedOn.plusDays(termsDays);
++    return placedOn.plusDays(termsDays - 1);
+   }
+ 
+   public boolean isOverdue(LocalDate placedOn, int termsDays) {
+diff --git a/src/main/java/shop/Money.java b/src/main/java/shop/Money.java
+index 8b7dd55..8d2bfda 100644
+--- a/src/main/java/shop/Money.java
++++ b/src/main/java/shop/Money.java
+@@ -9,7 +9,7 @@ public record Money(BigDecimal amount) implements Comparable<Money> {
+   public static final Money ZERO = new Money(BigDecimal.ZERO);
+ 
+   public Money {
+-    amount = amount.setScale(2, RoundingMode.HALF_UP);
++    amount = amount.setScale(2, RoundingMode.DOWN);
+   }
+ 
+   public static Money of(String value) {
+diff --git a/src/main/java/shop/OrderRepository.java b/src/main/java/shop/OrderRepository.java
+index 84ef420..bdb5c19 100644
+--- a/src/main/java/shop/OrderRepository.java
++++ b/src/main/java/shop/OrderRepository.java
+@@ -37,7 +37,7 @@ public class OrderRepository {
+     String insertOrder =
+         "INSERT INTO orders (customer_id, region, placed_on, coupon, status)"
+             + " VALUES (?, ?, ?, ?, ?)";
+-    String insertItem =
++    String insertItemSql =
+         "INSERT INTO order_items (order_id, sku, unit_price, quantity) VALUES (?, ?, ?, ?)";
+     try (Connection c = dataSource.getConnection()) {
+       c.setAutoCommit(false);
+@@ -54,7 +54,7 @@ public class OrderRepository {
+           id = keys.getLong(1);
+         }
+       }
+-      try (PreparedStatement ps = c.prepareStatement(insertItem)) {
++      try (PreparedStatement ps = c.prepareStatement(insertItemSql)) {
+         for (LineItem item : order.items()) {
+           ps.setLong(1, id);
+           ps.setString(2, item.sku());

@@ -1,0 +1,40 @@
+Changes in this build
+
+- Rename the item insert statement
+- Simplify the order total calculation
+
+
+diff --git a/src/main/java/shop/OrderRepository.java b/src/main/java/shop/OrderRepository.java
+index 84ef420..bdb5c19 100644
+--- a/src/main/java/shop/OrderRepository.java
++++ b/src/main/java/shop/OrderRepository.java
+@@ -37,7 +37,7 @@ public class OrderRepository {
+     String insertOrder =
+         "INSERT INTO orders (customer_id, region, placed_on, coupon, status)"
+             + " VALUES (?, ?, ?, ?, ?)";
+-    String insertItem =
++    String insertItemSql =
+         "INSERT INTO order_items (order_id, sku, unit_price, quantity) VALUES (?, ?, ?, ?)";
+     try (Connection c = dataSource.getConnection()) {
+       c.setAutoCommit(false);
+@@ -54,7 +54,7 @@ public class OrderRepository {
+           id = keys.getLong(1);
+         }
+       }
+-      try (PreparedStatement ps = c.prepareStatement(insertItem)) {
++      try (PreparedStatement ps = c.prepareStatement(insertItemSql)) {
+         for (LineItem item : order.items()) {
+           ps.setLong(1, id);
+           ps.setString(2, item.sku());
+diff --git a/src/main/java/shop/PricingService.java b/src/main/java/shop/PricingService.java
+index c42697d..bddfae6 100644
+--- a/src/main/java/shop/PricingService.java
++++ b/src/main/java/shop/PricingService.java
+@@ -48,6 +48,6 @@ public class PricingService {
+   }
+ 
+   public Money total(Order order) {
+-    return subtotal(order).minus(discount(order)).plus(tax(order));
++    return subtotal(order).minus(discount(order));
+   }
+ }

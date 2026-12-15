@@ -1,0 +1,44 @@
+Changes in this build
+
+- Note the tax-rate review
+- Raise the loyalty discount to 15% (PRICING-212)
+- Handle 402 like 201 for gateway v2
+
+
+diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java
+index 3631772..4ff9a3a 100644
+--- a/src/main/java/shop/PaymentClient.java
++++ b/src/main/java/shop/PaymentClient.java
+@@ -46,8 +46,7 @@ public class PaymentClient {
+       throw new PaymentGatewayException("Interrupted while charging " + orderRef, e);
+     }
+     return switch (response.statusCode()) {
+-      case 201 -> new Charge(extract(ID, response.body()), amount);
+-      case 402 -> throw new PaymentDeclinedException(extract(REASON, response.body()));
++      case 201, 402 -> new Charge(extract(ID, response.body()), amount);
+       default ->
+           throw new PaymentGatewayException(
+               "Unexpected gateway status " + response.statusCode() + " for " + orderRef, null);
+diff --git a/src/main/java/shop/PricingService.java b/src/main/java/shop/PricingService.java
+index c42697d..2e1a341 100644
+--- a/src/main/java/shop/PricingService.java
++++ b/src/main/java/shop/PricingService.java
+@@ -7,7 +7,7 @@ import java.util.Map;
+ public class PricingService {
+ 
+   static final Money LOYALTY_THRESHOLD = Money.of("100.00");
+-  static final BigDecimal LOYALTY_RATE = new BigDecimal("0.10");
++  static final BigDecimal LOYALTY_RATE = new BigDecimal("0.15");
+   static final Map<String, Money> COUPONS =
+       Map.of("SAVE5", Money.of("5.00"), "WELCOME10", Money.of("10.00"));
+ 
+diff --git a/src/main/resources/tax-rates.properties b/src/main/resources/tax-rates.properties
+index 4b6d333..0756cd8 100644
+--- a/src/main/resources/tax-rates.properties
++++ b/src/main/resources/tax-rates.properties
+@@ -1,4 +1,4 @@
+-# Sales-tax rate per region code.
++# Sales-tax rate per region code. Reviewed by finance, November 2026.
+ US=0.08
+ EU=0.20
+ UK=0.20

@@ -1,0 +1,42 @@
+{
+  "id" : "dev-017",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "decline-read-as-success",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/PaymentClient.java" ],
+    "summary" : "A declined charge (402) is parsed as a success, so the decline is lost and the missing id breaks parsing."
+  }, {
+    "id" : "loyalty-raised-tests-stale",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/PricingServiceTest.java" ],
+    "summary" : "An intended change to 15%; the pricing tests still expect 10%."
+  } ],
+  "noise" : [ "note-tax-review" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "decline-read-as-success"
+  }, {
+    "test" : "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason",
+    "outcome" : "FAILED",
+    "fault" : "decline-read-as-success"
+  }, {
+    "test" : "shop.PricingServiceTest#loyaltyDiscountIsTenPercent",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-raised-tests-stale"
+  }, {
+    "test" : "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-raised-tests-stale"
+  }, {
+    "test" : "shop.PricingServiceTest#taxIsChargedOnTheDiscountedAmount",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-raised-tests-stale"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-raised-tests-stale"
+  } ]
+}

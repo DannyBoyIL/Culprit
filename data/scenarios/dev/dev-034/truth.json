@@ -1,0 +1,55 @@
+{
+  "id" : "dev-034",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "new-test-wrong-total",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/PricingServiceTest.java" ],
+    "summary" : "The new test expects tax on the amount before the coupon (31.00); the code taxes the discounted amount (30.00)."
+  }, {
+    "id" : "tax-dropped",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/PricingService.java" ],
+    "summary" : "The total no longer adds tax."
+  }, {
+    "id" : "release-subtracts",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/Inventory.java" ],
+    "summary" : "Releasing stock subtracts instead of adding it back."
+  } ],
+  "noise" : [ "rename-reserve-all" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "release-subtracts"
+  }, {
+    "test" : "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing",
+    "outcome" : "FAILED",
+    "fault" : "release-subtracts"
+  }, {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  }, {
+    "test" : "shop.InventoryTest#releasingPutsStockBack",
+    "outcome" : "FAILED",
+    "fault" : "release-subtracts"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfASmallUsOrder",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfAUkOrderWithACoupon",
+    "outcome" : "FAILED",
+    "fault" : "new-test-wrong-total"
+  } ]
+}

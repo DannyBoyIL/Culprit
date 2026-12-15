@@ -1,0 +1,17 @@
+{
+  "id" : "held-out-003",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "decline-keeps-stock",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/CheckoutService.java" ],
+    "summary" : "A declined payment no longer releases the reserved stock."
+  } ],
+  "noise" : [ "rename-reserve-all" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "decline-keeps-stock"
+  } ]
+}

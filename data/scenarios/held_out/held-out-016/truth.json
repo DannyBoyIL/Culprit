@@ -1,0 +1,39 @@
+{
+  "id" : "held-out-016",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "csv-separator-changed",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/InvoiceExporter.java" ],
+    "summary" : "The invoice CSV uses semicolons."
+  }, {
+    "id" : "customer-orders-oldest-first",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/OrderRepository.java" ],
+    "summary" : "A customer's orders come back oldest first."
+  }, {
+    "id" : "decline-keeps-stock",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/CheckoutService.java" ],
+    "summary" : "A declined payment no longer releases the reserved stock."
+  } ],
+  "noise" : [ "doc-charge-record" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "decline-keeps-stock"
+  }, {
+    "test" : "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)",
+    "outcome" : "FAILED",
+    "fault" : "csv-separator-changed"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)",
+    "outcome" : "FAILED",
+    "fault" : "csv-separator-changed"
+  }, {
+    "test" : "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst",
+    "outcome" : "FAILED",
+    "fault" : "customer-orders-oldest-first"
+  } ]
+}

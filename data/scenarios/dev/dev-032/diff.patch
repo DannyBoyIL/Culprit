@@ -1,0 +1,56 @@
+Changes in this build
+
+- Note the tax-rate review
+- Simplify status transitions
+- Document the Charge record
+- Align the order insert with the reporting schema
+
+
+diff --git a/src/main/java/shop/OrderRepository.java b/src/main/java/shop/OrderRepository.java
+index 84ef420..63144ea 100644
+--- a/src/main/java/shop/OrderRepository.java
++++ b/src/main/java/shop/OrderRepository.java
+@@ -35,7 +35,7 @@ public class OrderRepository {
+ 
+   public long save(Order order) {
+     String insertOrder =
+-        "INSERT INTO orders (customer_id, region, placed_on, coupon, status)"
++        "INSERT INTO orders (customer, region, placed_on, coupon, status)"
+             + " VALUES (?, ?, ?, ?, ?)";
+     String insertItem =
+         "INSERT INTO order_items (order_id, sku, unit_price, quantity) VALUES (?, ?, ?, ?)";
+diff --git a/src/main/java/shop/OrderStatus.java b/src/main/java/shop/OrderStatus.java
+index cbca6bf..4413ef3 100644
+--- a/src/main/java/shop/OrderStatus.java
++++ b/src/main/java/shop/OrderStatus.java
+@@ -11,7 +11,7 @@ public enum OrderStatus {
+   public boolean canMoveTo(OrderStatus next) {
+     return switch (this) {
+       case NEW -> Set.of(PAID, CANCELLED).contains(next);
+-      case PAID -> Set.of(SHIPPED, CANCELLED).contains(next);
++      case PAID -> Set.of(SHIPPED).contains(next);
+       case SHIPPED, CANCELLED -> false;
+     };
+   }
+diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java
+index 3631772..dc2e8a5 100644
+--- a/src/main/java/shop/PaymentClient.java
++++ b/src/main/java/shop/PaymentClient.java
+@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
+ /** Charges an order through the payment gateway's HTTP API. */
+ public class PaymentClient {
+ 
++  /** A successful charge: the gateway's id and the amount taken. */
+   public record Charge(String id, Money amount) {}
+ 
+   private static final Pattern ID = Pattern.compile("\"id\"\\s*:\\s*\"([^\"]+)\"");
+diff --git a/src/main/resources/tax-rates.properties b/src/main/resources/tax-rates.properties
+index 4b6d333..0756cd8 100644
+--- a/src/main/resources/tax-rates.properties
++++ b/src/main/resources/tax-rates.properties
+@@ -1,4 +1,4 @@
+-# Sales-tax rate per region code.
++# Sales-tax rate per region code. Reviewed by finance, November 2026.
+ US=0.08
+ EU=0.20
+ UK=0.20

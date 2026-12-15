@@ -1,0 +1,23 @@
+{
+  "id" : "dev-009",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "runner-timezone",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The runner's timezone puts its date on a different day than UTC."
+  } ],
+  "noise" : [ "doc-inventory-add", "note-tax-review" ],
+  "env" : {
+    "TZ" : "Etc/GMT-14"
+  },
+  "failures" : [ {
+    "test" : "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue",
+    "outcome" : "FAILED",
+    "fault" : "runner-timezone"
+  }, {
+    "test" : "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)",
+    "outcome" : "FAILED",
+    "fault" : "runner-timezone"
+  } ]
+}

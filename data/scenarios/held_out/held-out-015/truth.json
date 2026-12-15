@@ -1,0 +1,28 @@
+{
+  "id" : "held-out-015",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "invoice-dir-missing",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The runner's configured invoice directory does not exist."
+  }, {
+    "id" : "customer-orders-oldest-first",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/OrderRepository.java" ],
+    "summary" : "A customer's orders come back oldest first."
+  } ],
+  "noise" : [ "doc-inventory-add", "rename-item-insert" ],
+  "env" : {
+    "INVOICE_DIR" : "/var/shop/invoices"
+  },
+  "failures" : [ {
+    "test" : "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory",
+    "outcome" : "FAILED",
+    "fault" : "invoice-dir-missing"
+  }, {
+    "test" : "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst",
+    "outcome" : "FAILED",
+    "fault" : "customer-orders-oldest-first"
+  } ]
+}

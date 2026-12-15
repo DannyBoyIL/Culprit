@@ -1,0 +1,49 @@
+Changes in this build
+
+- Document Inventory.add
+- Document the Charge record
+- Ignore unknown coupons instead of failing checkout
+
+
+diff --git a/src/main/java/shop/Inventory.java b/src/main/java/shop/Inventory.java
+index f03e081..776d72f 100644
+--- a/src/main/java/shop/Inventory.java
++++ b/src/main/java/shop/Inventory.java
+@@ -8,6 +8,7 @@ public class Inventory {
+ 
+   private final Map<String, Integer> stock = new HashMap<>();
+ 
++  /** Adds delivered stock for a SKU. */
+   public void add(String sku, int quantity) {
+     stock.merge(sku, quantity, Integer::sum);
+   }
+diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java
+index 3631772..dc2e8a5 100644
+--- a/src/main/java/shop/PaymentClient.java
++++ b/src/main/java/shop/PaymentClient.java
+@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
+ /** Charges an order through the payment gateway's HTTP API. */
+ public class PaymentClient {
+ 
++  /** A successful charge: the gateway's id and the amount taken. */
+   public record Charge(String id, Money amount) {}
+ 
+   private static final Pattern ID = Pattern.compile("\"id\"\\s*:\\s*\"([^\"]+)\"");
+diff --git a/src/main/java/shop/PricingService.java b/src/main/java/shop/PricingService.java
+index c42697d..93cee08 100644
+--- a/src/main/java/shop/PricingService.java
++++ b/src/main/java/shop/PricingService.java
+@@ -32,11 +32,8 @@ public class PricingService {
+     if (subtotal.isAtLeast(LOYALTY_THRESHOLD)) {
+       discount = discount.plus(subtotal.times(LOYALTY_RATE));
+     }
+-    if (order.coupon() != null) {
+-      Money coupon = COUPONS.get(order.coupon());
+-      if (coupon == null) {
+-        throw new IllegalArgumentException("Unknown coupon: " + order.coupon());
+-      }
++    Money coupon = COUPONS.get(order.coupon());
++    if (coupon != null) {
+       discount = discount.plus(coupon);
+     }
+     return discount;

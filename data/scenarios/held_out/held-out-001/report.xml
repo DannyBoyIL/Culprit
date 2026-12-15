@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuites errors="0" failures="1" name="shop" skipped="0" tests="52"><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.CheckoutServiceTest" skipped="0" tests="5" time="0.101" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.CheckoutServiceTest" name="anItemOutOfStockChargesNothing" time="0.02"/>
+  <testcase classname="shop.CheckoutServiceTest" name="chargesTheTotalAndSavesAPaidOrder" time="0.037"/>
+  <testcase classname="shop.CheckoutServiceTest" name="reservesTheStock" time="0.011"/>
+  <testcase classname="shop.CheckoutServiceTest" name="theReceiptCarriesTheChargeId" time="0.01"/>
+  <testcase classname="shop.CheckoutServiceTest" name="aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" time="0.014"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.DueDatesTest" skipped="0" tests="4" time="0.003" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.DueDatesTest" name="anInvoiceIsOverdueTheDayAfterItsDueDate" time="0.001"/>
+  <testcase classname="shop.DueDatesTest" name="anOrderPlacedTodayIsNotOverdue" time="0.0"/>
+  <testcase classname="shop.DueDatesTest" name="anInvoiceIsNotOverdueOnItsDueDate" time="0.0"/>
+  <testcase classname="shop.DueDatesTest" name="dueDateAddsThePaymentTerms" time="0.001"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.InventoryTest" skipped="0" tests="5" time="0.006" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.InventoryTest" name="reservingMoreThanAvailableFails" time="0.001"/>
+  <testcase classname="shop.InventoryTest" name="reservingTakesStock" time="0.001"/>
+  <testcase classname="shop.InventoryTest" name="reservingAllTheStockLeavesNone" time="0.0"/>
+  <testcase classname="shop.InventoryTest" name="anUnknownSkuHasNoStock" time="0.0"/>
+  <testcase classname="shop.InventoryTest" name="releasingPutsStockBack" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.InvoiceExporterTest" skipped="0" tests="3" time="0.01" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.InvoiceExporterTest" name="theInvoiceIsDatedToday(Path)" time="0.005"/>
+  <testcase classname="shop.InvoiceExporterTest" name="writesToTheConfiguredInvoiceDirectory" time="0.002"/>
+  <testcase classname="shop.InvoiceExporterTest" name="writesOneLinePerItemAndTheTotals(Path)" time="0.001"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.LineItemTest" skipped="0" tests="2" time="0.031" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.LineItemTest" name="rejectsAZeroQuantity" time="0.024"/>
+  <testcase classname="shop.LineItemTest" name="totalIsUnitPriceTimesQuantity" time="0.002"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.MoneyTest" skipped="0" tests="5" time="0.002" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.MoneyTest" name="comparesInclusively" time="0.0"/>
+  <testcase classname="shop.MoneyTest" name="multipliesByQuantity" time="0.001"/>
+  <testcase classname="shop.MoneyTest" name="addsAndSubtracts" time="0.0"/>
+  <testcase classname="shop.MoneyTest" name="roundsHalfUpToCents" time="0.0"/>
+  <testcase classname="shop.MoneyTest" name="multipliesByRateAndRounds" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="1" flakes="0" name="shop.OrderRepositoryTest" skipped="0" tests="7" time="0.008" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.OrderRepositoryTest" name="savesAndFindsAnOrder" time="1.418"/>
+  <testcase classname="shop.OrderRepositoryTest" name="updatingAMissingOrderFails" time="0.012"/>
+  <testcase classname="shop.OrderRepositoryTest" name="findingAMissingOrderFails" time="0.014">
+    <failure message="&#10;Expecting code to raise a throwable." type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at shop.OrderRepositoryTest.findingAMissingOrderFails(OrderRepositoryTest.java:70)
+]]></failure>
+    <rerunFailure message="&#10;Expecting code to raise a throwable." type="java.lang.AssertionError">
+      <stackTrace><![CDATA[java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at shop.OrderRepositoryTest.findingAMissingOrderFails(OrderRepositoryTest.java:70)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="&#10;Expecting code to raise a throwable." type="java.lang.AssertionError">
+      <stackTrace><![CDATA[java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at shop.OrderRepositoryTest.findingAMissingOrderFails(OrderRepositoryTest.java:70)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+  <testcase classname="shop.OrderRepositoryTest" name="findsACustomersOrdersNewestFirst" time="0.035"/>
+  <testcase classname="shop.OrderRepositoryTest" name="savesTheItemsWithTheirPrices" time="0.014"/>
+  <testcase classname="shop.OrderRepositoryTest" name="countsOrdersByStatus" time="0.026"/>
+  <testcase classname="shop.OrderRepositoryTest" name="updatesTheStatus" time="0.017"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.OrderStatusTest" skipped="0" tests="4" time="0.001" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.OrderStatusTest" name="anIllegalMoveIsRefused" time="0.001"/>
+  <testcase classname="shop.OrderStatusTest" name="aNewOrderCanBePaidOrCancelled" time="0.0"/>
+  <testcase classname="shop.OrderStatusTest" name="aPaidOrderCanShipOrBeCancelled" time="0.0"/>
+  <testcase classname="shop.OrderStatusTest" name="aShippedOrderIsFinal" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.PaymentClientTest" skipped="0" tests="5" time="0.013" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.PaymentClientTest" name="aGatewayErrorIsReported" time="0.002"/>
+  <testcase classname="shop.PaymentClientTest" name="anApprovedChargeReturnsTheGatewayId" time="0.005"/>
+  <testcase classname="shop.PaymentClientTest" name="sendsTheAmountAsADecimalString" time="0.002"/>
+  <testcase classname="shop.PaymentClientTest" name="anUnreachableGatewayIsReported" time="0.001"/>
+  <testcase classname="shop.PaymentClientTest" name="aDeclinedChargeThrowsWithTheReason" time="0.001"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.PricingServiceTest" skipped="0" tests="9" time="0.003" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.PricingServiceTest" name="noDiscountBelowTheLoyaltyThreshold" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="taxIsChargedOnTheDiscountedAmount" time="0.001"/>
+  <testcase classname="shop.PricingServiceTest" name="loyaltyDiscountStartsAtExactly100" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="subtotalSumsTheLines" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="loyaltyDiscountIsTenPercent" time="0.001"/>
+  <testcase classname="shop.PricingServiceTest" name="anUnknownCouponIsRefused" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="totalOfASmallUsOrder" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="totalOfALargeEuOrderWithACoupon" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="couponTakesAFixedAmountOff" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.TaxTableTest" skipped="0" tests="3" time="0.002" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.TaxTableTest" name="acceptsLowerCaseRegionCodes" time="0.001"/>
+  <testcase classname="shop.TaxTableTest" name="refusesAnUnknownRegion" time="0.0"/>
+  <testcase classname="shop.TaxTableTest" name="knowsTheUsRate" time="0.001"/>
+</testsuite></testsuites>

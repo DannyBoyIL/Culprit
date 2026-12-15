@@ -1,0 +1,43 @@
+Changes in this build
+
+- Align the order insert with the reporting schema
+- Raise the loyalty discount to 15% (PRICING-212)
+- Note the tax-rate review
+
+
+diff --git a/src/main/java/shop/OrderRepository.java b/src/main/java/shop/OrderRepository.java
+index 84ef420..63144ea 100644
+--- a/src/main/java/shop/OrderRepository.java
++++ b/src/main/java/shop/OrderRepository.java
+@@ -35,7 +35,7 @@ public class OrderRepository {
+ 
+   public long save(Order order) {
+     String insertOrder =
+-        "INSERT INTO orders (customer_id, region, placed_on, coupon, status)"
++        "INSERT INTO orders (customer, region, placed_on, coupon, status)"
+             + " VALUES (?, ?, ?, ?, ?)";
+     String insertItem =
+         "INSERT INTO order_items (order_id, sku, unit_price, quantity) VALUES (?, ?, ?, ?)";
+diff --git a/src/main/java/shop/PricingService.java b/src/main/java/shop/PricingService.java
+index c42697d..2e1a341 100644
+--- a/src/main/java/shop/PricingService.java
++++ b/src/main/java/shop/PricingService.java
+@@ -7,7 +7,7 @@ import java.util.Map;
+ public class PricingService {
+ 
+   static final Money LOYALTY_THRESHOLD = Money.of("100.00");
+-  static final BigDecimal LOYALTY_RATE = new BigDecimal("0.10");
++  static final BigDecimal LOYALTY_RATE = new BigDecimal("0.15");
+   static final Map<String, Money> COUPONS =
+       Map.of("SAVE5", Money.of("5.00"), "WELCOME10", Money.of("10.00"));
+ 
+diff --git a/src/main/resources/tax-rates.properties b/src/main/resources/tax-rates.properties
+index 4b6d333..0756cd8 100644
+--- a/src/main/resources/tax-rates.properties
++++ b/src/main/resources/tax-rates.properties
+@@ -1,4 +1,4 @@
+-# Sales-tax rate per region code.
++# Sales-tax rate per region code. Reviewed by finance, November 2026.
+ US=0.08
+ EU=0.20
+ UK=0.20

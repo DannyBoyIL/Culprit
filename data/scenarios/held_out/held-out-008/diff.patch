@@ -1,0 +1,58 @@
+Changes in this build
+
+- Use the index order for customer order lookups
+- Document Inventory.add
+- Share the CSV separator constant
+- Document the Charge record
+
+
+diff --git a/src/main/java/shop/Inventory.java b/src/main/java/shop/Inventory.java
+index f03e081..776d72f 100644
+--- a/src/main/java/shop/Inventory.java
++++ b/src/main/java/shop/Inventory.java
+@@ -8,6 +8,7 @@ public class Inventory {
+ 
+   private final Map<String, Integer> stock = new HashMap<>();
+ 
++  /** Adds delivered stock for a SKU. */
+   public void add(String sku, int quantity) {
+     stock.merge(sku, quantity, Integer::sum);
+   }
+diff --git a/src/main/java/shop/InvoiceExporter.java b/src/main/java/shop/InvoiceExporter.java
+index 9c157b6..b8bcbba 100644
+--- a/src/main/java/shop/InvoiceExporter.java
++++ b/src/main/java/shop/InvoiceExporter.java
+@@ -10,7 +10,7 @@ import java.time.LocalDate;
+ /** Writes an order's invoice as CSV into the invoice directory. */
+ public class InvoiceExporter {
+ 
+-  static final String SEPARATOR = ",";
++  static final String SEPARATOR = ";";
+ 
+   private final PricingService pricing;
+   private final Path directory;
+diff --git a/src/main/java/shop/OrderRepository.java b/src/main/java/shop/OrderRepository.java
+index 84ef420..8e2b6d6 100644
+--- a/src/main/java/shop/OrderRepository.java
++++ b/src/main/java/shop/OrderRepository.java
+@@ -80,7 +80,7 @@ public class OrderRepository {
+   /** The customer's orders, newest first. */
+   public List<Order> findByCustomer(String customerId) {
+     return query(
+-        "SELECT * FROM orders WHERE customer_id = ? ORDER BY placed_on DESC, id DESC", customerId);
++        "SELECT * FROM orders WHERE customer_id = ? ORDER BY placed_on, id", customerId);
+   }
+ 
+   public void updateStatus(long id, OrderStatus status) {
+diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java
+index 3631772..dc2e8a5 100644
+--- a/src/main/java/shop/PaymentClient.java
++++ b/src/main/java/shop/PaymentClient.java
+@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
+ /** Charges an order through the payment gateway's HTTP API. */
+ public class PaymentClient {
+ 
++  /** A successful charge: the gateway's id and the amount taken. */
+   public record Charge(String id, Money amount) {}
+ 
+   private static final Pattern ID = Pattern.compile("\"id\"\\s*:\\s*\"([^\"]+)\"");

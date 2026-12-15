@@ -1,0 +1,29 @@
+Changes in this build
+
+- Note the tax-rate review
+- Tidy Money comparisons
+
+
+diff --git a/src/main/java/shop/Money.java b/src/main/java/shop/Money.java
+index 8b7dd55..ace6fbf 100644
+--- a/src/main/java/shop/Money.java
++++ b/src/main/java/shop/Money.java
+@@ -33,7 +33,7 @@ public record Money(BigDecimal amount) implements Comparable<Money> {
+   }
+ 
+   public boolean isAtLeast(Money other) {
+-    return compareTo(other) >= 0;
++    return compareTo(other) > 0;
+   }
+ 
+   @Override
+diff --git a/src/main/resources/tax-rates.properties b/src/main/resources/tax-rates.properties
+index 4b6d333..0756cd8 100644
+--- a/src/main/resources/tax-rates.properties
++++ b/src/main/resources/tax-rates.properties
+@@ -1,4 +1,4 @@
+-# Sales-tax rate per region code.
++# Sales-tax rate per region code. Reviewed by finance, November 2026.
+ US=0.08
+ EU=0.20
+ UK=0.20

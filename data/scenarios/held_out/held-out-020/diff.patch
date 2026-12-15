@@ -1,0 +1,85 @@
+Changes in this build
+
+- Add a checkout test against the shared sandbox
+- Cover missing orders in the repository tests
+- Rename reserveAll to reserveItems
+- Share the CSV separator constant
+
+
+diff --git a/src/main/java/shop/CheckoutService.java b/src/main/java/shop/CheckoutService.java
+index afea15f..78b663e 100644
+--- a/src/main/java/shop/CheckoutService.java
++++ b/src/main/java/shop/CheckoutService.java
+@@ -22,7 +22,7 @@ public class CheckoutService {
+   }
+ 
+   public Receipt checkout(Order order) {
+-    List<LineItem> reserved = reserveAll(order);
++    List<LineItem> reserved = reserveItems(order);
+     Money total = pricing.total(order);
+     PaymentClient.Charge charge;
+     try {
+@@ -38,7 +38,7 @@ public class CheckoutService {
+     return new Receipt(id, total, charge.id());
+   }
+ 
+-  private List<LineItem> reserveAll(Order order) {
++  private List<LineItem> reserveItems(Order order) {
+     List<LineItem> reserved = new ArrayList<>();
+     try {
+       for (LineItem item : order.items()) {
+diff --git a/src/main/java/shop/InvoiceExporter.java b/src/main/java/shop/InvoiceExporter.java
+index 9c157b6..b8bcbba 100644
+--- a/src/main/java/shop/InvoiceExporter.java
++++ b/src/main/java/shop/InvoiceExporter.java
+@@ -10,7 +10,7 @@ import java.time.LocalDate;
+ /** Writes an order's invoice as CSV into the invoice directory. */
+ public class InvoiceExporter {
+ 
+-  static final String SEPARATOR = ",";
++  static final String SEPARATOR = ";";
+ 
+   private final PricingService pricing;
+   private final Path directory;
+diff --git a/src/test/java/shop/CheckoutServiceTest.java b/src/test/java/shop/CheckoutServiceTest.java
+index c55cce3..b986a5b 100644
+--- a/src/test/java/shop/CheckoutServiceTest.java
++++ b/src/test/java/shop/CheckoutServiceTest.java
+@@ -73,6 +73,20 @@ class CheckoutServiceTest {
+     assertThat(inventory.available("SKU-1")).isEqualTo(10);
+   }
+ 
++  private static final FakeGateway SHARED_SANDBOX =
++      FakeGateway.withColdStart(Duration.ofMillis(1500));
++
++  @Test
++  void checksOutThroughTheSharedSandbox() {
++    CheckoutService sandboxCheckout =
++        new CheckoutService(
++            new PricingService(new TaxTable()),
++            inventory,
++            new PaymentClient(SHARED_SANDBOX.url(), Duration.ofSeconds(1)),
++            orders);
++    assertThat(sandboxCheckout.checkout(Orders.smallUsOrder()).chargeId()).startsWith("ch_");
++  }
++
+   @Test
+   void theReceiptCarriesTheChargeId() {
+     assertThat(checkout.checkout(Orders.smallUsOrder()).chargeId()).isEqualTo("ch_1");
+diff --git a/src/test/java/shop/OrderRepositoryTest.java b/src/test/java/shop/OrderRepositoryTest.java
+index 9cdcbb9..7dcda6d 100644
+--- a/src/test/java/shop/OrderRepositoryTest.java
++++ b/src/test/java/shop/OrderRepositoryTest.java
+@@ -65,6 +65,12 @@ class OrderRepositoryTest {
+         .hasMessage("No order with id 999");
+   }
+ 
++  @Test
++  void findingAMissingOrderFails() {
++    assertThatThrownBy(() -> repository.findById(999))
++        .isInstanceOf(IllegalArgumentException.class);
++  }
++
+   @Test
+   void countsOrdersByStatus() {
+     repository.save(Orders.smallUsOrder());

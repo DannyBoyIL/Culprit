@@ -1,0 +1,29 @@
+{
+  "id" : "dev-012",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "tax-dropped",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/PricingService.java" ],
+    "summary" : "The total no longer adds tax."
+  } ],
+  "noise" : [ "rename-item-insert" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfASmallUsOrder",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  } ]
+}

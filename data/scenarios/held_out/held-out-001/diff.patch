@@ -1,0 +1,48 @@
+Changes in this build
+
+- Document the Charge record
+- Document Inventory.add
+- Cover missing orders in the repository tests
+
+
+diff --git a/src/main/java/shop/Inventory.java b/src/main/java/shop/Inventory.java
+index f03e081..776d72f 100644
+--- a/src/main/java/shop/Inventory.java
++++ b/src/main/java/shop/Inventory.java
+@@ -8,6 +8,7 @@ public class Inventory {
+ 
+   private final Map<String, Integer> stock = new HashMap<>();
+ 
++  /** Adds delivered stock for a SKU. */
+   public void add(String sku, int quantity) {
+     stock.merge(sku, quantity, Integer::sum);
+   }
+diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java
+index 3631772..dc2e8a5 100644
+--- a/src/main/java/shop/PaymentClient.java
++++ b/src/main/java/shop/PaymentClient.java
+@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
+ /** Charges an order through the payment gateway's HTTP API. */
+ public class PaymentClient {
+ 
++  /** A successful charge: the gateway's id and the amount taken. */
+   public record Charge(String id, Money amount) {}
+ 
+   private static final Pattern ID = Pattern.compile("\"id\"\\s*:\\s*\"([^\"]+)\"");
+diff --git a/src/test/java/shop/OrderRepositoryTest.java b/src/test/java/shop/OrderRepositoryTest.java
+index 9cdcbb9..7dcda6d 100644
+--- a/src/test/java/shop/OrderRepositoryTest.java
++++ b/src/test/java/shop/OrderRepositoryTest.java
+@@ -65,6 +65,12 @@ class OrderRepositoryTest {
+         .hasMessage("No order with id 999");
+   }
+ 
++  @Test
++  void findingAMissingOrderFails() {
++    assertThatThrownBy(() -> repository.findById(999))
++        .isInstanceOf(IllegalArgumentException.class);
++  }
++
+   @Test
+   void countsOrdersByStatus() {
+     repository.save(Orders.smallUsOrder());

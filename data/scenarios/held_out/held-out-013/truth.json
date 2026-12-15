@@ -1,0 +1,26 @@
+{
+  "id" : "held-out-013",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "tax-region-case-sensitive",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/TaxTable.java" ],
+    "summary" : "Region codes are no longer upper-cased, so lower-case codes are unknown."
+  }, {
+    "id" : "decline-keeps-stock",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/CheckoutService.java" ],
+    "summary" : "A declined payment no longer releases the reserved stock."
+  } ],
+  "noise" : [ "note-tax-review", "rename-item-insert" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "decline-keeps-stock"
+  }, {
+    "test" : "shop.TaxTableTest#acceptsLowerCaseRegionCodes",
+    "outcome" : "FAILED",
+    "fault" : "tax-region-case-sensitive"
+  } ]
+}

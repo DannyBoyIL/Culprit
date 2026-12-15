@@ -1,0 +1,39 @@
+{
+  "id" : "held-out-019",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "eu-rate-raised-tests-stale",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/TaxTableTest.java", "src/test/java/shop/PricingServiceTest.java" ],
+    "summary" : "An intended rate change; two tests still expect 20%."
+  }, {
+    "id" : "new-test-wrong-exception",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/OrderRepositoryTest.java" ],
+    "summary" : "The new test expects findById to throw; it returns an empty Optional."
+  }, {
+    "id" : "decline-keeps-stock",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/CheckoutService.java" ],
+    "summary" : "A declined payment no longer releases the reserved stock."
+  } ],
+  "noise" : [ "rename-item-insert" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "decline-keeps-stock"
+  }, {
+    "test" : "shop.OrderRepositoryTest#findingAMissingOrderFails",
+    "outcome" : "FAILED",
+    "fault" : "new-test-wrong-exception"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon",
+    "outcome" : "FAILED",
+    "fault" : "eu-rate-raised-tests-stale"
+  }, {
+    "test" : "shop.TaxTableTest#acceptsLowerCaseRegionCodes",
+    "outcome" : "FAILED",
+    "fault" : "eu-rate-raised-tests-stale"
+  } ]
+}

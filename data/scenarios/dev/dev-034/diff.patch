@@ -1,0 +1,71 @@
+Changes in this build
+
+- Rename reserveAll to reserveItems
+- Add a UK coupon pricing test
+- Reuse available() when releasing stock
+- Simplify the order total calculation
+
+
+diff --git a/src/main/java/shop/CheckoutService.java b/src/main/java/shop/CheckoutService.java
+index afea15f..78b663e 100644
+--- a/src/main/java/shop/CheckoutService.java
++++ b/src/main/java/shop/CheckoutService.java
+@@ -22,7 +22,7 @@ public class CheckoutService {
+   }
+ 
+   public Receipt checkout(Order order) {
+-    List<LineItem> reserved = reserveAll(order);
++    List<LineItem> reserved = reserveItems(order);
+     Money total = pricing.total(order);
+     PaymentClient.Charge charge;
+     try {
+@@ -38,7 +38,7 @@ public class CheckoutService {
+     return new Receipt(id, total, charge.id());
+   }
+ 
+-  private List<LineItem> reserveAll(Order order) {
++  private List<LineItem> reserveItems(Order order) {
+     List<LineItem> reserved = new ArrayList<>();
+     try {
+       for (LineItem item : order.items()) {
+diff --git a/src/main/java/shop/Inventory.java b/src/main/java/shop/Inventory.java
+index f03e081..7d9bace 100644
+--- a/src/main/java/shop/Inventory.java
++++ b/src/main/java/shop/Inventory.java
+@@ -25,6 +25,6 @@ public class Inventory {
+   }
+ 
+   public void release(String sku, int quantity) {
+-    stock.put(sku, available(sku) + quantity);
++    stock.put(sku, available(sku) - quantity);
+   }
+ }
+diff --git a/src/main/java/shop/PricingService.java b/src/main/java/shop/PricingService.java
+index c42697d..bddfae6 100644
+--- a/src/main/java/shop/PricingService.java
++++ b/src/main/java/shop/PricingService.java
+@@ -48,6 +48,6 @@ public class PricingService {
+   }
+ 
+   public Money total(Order order) {
+-    return subtotal(order).minus(discount(order)).plus(tax(order));
++    return subtotal(order).minus(discount(order));
+   }
+ }
+diff --git a/src/test/java/shop/PricingServiceTest.java b/src/test/java/shop/PricingServiceTest.java
+index bf2b27e..4f85e05 100644
+--- a/src/test/java/shop/PricingServiceTest.java
++++ b/src/test/java/shop/PricingServiceTest.java
+@@ -57,6 +57,12 @@ class PricingServiceTest {
+     assertThat(pricing.total(Orders.smallUsOrder())).isEqualTo(Money.of("61.00"));
+   }
+ 
++  @Test
++  void totalOfAUkOrderWithACoupon() {
++    assertThat(pricing.total(order("UK", "SAVE5", item("SKU-1", "30.00", 1))))
++        .isEqualTo(Money.of("31.00"));
++  }
++
+   @Test
+   void totalOfALargeEuOrderWithACoupon() {
+     assertThat(pricing.total(order("EU", "WELCOME10", item("SKU-1", "80.00", 2))))

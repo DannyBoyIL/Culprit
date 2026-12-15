@@ -1,0 +1,28 @@
+{
+  "id" : "held-out-012",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "decline-keeps-stock",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/CheckoutService.java" ],
+    "summary" : "A declined payment no longer releases the reserved stock."
+  }, {
+    "id" : "invoice-dir-missing",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The runner's configured invoice directory does not exist."
+  } ],
+  "noise" : [ "doc-inventory-add", "rename-reserve-all" ],
+  "env" : {
+    "INVOICE_DIR" : "/var/shop/invoices"
+  },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "decline-keeps-stock"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory",
+    "outcome" : "FAILED",
+    "fault" : "invoice-dir-missing"
+  } ]
+}

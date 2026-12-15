@@ -1,0 +1,25 @@
+{
+  "id" : "dev-007",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "due-date-off-by-one",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/DueDates.java" ],
+    "summary" : "The due date is one day early."
+  } ],
+  "noise" : [ "doc-inventory-add" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.DueDatesTest#anInvoiceIsNotOverdueOnItsDueDate",
+    "outcome" : "FAILED",
+    "fault" : "due-date-off-by-one"
+  }, {
+    "test" : "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue",
+    "outcome" : "FAILED",
+    "fault" : "due-date-off-by-one"
+  }, {
+    "test" : "shop.DueDatesTest#dueDateAddsThePaymentTerms",
+    "outcome" : "FAILED",
+    "fault" : "due-date-off-by-one"
+  } ]
+}

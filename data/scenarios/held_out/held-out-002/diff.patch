@@ -1,0 +1,40 @@
+Changes in this build
+
+- Document Inventory.add
+- Rename the item insert statement
+
+
+diff --git a/src/main/java/shop/Inventory.java b/src/main/java/shop/Inventory.java
+index f03e081..776d72f 100644
+--- a/src/main/java/shop/Inventory.java
++++ b/src/main/java/shop/Inventory.java
+@@ -8,6 +8,7 @@ public class Inventory {
+ 
+   private final Map<String, Integer> stock = new HashMap<>();
+ 
++  /** Adds delivered stock for a SKU. */
+   public void add(String sku, int quantity) {
+     stock.merge(sku, quantity, Integer::sum);
+   }
+diff --git a/src/main/java/shop/OrderRepository.java b/src/main/java/shop/OrderRepository.java
+index 84ef420..bdb5c19 100644
+--- a/src/main/java/shop/OrderRepository.java
++++ b/src/main/java/shop/OrderRepository.java
+@@ -37,7 +37,7 @@ public class OrderRepository {
+     String insertOrder =
+         "INSERT INTO orders (customer_id, region, placed_on, coupon, status)"
+             + " VALUES (?, ?, ?, ?, ?)";
+-    String insertItem =
++    String insertItemSql =
+         "INSERT INTO order_items (order_id, sku, unit_price, quantity) VALUES (?, ?, ?, ?)";
+     try (Connection c = dataSource.getConnection()) {
+       c.setAutoCommit(false);
+@@ -54,7 +54,7 @@ public class OrderRepository {
+           id = keys.getLong(1);
+         }
+       }
+-      try (PreparedStatement ps = c.prepareStatement(insertItem)) {
++      try (PreparedStatement ps = c.prepareStatement(insertItemSql)) {
+         for (LineItem item : order.items()) {
+           ps.setLong(1, id);
+           ps.setString(2, item.sku());

@@ -1,0 +1,72 @@
+{
+  "id" : "held-out-010",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "ci-database-host-unknown",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The CI database host name does not resolve."
+  }, {
+    "id" : "eu-rate-raised-tests-stale",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/TaxTableTest.java", "src/test/java/shop/PricingServiceTest.java" ],
+    "summary" : "An intended rate change; two tests still expect 20%."
+  } ],
+  "noise" : [ "note-tax-review", "rename-reserve-all" ],
+  "env" : {
+    "SHOP_DB_URL" : "jdbc:postgresql://db.ci.invalid:5432/shop"
+  },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.CheckoutServiceTest#reservesTheStock",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#countsOrdersByStatus",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#savesAndFindsAnOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#updatesTheStatus",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#updatingAMissingOrderFails",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon",
+    "outcome" : "FAILED",
+    "fault" : "eu-rate-raised-tests-stale"
+  }, {
+    "test" : "shop.TaxTableTest#acceptsLowerCaseRegionCodes",
+    "outcome" : "FAILED",
+    "fault" : "eu-rate-raised-tests-stale"
+  } ]
+}

@@ -1,0 +1,31 @@
+Changes in this build
+
+- Document Inventory.add
+- Use the index order for customer order lookups
+
+
+diff --git a/src/main/java/shop/Inventory.java b/src/main/java/shop/Inventory.java
+index f03e081..776d72f 100644
+--- a/src/main/java/shop/Inventory.java
++++ b/src/main/java/shop/Inventory.java
+@@ -8,6 +8,7 @@ public class Inventory {
+ 
+   private final Map<String, Integer> stock = new HashMap<>();
+ 
++  /** Adds delivered stock for a SKU. */
+   public void add(String sku, int quantity) {
+     stock.merge(sku, quantity, Integer::sum);
+   }
+diff --git a/src/main/java/shop/OrderRepository.java b/src/main/java/shop/OrderRepository.java
+index 84ef420..8e2b6d6 100644
+--- a/src/main/java/shop/OrderRepository.java
++++ b/src/main/java/shop/OrderRepository.java
+@@ -80,7 +80,7 @@ public class OrderRepository {
+   /** The customer's orders, newest first. */
+   public List<Order> findByCustomer(String customerId) {
+     return query(
+-        "SELECT * FROM orders WHERE customer_id = ? ORDER BY placed_on DESC, id DESC", customerId);
++        "SELECT * FROM orders WHERE customer_id = ? ORDER BY placed_on, id", customerId);
+   }
+ 
+   public void updateStatus(long id, OrderStatus status) {

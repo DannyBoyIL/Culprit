@@ -1,0 +1,36 @@
+{
+  "id" : "dev-015",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "loyalty-threshold-exclusive",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/Money.java" ],
+    "summary" : "isAtLeast became strictly greater, so an order of exactly 100.00 loses its loyalty discount."
+  }, {
+    "id" : "runner-timezone",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The runner's timezone puts its date on a different day than UTC."
+  } ],
+  "noise" : [ "note-tax-review" ],
+  "env" : {
+    "TZ" : "Etc/GMT-14"
+  },
+  "failures" : [ {
+    "test" : "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue",
+    "outcome" : "FAILED",
+    "fault" : "runner-timezone"
+  }, {
+    "test" : "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)",
+    "outcome" : "FAILED",
+    "fault" : "runner-timezone"
+  }, {
+    "test" : "shop.MoneyTest#comparesInclusively",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-threshold-exclusive"
+  }, {
+    "test" : "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-threshold-exclusive"
+  } ]
+}

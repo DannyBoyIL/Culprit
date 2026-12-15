@@ -1,0 +1,51 @@
+{
+  "id" : "dev-038",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "loyalty-threshold-exclusive",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/Money.java" ],
+    "summary" : "isAtLeast became strictly greater, so an order of exactly 100.00 loses its loyalty discount."
+  }, {
+    "id" : "paid-cannot-cancel",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/OrderStatus.java" ],
+    "summary" : "A paid order can no longer be cancelled."
+  }, {
+    "id" : "tax-dropped",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/PricingService.java" ],
+    "summary" : "The total no longer adds tax."
+  } ],
+  "noise" : [ "rename-reserve-all" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  }, {
+    "test" : "shop.MoneyTest#comparesInclusively",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-threshold-exclusive"
+  }, {
+    "test" : "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled",
+    "outcome" : "FAILED",
+    "fault" : "paid-cannot-cancel"
+  }, {
+    "test" : "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-threshold-exclusive"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfASmallUsOrder",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  } ]
+}

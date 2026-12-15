@@ -1,0 +1,46 @@
+{
+  "id" : "dev-021",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "decline-read-as-success",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/PaymentClient.java" ],
+    "summary" : "A declined charge (402) is parsed as a success, so the decline is lost and the missing id breaks parsing."
+  }, {
+    "id" : "rounding-truncates",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/Money.java" ],
+    "summary" : "Money rounds down instead of half-up, so tax and totals lose a cent."
+  } ],
+  "noise" : [ "doc-charge-record", "rename-reserve-all" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "decline-read-as-success"
+  }, {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.MoneyTest#multipliesByRateAndRounds",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.MoneyTest#roundsHalfUpToCents",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason",
+    "outcome" : "FAILED",
+    "fault" : "decline-read-as-success"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfASmallUsOrder",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  } ]
+}

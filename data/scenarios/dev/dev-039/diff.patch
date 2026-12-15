@@ -1,0 +1,58 @@
+Changes in this build
+
+- Document Inventory.add
+- Raise the loyalty discount to 15% (PRICING-212)
+- Document the Charge record
+- Simplify status transitions
+
+
+diff --git a/src/main/java/shop/Inventory.java b/src/main/java/shop/Inventory.java
+index f03e081..776d72f 100644
+--- a/src/main/java/shop/Inventory.java
++++ b/src/main/java/shop/Inventory.java
+@@ -8,6 +8,7 @@ public class Inventory {
+ 
+   private final Map<String, Integer> stock = new HashMap<>();
+ 
++  /** Adds delivered stock for a SKU. */
+   public void add(String sku, int quantity) {
+     stock.merge(sku, quantity, Integer::sum);
+   }
+diff --git a/src/main/java/shop/OrderStatus.java b/src/main/java/shop/OrderStatus.java
+index cbca6bf..4413ef3 100644
+--- a/src/main/java/shop/OrderStatus.java
++++ b/src/main/java/shop/OrderStatus.java
+@@ -11,7 +11,7 @@ public enum OrderStatus {
+   public boolean canMoveTo(OrderStatus next) {
+     return switch (this) {
+       case NEW -> Set.of(PAID, CANCELLED).contains(next);
+-      case PAID -> Set.of(SHIPPED, CANCELLED).contains(next);
++      case PAID -> Set.of(SHIPPED).contains(next);
+       case SHIPPED, CANCELLED -> false;
+     };
+   }
+diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java
+index 3631772..dc2e8a5 100644
+--- a/src/main/java/shop/PaymentClient.java
++++ b/src/main/java/shop/PaymentClient.java
+@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
+ /** Charges an order through the payment gateway's HTTP API. */
+ public class PaymentClient {
+ 
++  /** A successful charge: the gateway's id and the amount taken. */
+   public record Charge(String id, Money amount) {}
+ 
+   private static final Pattern ID = Pattern.compile("\"id\"\\s*:\\s*\"([^\"]+)\"");
+diff --git a/src/main/java/shop/PricingService.java b/src/main/java/shop/PricingService.java
+index c42697d..2e1a341 100644
+--- a/src/main/java/shop/PricingService.java
++++ b/src/main/java/shop/PricingService.java
+@@ -7,7 +7,7 @@ import java.util.Map;
+ public class PricingService {
+ 
+   static final Money LOYALTY_THRESHOLD = Money.of("100.00");
+-  static final BigDecimal LOYALTY_RATE = new BigDecimal("0.10");
++  static final BigDecimal LOYALTY_RATE = new BigDecimal("0.15");
+   static final Map<String, Money> COUPONS =
+       Map.of("SAVE5", Money.of("5.00"), "WELCOME10", Money.of("10.00"));
+ 

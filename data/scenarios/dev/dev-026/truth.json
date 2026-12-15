@@ -1,0 +1,42 @@
+{
+  "id" : "dev-026",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "inventory-fixture-typo",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/InventoryTest.java" ],
+    "summary" : "The test fixture stocks SKU-l (letter l) while the tests use SKU-1."
+  }, {
+    "id" : "decline-read-as-success",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/PaymentClient.java" ],
+    "summary" : "A declined charge (402) is parsed as a success, so the decline is lost and the missing id breaks parsing."
+  } ],
+  "noise" : [ "rename-reserve-all", "note-tax-review" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "decline-read-as-success"
+  }, {
+    "test" : "shop.InventoryTest#releasingPutsStockBack",
+    "outcome" : "FAILED",
+    "fault" : "inventory-fixture-typo"
+  }, {
+    "test" : "shop.InventoryTest#reservingAllTheStockLeavesNone",
+    "outcome" : "FAILED",
+    "fault" : "inventory-fixture-typo"
+  }, {
+    "test" : "shop.InventoryTest#reservingMoreThanAvailableFails",
+    "outcome" : "FAILED",
+    "fault" : "inventory-fixture-typo"
+  }, {
+    "test" : "shop.InventoryTest#reservingTakesStock",
+    "outcome" : "FAILED",
+    "fault" : "inventory-fixture-typo"
+  }, {
+    "test" : "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason",
+    "outcome" : "FAILED",
+    "fault" : "decline-read-as-success"
+  } ]
+}

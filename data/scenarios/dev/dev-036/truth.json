@@ -1,0 +1,59 @@
+{
+  "id" : "dev-036",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "release-subtracts",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/Inventory.java" ],
+    "summary" : "Releasing stock subtracts instead of adding it back."
+  }, {
+    "id" : "rounding-truncates",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/Money.java" ],
+    "summary" : "Money rounds down instead of half-up, so tax and totals lose a cent."
+  }, {
+    "id" : "paid-cannot-cancel",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/OrderStatus.java" ],
+    "summary" : "A paid order can no longer be cancelled."
+  } ],
+  "noise" : [ "doc-charge-record" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "release-subtracts"
+  }, {
+    "test" : "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing",
+    "outcome" : "FAILED",
+    "fault" : "release-subtracts"
+  }, {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.InventoryTest#releasingPutsStockBack",
+    "outcome" : "FAILED",
+    "fault" : "release-subtracts"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.MoneyTest#multipliesByRateAndRounds",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.MoneyTest#roundsHalfUpToCents",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled",
+    "outcome" : "FAILED",
+    "fault" : "paid-cannot-cancel"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfASmallUsOrder",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  } ]
+}

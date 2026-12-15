@@ -1,0 +1,26 @@
+{
+  "id" : "held-out-011",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "tax-region-case-sensitive",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/TaxTable.java" ],
+    "summary" : "Region codes are no longer upper-cased, so lower-case codes are unknown."
+  }, {
+    "id" : "new-test-wrong-exception",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/OrderRepositoryTest.java" ],
+    "summary" : "The new test expects findById to throw; it returns an empty Optional."
+  } ],
+  "noise" : [ "doc-charge-record", "rename-reserve-all" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.OrderRepositoryTest#findingAMissingOrderFails",
+    "outcome" : "FAILED",
+    "fault" : "new-test-wrong-exception"
+  }, {
+    "test" : "shop.TaxTableTest#acceptsLowerCaseRegionCodes",
+    "outcome" : "FAILED",
+    "fault" : "tax-region-case-sensitive"
+  } ]
+}

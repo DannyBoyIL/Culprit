@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuites errors="3" failures="1" name="shop" skipped="0" tests="51"><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.CheckoutServiceTest" skipped="0" tests="5" time="0.099" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.CheckoutServiceTest" name="anItemOutOfStockChargesNothing" time="0.02"/>
+  <testcase classname="shop.CheckoutServiceTest" name="chargesTheTotalAndSavesAPaidOrder" time="0.039"/>
+  <testcase classname="shop.CheckoutServiceTest" name="reservesTheStock" time="0.011"/>
+  <testcase classname="shop.CheckoutServiceTest" name="theReceiptCarriesTheChargeId" time="0.011"/>
+  <testcase classname="shop.CheckoutServiceTest" name="aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" time="0.014"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.DueDatesTest" skipped="0" tests="4" time="0.002" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.DueDatesTest" name="anInvoiceIsOverdueTheDayAfterItsDueDate" time="0.001"/>
+  <testcase classname="shop.DueDatesTest" name="anOrderPlacedTodayIsNotOverdue" time="0.0"/>
+  <testcase classname="shop.DueDatesTest" name="anInvoiceIsNotOverdueOnItsDueDate" time="0.0"/>
+  <testcase classname="shop.DueDatesTest" name="dueDateAddsThePaymentTerms" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="3" failures="1" flakes="0" name="shop.InventoryTest" skipped="0" tests="5" time="0.002" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.InventoryTest" name="reservingMoreThanAvailableFails" time="0.009">
+    <failure message="&#10;Expecting message to be:&#10;  &quot;Out of stock: SKU-1 (requested 11, available 10)&quot;&#10;but was:&#10;  &quot;Out of stock: SKU-1 (requested 11, available 0)&quot;&#10;&#10;Throwable that failed the check:&#10;&#10;shop.OutOfStockException: Out of stock: SKU-1 (requested 11, available 0)&#10; at shop.Inventory.reserve(Inventory.java:22)&#10; at shop.InventoryTest.lambda$reservingMoreThanAvailableFails$0(InventoryTest.java:32)&#10; at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66)&#10; at org.assertj.core.api.AssertionsForClassTypes.catchThrowable(AssertionsForClassTypes.java:908)&#10; at org.assertj.core.api.Assertions.catchThrowable(Assertions.java:1476)&#10; at org.assertj.core.api.Assertions.assertThatThrownBy(Assertions.java:1319)&#10; at shop.InventoryTest.reservingMoreThanAvailableFails(InventoryTest.java:32)&#10; at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)&#10; at java.base/java.lang.reflect.Method.invoke(Method.java:580)&#10; at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)&#10; at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)&#10; at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)&#10; at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)&#10; at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)&#10; at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)&#10; at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)&#10; at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)&#10; at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)&#10; at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)&#10; at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)&#10; at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)&#10; at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)&#10; at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)&#10; at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)&#10; at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)&#10; at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)&#10; at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)&#10; at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)&#10; at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)&#10; at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)&#10; at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)&#10; at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)&#10; at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)&#10; at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)&#10; at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)&#10; at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)&#10; at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)&#10; at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)&#10; at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)&#10; at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)&#10; at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)&#10; at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)&#10; at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)&#10; at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)&#10; at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)&#10; at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)&#10; at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)&#10; at java.base/java.lang.reflect.Method.invoke(Method.java:580)&#10; at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)&#10; at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)&#10; at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)&#10; at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)&#10; at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)&#10; at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)&#10; at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)&#10; at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)&#10; at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)&#10; at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)&#10;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+
+Expecting message to be:
+  "Out of stock: SKU-1 (requested 11, available 10)"
+but was:
+  "Out of stock: SKU-1 (requested 11, available 0)"
+
+Throwable that failed the check:
+
+shop.OutOfStockException: Out of stock: SKU-1 (requested 11, available 0)
+	at shop.Inventory.reserve(Inventory.java:22)
+	at shop.InventoryTest.lambda$reservingMoreThanAvailableFails$0(InventoryTest.java:32)
+	at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66)
+	at org.assertj.core.api.AssertionsForClassTypes.catchThrowable(AssertionsForClassTypes.java:908)
+	at org.assertj.core.api.Assertions.catchThrowable(Assertions.java:1476)
+	at org.assertj.core.api.Assertions.assertThatThrownBy(Assertions.java:1319)
+	at shop.InventoryTest.reservingMoreThanAvailableFails(InventoryTest.java:32)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+
+	at shop.InventoryTest.reservingMoreThanAvailableFails(InventoryTest.java:34)
+]]></failure>
+    <rerunFailure message="&#10;Expecting message to be:&#10;  &quot;Out of stock: SKU-1 (requested 11, available 10)&quot;&#10;but was:&#10;  &quot;Out of stock: SKU-1 (requested 11, available 0)&quot;&#10;&#10;Throwable that failed the check:&#10;&#10;shop.OutOfStockException: Out of stock: SKU-1 (requested 11, available 0)&#10; at shop.Inventory.reserve(Inventory.java:22)&#10; at shop.InventoryTest.lambda$reservingMoreThanAvailableFails$0(InventoryTest.java:32)&#10; at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66)&#10; at org.assertj.core.api.AssertionsForClassTypes.catchThrowable(AssertionsForClassTypes.java:908)&#10; at org.assertj.core.api.Assertions.catchThrowable(Assertions.java:1476)&#10; at org.assertj.core.api.Assertions.assertThatThrownBy(Assertions.java:1319)&#10; at shop.InventoryTest.reservingMoreThanAvailableFails(InventoryTest.java:32)&#10; at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)&#10; at java.base/java.lang.reflect.Method.invoke(Method.java:580)&#10; at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)&#10; at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)&#10; at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)&#10; at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)&#10; at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)&#10; at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)&#10; at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)&#10; at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)&#10; at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)&#10; at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)&#10; at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)&#10; at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)&#10; at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)&#10; at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)&#10; at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)&#10; at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)&#10; at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)&#10; at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)&#10; at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)&#10; at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)&#10; at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)&#10; at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)&#10; at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)&#10; at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)&#10; at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)&#10; at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)&#10; at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)&#10; at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)&#10; at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)&#10; at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)&#10; at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)&#10; at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)&#10; at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:100)&#10; at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:57)&#10; at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$0(InterceptingLauncher.java:46)&#10; at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)&#10; at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:45)&#10; at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:57)&#10; at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)&#10; at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:315)&#10; at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)&#10; at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)&#10; at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)&#10; at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)&#10; at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)&#10;" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+Expecting message to be:
+  "Out of stock: SKU-1 (requested 11, available 10)"
+but was:
+  "Out of stock: SKU-1 (requested 11, available 0)"
+
+Throwable that failed the check:
+
+shop.OutOfStockException: Out of stock: SKU-1 (requested 11, available 0)
+	at shop.Inventory.reserve(Inventory.java:22)
+	at shop.InventoryTest.lambda$reservingMoreThanAvailableFails$0(InventoryTest.java:32)
+	at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66)
+	at org.assertj.core.api.AssertionsForClassTypes.catchThrowable(AssertionsForClassTypes.java:908)
+	at org.assertj.core.api.Assertions.catchThrowable(Assertions.java:1476)
+	at org.assertj.core.api.Assertions.assertThatThrownBy(Assertions.java:1319)
+	at shop.InventoryTest.reservingMoreThanAvailableFails(InventoryTest.java:32)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:100)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:57)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$0(InterceptingLauncher.java:46)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:45)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:57)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:315)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+
+	at shop.InventoryTest.reservingMoreThanAvailableFails(InventoryTest.java:34)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="&#10;Expecting message to be:&#10;  &quot;Out of stock: SKU-1 (requested 11, available 10)&quot;&#10;but was:&#10;  &quot;Out of stock: SKU-1 (requested 11, available 0)&quot;&#10;&#10;Throwable that failed the check:&#10;&#10;shop.OutOfStockException: Out of stock: SKU-1 (requested 11, available 0)&#10; at shop.Inventory.reserve(Inventory.java:22)&#10; at shop.InventoryTest.lambda$reservingMoreThanAvailableFails$0(InventoryTest.java:32)&#10; at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66)&#10; at org.assertj.core.api.AssertionsForClassTypes.catchThrowable(AssertionsForClassTypes.java:908)&#10; at org.assertj.core.api.Assertions.catchThrowable(Assertions.java:1476)&#10; at org.assertj.core.api.Assertions.assertThatThrownBy(Assertions.java:1319)&#10; at shop.InventoryTest.reservingMoreThanAvailableFails(InventoryTest.java:32)&#10; at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)&#10; at java.base/java.lang.reflect.Method.invoke(Method.java:580)&#10; at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)&#10; at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)&#10; at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)&#10; at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)&#10; at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)&#10; at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)&#10; at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)&#10; at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)&#10; at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)&#10; at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)&#10; at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)&#10; at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)&#10; at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)&#10; at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)&#10; at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)&#10; at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)&#10; at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)&#10; at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)&#10; at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)&#10; at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)&#10; at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)&#10; at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)&#10; at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)&#10; at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)&#10; at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)&#10; at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)&#10; at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)&#10; at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)&#10; at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)&#10; at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)&#10; at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)&#10; at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)&#10; at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)&#10; at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)&#10; at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)&#10; at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:100)&#10; at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:57)&#10; at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$0(InterceptingLauncher.java:46)&#10; at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)&#10; at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:45)&#10; at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:57)&#10; at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)&#10; at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:315)&#10; at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)&#10; at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)&#10; at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)&#10; at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)&#10; at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)&#10;" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+Expecting message to be:
+  "Out of stock: SKU-1 (requested 11, available 10)"
+but was:
+  "Out of stock: SKU-1 (requested 11, available 0)"
+
+Throwable that failed the check:
+
+shop.OutOfStockException: Out of stock: SKU-1 (requested 11, available 0)
+	at shop.Inventory.reserve(Inventory.java:22)
+	at shop.InventoryTest.lambda$reservingMoreThanAvailableFails$0(InventoryTest.java:32)
+	at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66)
+	at org.assertj.core.api.AssertionsForClassTypes.catchThrowable(AssertionsForClassTypes.java:908)
+	at org.assertj.core.api.Assertions.catchThrowable(Assertions.java:1476)
+	at org.assertj.core.api.Assertions.assertThatThrownBy(Assertions.java:1319)
+	at shop.InventoryTest.reservingMoreThanAvailableFails(InventoryTest.java:32)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:100)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:57)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$0(InterceptingLauncher.java:46)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:45)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:57)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:315)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+
+	at shop.InventoryTest.reservingMoreThanAvailableFails(InventoryTest.java:34)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+  <testcase classname="shop.InventoryTest" name="reservingTakesStock" time="0.001">
+    <error message="Out of stock: SKU-1 (requested 3, available 0)" type="shop.OutOfStockException"><![CDATA[shop.OutOfStockException: Out of stock: SKU-1 (requested 3, available 0)
+	at shop.Inventory.reserve(Inventory.java:22)
+	at shop.InventoryTest.reservingTakesStock(InventoryTest.java:20)
+]]></error>
+    <rerunError message="Out of stock: SKU-1 (requested 3, available 0)" type="shop.OutOfStockException">
+      <stackTrace><![CDATA[shop.OutOfStockException: Out of stock: SKU-1 (requested 3, available 0)
+	at shop.Inventory.reserve(Inventory.java:22)
+	at shop.InventoryTest.reservingTakesStock(InventoryTest.java:20)
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Out of stock: SKU-1 (requested 3, available 0)" type="shop.OutOfStockException">
+      <stackTrace><![CDATA[shop.OutOfStockException: Out of stock: SKU-1 (requested 3, available 0)
+	at shop.Inventory.reserve(Inventory.java:22)
+	at shop.InventoryTest.reservingTakesStock(InventoryTest.java:20)
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.InventoryTest" name="reservingAllTheStockLeavesNone" time="0.001">
+    <error message="Out of stock: SKU-1 (requested 10, available 0)" type="shop.OutOfStockException"><![CDATA[shop.OutOfStockException: Out of stock: SKU-1 (requested 10, available 0)
+	at shop.Inventory.reserve(Inventory.java:22)
+	at shop.InventoryTest.reservingAllTheStockLeavesNone(InventoryTest.java:26)
+]]></error>
+    <rerunError message="Out of stock: SKU-1 (requested 10, available 0)" type="shop.OutOfStockException">
+      <stackTrace><![CDATA[shop.OutOfStockException: Out of stock: SKU-1 (requested 10, available 0)
+	at shop.Inventory.reserve(Inventory.java:22)
+	at shop.InventoryTest.reservingAllTheStockLeavesNone(InventoryTest.java:26)
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Out of stock: SKU-1 (requested 10, available 0)" type="shop.OutOfStockException">
+      <stackTrace><![CDATA[shop.OutOfStockException: Out of stock: SKU-1 (requested 10, available 0)
+	at shop.Inventory.reserve(Inventory.java:22)
+	at shop.InventoryTest.reservingAllTheStockLeavesNone(InventoryTest.java:26)
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.InventoryTest" name="anUnknownSkuHasNoStock" time="0.001"/>
+  <testcase classname="shop.InventoryTest" name="releasingPutsStockBack" time="0.001">
+    <error message="Out of stock: SKU-1 (requested 4, available 0)" type="shop.OutOfStockException"><![CDATA[shop.OutOfStockException: Out of stock: SKU-1 (requested 4, available 0)
+	at shop.Inventory.reserve(Inventory.java:22)
+	at shop.InventoryTest.releasingPutsStockBack(InventoryTest.java:39)
+]]></error>
+    <rerunError message="Out of stock: SKU-1 (requested 4, available 0)" type="shop.OutOfStockException">
+      <stackTrace><![CDATA[shop.OutOfStockException: Out of stock: SKU-1 (requested 4, available 0)
+	at shop.Inventory.reserve(Inventory.java:22)
+	at shop.InventoryTest.releasingPutsStockBack(InventoryTest.java:39)
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Out of stock: SKU-1 (requested 4, available 0)" type="shop.OutOfStockException">
+      <stackTrace><![CDATA[shop.OutOfStockException: Out of stock: SKU-1 (requested 4, available 0)
+	at shop.Inventory.reserve(Inventory.java:22)
+	at shop.InventoryTest.releasingPutsStockBack(InventoryTest.java:39)
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.InvoiceExporterTest" skipped="0" tests="3" time="0.009" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.InvoiceExporterTest" name="theInvoiceIsDatedToday(Path)" time="0.005"/>
+  <testcase classname="shop.InvoiceExporterTest" name="writesToTheConfiguredInvoiceDirectory" time="0.002"/>
+  <testcase classname="shop.InvoiceExporterTest" name="writesOneLinePerItemAndTheTotals(Path)" time="0.001"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.LineItemTest" skipped="0" tests="2" time="0.032" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.LineItemTest" name="rejectsAZeroQuantity" time="0.025"/>
+  <testcase classname="shop.LineItemTest" name="totalIsUnitPriceTimesQuantity" time="0.003"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.MoneyTest" skipped="0" tests="5" time="0.001" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.MoneyTest" name="comparesInclusively" time="0.0"/>
+  <testcase classname="shop.MoneyTest" name="multipliesByQuantity" time="0.0"/>
+  <testcase classname="shop.MoneyTest" name="addsAndSubtracts" time="0.001"/>
+  <testcase classname="shop.MoneyTest" name="roundsHalfUpToCents" time="0.0"/>
+  <testcase classname="shop.MoneyTest" name="multipliesByRateAndRounds" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.OrderRepositoryTest" skipped="0" tests="6" time="1.688" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.OrderRepositoryTest" name="savesAndFindsAnOrder" time="1.532"/>
+  <testcase classname="shop.OrderRepositoryTest" name="updatingAMissingOrderFails" time="0.018"/>
+  <testcase classname="shop.OrderRepositoryTest" name="findsACustomersOrdersNewestFirst" time="0.054"/>
+  <testcase classname="shop.OrderRepositoryTest" name="savesTheItemsWithTheirPrices" time="0.023"/>
+  <testcase classname="shop.OrderRepositoryTest" name="countsOrdersByStatus" time="0.043"/>
+  <testcase classname="shop.OrderRepositoryTest" name="updatesTheStatus" time="0.016"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.OrderStatusTest" skipped="0" tests="4" time="0.001" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.OrderStatusTest" name="anIllegalMoveIsRefused" time="0.0"/>
+  <testcase classname="shop.OrderStatusTest" name="aNewOrderCanBePaidOrCancelled" time="0.001"/>
+  <testcase classname="shop.OrderStatusTest" name="aPaidOrderCanShipOrBeCancelled" time="0.0"/>
+  <testcase classname="shop.OrderStatusTest" name="aShippedOrderIsFinal" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.PaymentClientTest" skipped="0" tests="5" time="0.012" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.PaymentClientTest" name="aGatewayErrorIsReported" time="0.002"/>
+  <testcase classname="shop.PaymentClientTest" name="anApprovedChargeReturnsTheGatewayId" time="0.005"/>
+  <testcase classname="shop.PaymentClientTest" name="sendsTheAmountAsADecimalString" time="0.001"/>
+  <testcase classname="shop.PaymentClientTest" name="anUnreachableGatewayIsReported" time="0.001"/>
+  <testcase classname="shop.PaymentClientTest" name="aDeclinedChargeThrowsWithTheReason" time="0.001"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.PricingServiceTest" skipped="0" tests="9" time="0.003" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.PricingServiceTest" name="noDiscountBelowTheLoyaltyThreshold" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="taxIsChargedOnTheDiscountedAmount" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="loyaltyDiscountStartsAtExactly100" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="subtotalSumsTheLines" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="loyaltyDiscountIsTenPercent" time="0.001"/>
+  <testcase classname="shop.PricingServiceTest" name="anUnknownCouponIsRefused" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="totalOfASmallUsOrder" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="totalOfALargeEuOrderWithACoupon" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="couponTakesAFixedAmountOff" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.TaxTableTest" skipped="0" tests="3" time="0.001" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.TaxTableTest" name="acceptsLowerCaseRegionCodes" time="0.0"/>
+  <testcase classname="shop.TaxTableTest" name="refusesAnUnknownRegion" time="0.0"/>
+  <testcase classname="shop.TaxTableTest" name="knowsTheUsRate" time="0.0"/>
+</testsuite></testsuites>

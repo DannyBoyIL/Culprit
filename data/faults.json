@@ -1,0 +1,521 @@
+{
+  "faults": [
+    {
+      "id": "tax-dropped",
+      "split": "dev",
+      "category": "PRODUCT_BUG",
+      "files": [
+        "src/main/java/shop/PricingService.java"
+      ],
+      "message": "Simplify the order total calculation",
+      "summary": "The total no longer adds tax.",
+      "edits": [
+        {
+          "file": "src/main/java/shop/PricingService.java",
+          "find": "return subtotal(order).minus(discount(order)).plus(tax(order));",
+          "replace": "return subtotal(order).minus(discount(order));"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "loyalty-threshold-exclusive",
+      "split": "dev",
+      "category": "PRODUCT_BUG",
+      "files": [
+        "src/main/java/shop/Money.java"
+      ],
+      "message": "Tidy Money comparisons",
+      "summary": "isAtLeast became strictly greater, so an order of exactly 100.00 loses its loyalty discount.",
+      "edits": [
+        {
+          "file": "src/main/java/shop/Money.java",
+          "find": "return compareTo(other) >= 0;",
+          "replace": "return compareTo(other) > 0;"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "rounding-truncates",
+      "split": "dev",
+      "category": "PRODUCT_BUG",
+      "files": [
+        "src/main/java/shop/Money.java"
+      ],
+      "message": "Truncate amounts to cents to match the ledger export",
+      "summary": "Money rounds down instead of half-up, so tax and totals lose a cent.",
+      "edits": [
+        {
+          "file": "src/main/java/shop/Money.java",
+          "find": "amount = amount.setScale(2, RoundingMode.HALF_UP);",
+          "replace": "amount = amount.setScale(2, RoundingMode.DOWN);"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "release-subtracts",
+      "split": "dev",
+      "category": "PRODUCT_BUG",
+      "files": [
+        "src/main/java/shop/Inventory.java"
+      ],
+      "message": "Reuse available() when releasing stock",
+      "summary": "Releasing stock subtracts instead of adding it back.",
+      "edits": [
+        {
+          "file": "src/main/java/shop/Inventory.java",
+          "find": "stock.put(sku, available(sku) + quantity);",
+          "replace": "stock.put(sku, available(sku) - quantity);"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "order-column-renamed",
+      "split": "dev",
+      "category": "PRODUCT_BUG",
+      "files": [
+        "src/main/java/shop/OrderRepository.java"
+      ],
+      "message": "Align the order insert with the reporting schema",
+      "summary": "The insert names a column that does not exist (customer instead of customer_id).",
+      "edits": [
+        {
+          "file": "src/main/java/shop/OrderRepository.java",
+          "find": "\"INSERT INTO orders (customer_id, region, placed_on, coupon, status)\"",
+          "replace": "\"INSERT INTO orders (customer, region, placed_on, coupon, status)\""
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "amount-in-cents",
+      "split": "dev",
+      "category": "PRODUCT_BUG",
+      "files": [
+        "src/main/java/shop/PaymentClient.java"
+      ],
+      "message": "Send gateway amounts in minor units",
+      "summary": "The client sends the amount in cents while the gateway expects a decimal amount.",
+      "edits": [
+        {
+          "file": "src/main/java/shop/PaymentClient.java",
+          "find": "+ \"\\\",\\\"amount\\\":\\\"\" + amount + \"\\\",\\\"currency",
+          "replace": "+ \"\\\",\\\"amount\\\":\\\"\" + amount.amount().movePointRight(2).toBigInteger() + \"\\\",\\\"currency"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "decline-read-as-success",
+      "split": "dev",
+      "category": "PRODUCT_BUG",
+      "files": [
+        "src/main/java/shop/PaymentClient.java"
+      ],
+      "message": "Handle 402 like 201 for gateway v2",
+      "summary": "A declined charge (402) is parsed as a success, so the decline is lost and the missing id breaks parsing.",
+      "edits": [
+        {
+          "file": "src/main/java/shop/PaymentClient.java",
+          "find": "      case 201 -> new Charge(extract(ID, response.body()), amount);\n      case 402 -> throw new PaymentDeclinedException(extract(REASON, response.body()));",
+          "replace": "      case 201, 402 -> new Charge(extract(ID, response.body()), amount);"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "coupon-null-check-removed",
+      "split": "dev",
+      "category": "PRODUCT_BUG",
+      "files": [
+        "src/main/java/shop/PricingService.java"
+      ],
+      "message": "Ignore unknown coupons instead of failing checkout",
+      "summary": "The coupon lookup runs for orders without a coupon; Map.get(null) throws NullPointerException.",
+      "edits": [
+        {
+          "file": "src/main/java/shop/PricingService.java",
+          "find": "    if (order.coupon() != null) {\n      Money coupon = COUPONS.get(order.coupon());\n      if (coupon == null) {\n        throw new IllegalArgumentException(\"Unknown coupon: \" + order.coupon());\n      }\n      discount = discount.plus(coupon);\n    }",
+          "replace": "    Money coupon = COUPONS.get(order.coupon());\n    if (coupon != null) {\n      discount = discount.plus(coupon);\n    }"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "paid-cannot-cancel",
+      "split": "dev",
+      "category": "PRODUCT_BUG",
+      "files": [
+        "src/main/java/shop/OrderStatus.java"
+      ],
+      "message": "Simplify status transitions",
+      "summary": "A paid order can no longer be cancelled.",
+      "edits": [
+        {
+          "file": "src/main/java/shop/OrderStatus.java",
+          "find": "case PAID -> Set.of(SHIPPED, CANCELLED).contains(next);",
+          "replace": "case PAID -> Set.of(SHIPPED).contains(next);"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "due-date-off-by-one",
+      "split": "dev",
+      "category": "PRODUCT_BUG",
+      "files": [
+        "src/main/java/shop/DueDates.java"
+      ],
+      "message": "Refactor the due-date calculation",
+      "summary": "The due date is one day early.",
+      "edits": [
+        {
+          "file": "src/main/java/shop/DueDates.java",
+          "find": "return placedOn.plusDays(termsDays);",
+          "replace": "return placedOn.plusDays(termsDays - 1);"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "new-test-wrong-total",
+      "split": "dev",
+      "category": "TEST_BUG",
+      "files": [
+        "src/test/java/shop/PricingServiceTest.java"
+      ],
+      "message": "Add a UK coupon pricing test",
+      "summary": "The new test expects tax on the amount before the coupon (31.00); the code taxes the discounted amount (30.00).",
+      "edits": [
+        {
+          "file": "src/test/java/shop/PricingServiceTest.java",
+          "find": "  @Test\n  void totalOfALargeEuOrderWithACoupon() {",
+          "replace": "  @Test\n  void totalOfAUkOrderWithACoupon() {\n    assertThat(pricing.total(order(\"UK\", \"SAVE5\", item(\"SKU-1\", \"30.00\", 1))))\n        .isEqualTo(Money.of(\"31.00\"));\n  }\n\n  @Test\n  void totalOfALargeEuOrderWithACoupon() {"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "loyalty-raised-tests-stale",
+      "split": "dev",
+      "category": "TEST_BUG",
+      "files": [
+        "src/test/java/shop/PricingServiceTest.java"
+      ],
+      "message": "Raise the loyalty discount to 15% (PRICING-212)",
+      "summary": "An intended change to 15%; the pricing tests still expect 10%.",
+      "edits": [
+        {
+          "file": "src/main/java/shop/PricingService.java",
+          "find": "LOYALTY_RATE = new BigDecimal(\"0.10\");",
+          "replace": "LOYALTY_RATE = new BigDecimal(\"0.15\");"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "inventory-fixture-typo",
+      "split": "dev",
+      "category": "TEST_BUG",
+      "files": [
+        "src/test/java/shop/InventoryTest.java"
+      ],
+      "message": "Use realistic SKUs in the inventory tests",
+      "summary": "The test fixture stocks SKU-l (letter l) while the tests use SKU-1.",
+      "edits": [
+        {
+          "file": "src/test/java/shop/InventoryTest.java",
+          "find": "void stock() {\n    inventory.add(\"SKU-1\", 10);",
+          "replace": "void stock() {\n    inventory.add(\"SKU-l\", 10);"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "ci-database-down",
+      "split": "dev",
+      "category": "ENVIRONMENT",
+      "files": [],
+      "message": null,
+      "summary": "The CI database is not reachable (connection refused).",
+      "edits": [],
+      "env": {
+        "SHOP_DB_URL": "jdbc:postgresql://localhost:1/shop"
+      }
+    },
+    {
+      "id": "runner-timezone",
+      "split": "dev",
+      "category": "ENVIRONMENT",
+      "files": [],
+      "message": null,
+      "summary": "The runner's timezone puts its date on a different day than UTC.",
+      "edits": [],
+      "env": {
+        "TZ": "@date-shifted-zone"
+      }
+    },
+    {
+      "id": "flaky-sandbox-payment-test",
+      "split": "dev",
+      "category": "FLAKY",
+      "files": [
+        "src/test/java/shop/PaymentClientTest.java"
+      ],
+      "message": "Add a payment test against the shared sandbox",
+      "summary": "The new test calls a shared sandbox whose first request is slower than the client timeout; it passes on rerun.",
+      "edits": [
+        {
+          "file": "src/test/java/shop/PaymentClientTest.java",
+          "find": "  @Test\n  void anUnreachableGatewayIsReported() {",
+          "replace": "  private static final FakeGateway SHARED_SANDBOX =\n      FakeGateway.withColdStart(Duration.ofMillis(1500));\n\n  @Test\n  void chargesThroughTheSharedSandbox() {\n    PaymentClient sandbox = new PaymentClient(SHARED_SANDBOX.url(), Duration.ofSeconds(1));\n    assertThat(sandbox.charge(\"cust-9-2026-11-02\", Money.of(\"12.00\")).id()).startsWith(\"ch_\");\n  }\n\n  @Test\n  void anUnreachableGatewayIsReported() {"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "tax-region-case-sensitive",
+      "split": "held_out",
+      "category": "PRODUCT_BUG",
+      "files": [
+        "src/main/java/shop/TaxTable.java"
+      ],
+      "message": "Skip region normalisation in TaxTable",
+      "summary": "Region codes are no longer upper-cased, so lower-case codes are unknown.",
+      "edits": [
+        {
+          "file": "src/main/java/shop/TaxTable.java",
+          "find": "rates.getProperty(region.toUpperCase(Locale.ROOT));",
+          "replace": "rates.getProperty(region);"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "customer-orders-oldest-first",
+      "split": "held_out",
+      "category": "PRODUCT_BUG",
+      "files": [
+        "src/main/java/shop/OrderRepository.java"
+      ],
+      "message": "Use the index order for customer order lookups",
+      "summary": "A customer's orders come back oldest first.",
+      "edits": [
+        {
+          "file": "src/main/java/shop/OrderRepository.java",
+          "find": "ORDER BY placed_on DESC, id DESC",
+          "replace": "ORDER BY placed_on, id"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "csv-separator-changed",
+      "split": "held_out",
+      "category": "PRODUCT_BUG",
+      "files": [
+        "src/main/java/shop/InvoiceExporter.java"
+      ],
+      "message": "Share the CSV separator constant",
+      "summary": "The invoice CSV uses semicolons.",
+      "edits": [
+        {
+          "file": "src/main/java/shop/InvoiceExporter.java",
+          "find": "static final String SEPARATOR = \",\";",
+          "replace": "static final String SEPARATOR = \";\";"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "decline-keeps-stock",
+      "split": "held_out",
+      "category": "PRODUCT_BUG",
+      "files": [
+        "src/main/java/shop/CheckoutService.java"
+      ],
+      "message": "Simplify the decline path in checkout",
+      "summary": "A declined payment no longer releases the reserved stock.",
+      "edits": [
+        {
+          "file": "src/main/java/shop/CheckoutService.java",
+          "find": "      releaseAll(reserved);\n      order.moveTo(OrderStatus.CANCELLED);",
+          "replace": "      order.moveTo(OrderStatus.CANCELLED);"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "eu-rate-raised-tests-stale",
+      "split": "held_out",
+      "category": "TEST_BUG",
+      "files": [
+        "src/test/java/shop/TaxTableTest.java",
+        "src/test/java/shop/PricingServiceTest.java"
+      ],
+      "message": "Update the EU tax rate to 21% (TAX-88)",
+      "summary": "An intended rate change; two tests still expect 20%.",
+      "edits": [
+        {
+          "file": "src/main/resources/tax-rates.properties",
+          "find": "EU=0.20",
+          "replace": "EU=0.21"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "new-test-wrong-exception",
+      "split": "held_out",
+      "category": "TEST_BUG",
+      "files": [
+        "src/test/java/shop/OrderRepositoryTest.java"
+      ],
+      "message": "Cover missing orders in the repository tests",
+      "summary": "The new test expects findById to throw; it returns an empty Optional.",
+      "edits": [
+        {
+          "file": "src/test/java/shop/OrderRepositoryTest.java",
+          "find": "  @Test\n  void countsOrdersByStatus() {",
+          "replace": "  @Test\n  void findingAMissingOrderFails() {\n    assertThatThrownBy(() -> repository.findById(999))\n        .isInstanceOf(IllegalArgumentException.class);\n  }\n\n  @Test\n  void countsOrdersByStatus() {"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "invoice-dir-missing",
+      "split": "held_out",
+      "category": "ENVIRONMENT",
+      "files": [],
+      "message": null,
+      "summary": "The runner's configured invoice directory does not exist.",
+      "edits": [],
+      "env": {
+        "INVOICE_DIR": "/var/shop/invoices"
+      }
+    },
+    {
+      "id": "ci-database-host-unknown",
+      "split": "held_out",
+      "category": "ENVIRONMENT",
+      "files": [],
+      "message": null,
+      "summary": "The CI database host name does not resolve.",
+      "edits": [],
+      "env": {
+        "SHOP_DB_URL": "jdbc:postgresql://db.ci.invalid:5432/shop"
+      }
+    },
+    {
+      "id": "flaky-sandbox-checkout-test",
+      "split": "held_out",
+      "category": "FLAKY",
+      "files": [
+        "src/test/java/shop/CheckoutServiceTest.java"
+      ],
+      "message": "Add a checkout test against the shared sandbox",
+      "summary": "The new checkout test calls a shared sandbox whose first request times out; it passes on rerun.",
+      "edits": [
+        {
+          "file": "src/test/java/shop/CheckoutServiceTest.java",
+          "find": "  @Test\n  void theReceiptCarriesTheChargeId() {",
+          "replace": "  private static final FakeGateway SHARED_SANDBOX =\n      FakeGateway.withColdStart(Duration.ofMillis(1500));\n\n  @Test\n  void checksOutThroughTheSharedSandbox() {\n    CheckoutService sandboxCheckout =\n        new CheckoutService(\n            new PricingService(new TaxTable()),\n            inventory,\n            new PaymentClient(SHARED_SANDBOX.url(), Duration.ofSeconds(1)),\n            orders);\n    assertThat(sandboxCheckout.checkout(Orders.smallUsOrder()).chargeId()).startsWith(\"ch_\");\n  }\n\n  @Test\n  void theReceiptCarriesTheChargeId() {"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "doc-inventory-add",
+      "split": "noise",
+      "category": null,
+      "files": [],
+      "message": "Document Inventory.add",
+      "summary": "",
+      "edits": [
+        {
+          "file": "src/main/java/shop/Inventory.java",
+          "find": "  public void add(String sku, int quantity) {",
+          "replace": "  /** Adds delivered stock for a SKU. */\n  public void add(String sku, int quantity) {"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "doc-charge-record",
+      "split": "noise",
+      "category": null,
+      "files": [],
+      "message": "Document the Charge record",
+      "summary": "",
+      "edits": [
+        {
+          "file": "src/main/java/shop/PaymentClient.java",
+          "find": "  public record Charge(String id, Money amount) {}",
+          "replace": "  /** A successful charge: the gateway's id and the amount taken. */\n  public record Charge(String id, Money amount) {}"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "rename-item-insert",
+      "split": "noise",
+      "category": null,
+      "files": [],
+      "message": "Rename the item insert statement",
+      "summary": "",
+      "edits": [
+        {
+          "file": "src/main/java/shop/OrderRepository.java",
+          "find": "String insertItem =",
+          "replace": "String insertItemSql ="
+        },
+        {
+          "file": "src/main/java/shop/OrderRepository.java",
+          "find": "c.prepareStatement(insertItem)",
+          "replace": "c.prepareStatement(insertItemSql)"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "rename-reserve-all",
+      "split": "noise",
+      "category": null,
+      "files": [],
+      "message": "Rename reserveAll to reserveItems",
+      "summary": "",
+      "edits": [
+        {
+          "file": "src/main/java/shop/CheckoutService.java",
+          "find": "List<LineItem> reserved = reserveAll(order);",
+          "replace": "List<LineItem> reserved = reserveItems(order);"
+        },
+        {
+          "file": "src/main/java/shop/CheckoutService.java",
+          "find": "private List<LineItem> reserveAll(Order order) {",
+          "replace": "private List<LineItem> reserveItems(Order order) {"
+        }
+      ],
+      "env": {}
+    },
+    {
+      "id": "note-tax-review",
+      "split": "noise",
+      "category": null,
+      "files": [],
+      "message": "Note the tax-rate review",
+      "summary": "",
+      "edits": [
+        {
+          "file": "src/main/resources/tax-rates.properties",
+          "find": "# Sales-tax rate per region code.",
+          "replace": "# Sales-tax rate per region code. Reviewed by finance, November 2026."
+        }
+      ],
+      "env": {}
+    }
+  ]
+}

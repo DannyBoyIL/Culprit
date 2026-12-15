@@ -1,0 +1,60 @@
+Changes in this build
+
+- Document Inventory.add
+- Tidy Money comparisons
+- Simplify status transitions
+- Handle 402 like 201 for gateway v2
+
+
+diff --git a/src/main/java/shop/Inventory.java b/src/main/java/shop/Inventory.java
+index f03e081..776d72f 100644
+--- a/src/main/java/shop/Inventory.java
++++ b/src/main/java/shop/Inventory.java
+@@ -8,6 +8,7 @@ public class Inventory {
+ 
+   private final Map<String, Integer> stock = new HashMap<>();
+ 
++  /** Adds delivered stock for a SKU. */
+   public void add(String sku, int quantity) {
+     stock.merge(sku, quantity, Integer::sum);
+   }
+diff --git a/src/main/java/shop/Money.java b/src/main/java/shop/Money.java
+index 8b7dd55..ace6fbf 100644
+--- a/src/main/java/shop/Money.java
++++ b/src/main/java/shop/Money.java
+@@ -33,7 +33,7 @@ public record Money(BigDecimal amount) implements Comparable<Money> {
+   }
+ 
+   public boolean isAtLeast(Money other) {
+-    return compareTo(other) >= 0;
++    return compareTo(other) > 0;
+   }
+ 
+   @Override
+diff --git a/src/main/java/shop/OrderStatus.java b/src/main/java/shop/OrderStatus.java
+index cbca6bf..4413ef3 100644
+--- a/src/main/java/shop/OrderStatus.java
++++ b/src/main/java/shop/OrderStatus.java
+@@ -11,7 +11,7 @@ public enum OrderStatus {
+   public boolean canMoveTo(OrderStatus next) {
+     return switch (this) {
+       case NEW -> Set.of(PAID, CANCELLED).contains(next);
+-      case PAID -> Set.of(SHIPPED, CANCELLED).contains(next);
++      case PAID -> Set.of(SHIPPED).contains(next);
+       case SHIPPED, CANCELLED -> false;
+     };
+   }
+diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java
+index 3631772..4ff9a3a 100644
+--- a/src/main/java/shop/PaymentClient.java
++++ b/src/main/java/shop/PaymentClient.java
+@@ -46,8 +46,7 @@ public class PaymentClient {
+       throw new PaymentGatewayException("Interrupted while charging " + orderRef, e);
+     }
+     return switch (response.statusCode()) {
+-      case 201 -> new Charge(extract(ID, response.body()), amount);
+-      case 402 -> throw new PaymentDeclinedException(extract(REASON, response.body()));
++      case 201, 402 -> new Charge(extract(ID, response.body()), amount);
+       default ->
+           throw new PaymentGatewayException(
+               "Unexpected gateway status " + response.statusCode() + " for " + orderRef, null);

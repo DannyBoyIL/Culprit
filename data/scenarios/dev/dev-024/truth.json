@@ -1,0 +1,30 @@
+{
+  "id" : "dev-024",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "new-test-wrong-total",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/PricingServiceTest.java" ],
+    "summary" : "The new test expects tax on the amount before the coupon (31.00); the code taxes the discounted amount (30.00)."
+  }, {
+    "id" : "loyalty-threshold-exclusive",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/Money.java" ],
+    "summary" : "isAtLeast became strictly greater, so an order of exactly 100.00 loses its loyalty discount."
+  } ],
+  "noise" : [ "rename-reserve-all" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.MoneyTest#comparesInclusively",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-threshold-exclusive"
+  }, {
+    "test" : "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-threshold-exclusive"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfAUkOrderWithACoupon",
+    "outcome" : "FAILED",
+    "fault" : "new-test-wrong-total"
+  } ]
+}

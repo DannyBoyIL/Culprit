@@ -1,0 +1,65 @@
+{
+  "id" : "dev-008",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "coupon-null-check-removed",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/PricingService.java" ],
+    "summary" : "The coupon lookup runs for orders without a coupon; Map.get(null) throws NullPointerException."
+  } ],
+  "noise" : [ "doc-charge-record", "doc-inventory-add" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "coupon-null-check-removed"
+  }, {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "coupon-null-check-removed"
+  }, {
+    "test" : "shop.CheckoutServiceTest#reservesTheStock",
+    "outcome" : "FAILED",
+    "fault" : "coupon-null-check-removed"
+  }, {
+    "test" : "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId",
+    "outcome" : "FAILED",
+    "fault" : "coupon-null-check-removed"
+  }, {
+    "test" : "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)",
+    "outcome" : "FAILED",
+    "fault" : "coupon-null-check-removed"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)",
+    "outcome" : "FAILED",
+    "fault" : "coupon-null-check-removed"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory",
+    "outcome" : "FAILED",
+    "fault" : "coupon-null-check-removed"
+  }, {
+    "test" : "shop.PricingServiceTest#anUnknownCouponIsRefused",
+    "outcome" : "FAILED",
+    "fault" : "coupon-null-check-removed"
+  }, {
+    "test" : "shop.PricingServiceTest#loyaltyDiscountIsTenPercent",
+    "outcome" : "FAILED",
+    "fault" : "coupon-null-check-removed"
+  }, {
+    "test" : "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100",
+    "outcome" : "FAILED",
+    "fault" : "coupon-null-check-removed"
+  }, {
+    "test" : "shop.PricingServiceTest#noDiscountBelowTheLoyaltyThreshold",
+    "outcome" : "FAILED",
+    "fault" : "coupon-null-check-removed"
+  }, {
+    "test" : "shop.PricingServiceTest#taxIsChargedOnTheDiscountedAmount",
+    "outcome" : "FAILED",
+    "fault" : "coupon-null-check-removed"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfASmallUsOrder",
+    "outcome" : "FAILED",
+    "fault" : "coupon-null-check-removed"
+  } ]
+}

@@ -1,0 +1,38 @@
+Changes in this build
+
+- Document Inventory.add
+- Add a payment test against the shared sandbox
+
+
+diff --git a/src/main/java/shop/Inventory.java b/src/main/java/shop/Inventory.java
+index f03e081..776d72f 100644
+--- a/src/main/java/shop/Inventory.java
++++ b/src/main/java/shop/Inventory.java
+@@ -8,6 +8,7 @@ public class Inventory {
+ 
+   private final Map<String, Integer> stock = new HashMap<>();
+ 
++  /** Adds delivered stock for a SKU. */
+   public void add(String sku, int quantity) {
+     stock.merge(sku, quantity, Integer::sum);
+   }
+diff --git a/src/test/java/shop/PaymentClientTest.java b/src/test/java/shop/PaymentClientTest.java
+index b0d8cb6..11f1118 100644
+--- a/src/test/java/shop/PaymentClientTest.java
++++ b/src/test/java/shop/PaymentClientTest.java
+@@ -48,6 +48,15 @@ class PaymentClientTest {
+         .hasMessageContaining("Unexpected gateway status 500");
+   }
+ 
++  private static final FakeGateway SHARED_SANDBOX =
++      FakeGateway.withColdStart(Duration.ofMillis(1500));
++
++  @Test
++  void chargesThroughTheSharedSandbox() {
++    PaymentClient sandbox = new PaymentClient(SHARED_SANDBOX.url(), Duration.ofSeconds(1));
++    assertThat(sandbox.charge("cust-9-2026-11-02", Money.of("12.00")).id()).startsWith("ch_");
++  }
++
+   @Test
+   void anUnreachableGatewayIsReported() {
+     PaymentClient offline = new PaymentClient(URI.create("http://127.0.0.1:1"), Duration.ofSeconds(1));

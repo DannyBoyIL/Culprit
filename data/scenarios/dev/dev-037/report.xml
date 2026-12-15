@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuites errors="0" failures="8" name="shop" skipped="0" tests="51"><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="2" flakes="0" name="shop.CheckoutServiceTest" skipped="0" tests="5" time="0.021" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.CheckoutServiceTest" name="anItemOutOfStockChargesNothing" time="0.02"/>
+  <testcase classname="shop.CheckoutServiceTest" name="chargesTheTotalAndSavesAPaidOrder" time="0.038">
+    <failure message="&#10;expected: 61.00&#10; but was: 56.48" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 61.00
+ but was: 56.48
+	at shop.CheckoutServiceTest.chargesTheTotalAndSavesAPaidOrder(CheckoutServiceTest.java:43)
+]]></failure>
+    <rerunFailure message="&#10;expected: 61.00&#10; but was: 56.48" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 61.00
+ but was: 56.48
+	at shop.CheckoutServiceTest.chargesTheTotalAndSavesAPaidOrder(CheckoutServiceTest.java:43)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="&#10;expected: 61.00&#10; but was: 56.48" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 61.00
+ but was: 56.48
+	at shop.CheckoutServiceTest.chargesTheTotalAndSavesAPaidOrder(CheckoutServiceTest.java:43)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+  <testcase classname="shop.CheckoutServiceTest" name="reservesTheStock" time="0.011"/>
+  <testcase classname="shop.CheckoutServiceTest" name="theReceiptCarriesTheChargeId" time="0.011"/>
+  <testcase classname="shop.CheckoutServiceTest" name="aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" time="0.008">
+    <failure message="&#10;Expecting actual throwable to be an instance of:&#10;  shop.PaymentDeclinedException&#10;but was:&#10;  shop.PaymentGatewayException: Unreadable gateway response: {&quot;reason&quot;:&quot;insufficient_funds&quot;}&#10; at shop.PaymentClient.extract(PaymentClient.java:59)&#10; at shop.PaymentClient.charge(PaymentClient.java:49)&#10; at shop.CheckoutService.checkout(CheckoutService.java:29)&#10; ...(87 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: 
+
+Expecting actual throwable to be an instance of:
+  shop.PaymentDeclinedException
+but was:
+  shop.PaymentGatewayException: Unreadable gateway response: {"reason":"insufficient_funds"}
+	at shop.PaymentClient.extract(PaymentClient.java:59)
+	at shop.PaymentClient.charge(PaymentClient.java:49)
+	at shop.CheckoutService.checkout(CheckoutService.java:29)
+	...(87 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+	at shop.CheckoutServiceTest.aDeclinedPaymentReleasesTheStockAndCancelsTheOrder(CheckoutServiceTest.java:62)
+]]></failure>
+    <rerunFailure message="&#10;Expecting actual throwable to be an instance of:&#10;  shop.PaymentDeclinedException&#10;but was:&#10;  shop.PaymentGatewayException: Unreadable gateway response: {&quot;reason&quot;:&quot;insufficient_funds&quot;}&#10; at shop.PaymentClient.extract(PaymentClient.java:59)&#10; at shop.PaymentClient.charge(PaymentClient.java:49)&#10; at shop.CheckoutService.checkout(CheckoutService.java:29)&#10; ...(83 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)" type="java.lang.AssertionError">
+      <stackTrace><![CDATA[java.lang.AssertionError: 
+
+Expecting actual throwable to be an instance of:
+  shop.PaymentDeclinedException
+but was:
+  shop.PaymentGatewayException: Unreadable gateway response: {"reason":"insufficient_funds"}
+	at shop.PaymentClient.extract(PaymentClient.java:59)
+	at shop.PaymentClient.charge(PaymentClient.java:49)
+	at shop.CheckoutService.checkout(CheckoutService.java:29)
+	...(83 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+	at shop.CheckoutServiceTest.aDeclinedPaymentReleasesTheStockAndCancelsTheOrder(CheckoutServiceTest.java:62)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="&#10;Expecting actual throwable to be an instance of:&#10;  shop.PaymentDeclinedException&#10;but was:&#10;  shop.PaymentGatewayException: Unreadable gateway response: {&quot;reason&quot;:&quot;insufficient_funds&quot;}&#10; at shop.PaymentClient.extract(PaymentClient.java:59)&#10; at shop.PaymentClient.charge(PaymentClient.java:49)&#10; at shop.CheckoutService.checkout(CheckoutService.java:29)&#10; ...(83 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)" type="java.lang.AssertionError">
+      <stackTrace><![CDATA[java.lang.AssertionError: 
+
+Expecting actual throwable to be an instance of:
+  shop.PaymentDeclinedException
+but was:
+  shop.PaymentGatewayException: Unreadable gateway response: {"reason":"insufficient_funds"}
+	at shop.PaymentClient.extract(PaymentClient.java:59)
+	at shop.PaymentClient.charge(PaymentClient.java:49)
+	at shop.CheckoutService.checkout(CheckoutService.java:29)
+	...(83 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+	at shop.CheckoutServiceTest.aDeclinedPaymentReleasesTheStockAndCancelsTheOrder(CheckoutServiceTest.java:62)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.DueDatesTest" skipped="0" tests="4" time="0.003" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.DueDatesTest" name="anInvoiceIsOverdueTheDayAfterItsDueDate" time="0.002"/>
+  <testcase classname="shop.DueDatesTest" name="anOrderPlacedTodayIsNotOverdue" time="0.0"/>
+  <testcase classname="shop.DueDatesTest" name="anInvoiceIsNotOverdueOnItsDueDate" time="0.0"/>
+  <testcase classname="shop.DueDatesTest" name="dueDateAddsThePaymentTerms" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.InventoryTest" skipped="0" tests="5" time="0.006" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.InventoryTest" name="reservingMoreThanAvailableFails" time="0.002"/>
+  <testcase classname="shop.InventoryTest" name="reservingTakesStock" time="0.001"/>
+  <testcase classname="shop.InventoryTest" name="reservingAllTheStockLeavesNone" time="0.0"/>
+  <testcase classname="shop.InventoryTest" name="anUnknownSkuHasNoStock" time="0.0"/>
+  <testcase classname="shop.InventoryTest" name="releasingPutsStockBack" time="0.001"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="1" flakes="0" name="shop.InvoiceExporterTest" skipped="0" tests="3" time="0.001" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.InvoiceExporterTest" name="theInvoiceIsDatedToday(Path)" time="0.004"/>
+  <testcase classname="shop.InvoiceExporterTest" name="writesToTheConfiguredInvoiceDirectory" time="0.002"/>
+  <testcase classname="shop.InvoiceExporterTest" name="writesOneLinePerItemAndTheTotals(Path)" time="0.002">
+    <failure message="&#10;Expecting ArrayList:&#10;  [&quot;sku,qty,unit_price,line_total&quot;,&#10;    &quot;SKU-1,2,19.99,39.98&quot;,&#10;    &quot;SKU-2,3,5.50,16.50&quot;,&#10;    &quot;subtotal,56.48&quot;,&#10;    &quot;discount,0.00&quot;,&#10;    &quot;tax,4.52&quot;,&#10;    &quot;total,56.48&quot;,&#10;    &quot;date,2026-12-14&quot;]&#10;to contain:&#10;  [&quot;subtotal,56.48&quot;, &quot;discount,0.00&quot;, &quot;tax,4.52&quot;, &quot;total,61.00&quot;]&#10;but could not find the following element(s):&#10;  [&quot;total,61.00&quot;]&#10;" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: 
+
+Expecting ArrayList:
+  ["sku,qty,unit_price,line_total",
+    "SKU-1,2,19.99,39.98",
+    "SKU-2,3,5.50,16.50",
+    "subtotal,56.48",
+    "discount,0.00",
+    "tax,4.52",
+    "total,56.48",
+    "date,2026-12-14"]
+to contain:
+  ["subtotal,56.48", "discount,0.00", "tax,4.52", "total,61.00"]
+but could not find the following element(s):
+  ["total,61.00"]
+
+	at shop.InvoiceExporterTest.writesOneLinePerItemAndTheTotals(InvoiceExporterTest.java:24)
+]]></failure>
+    <rerunFailure message="&#10;Expecting ArrayList:&#10;  [&quot;sku,qty,unit_price,line_total&quot;,&#10;    &quot;SKU-1,2,19.99,39.98&quot;,&#10;    &quot;SKU-2,3,5.50,16.50&quot;,&#10;    &quot;subtotal,56.48&quot;,&#10;    &quot;discount,0.00&quot;,&#10;    &quot;tax,4.52&quot;,&#10;    &quot;total,56.48&quot;,&#10;    &quot;date,2026-12-14&quot;]&#10;to contain:&#10;  [&quot;subtotal,56.48&quot;, &quot;discount,0.00&quot;, &quot;tax,4.52&quot;, &quot;total,61.00&quot;]&#10;but could not find the following element(s):&#10;  [&quot;total,61.00&quot;]&#10;" type="java.lang.AssertionError">
+      <stackTrace><![CDATA[java.lang.AssertionError: 
+
+Expecting ArrayList:
+  ["sku,qty,unit_price,line_total",
+    "SKU-1,2,19.99,39.98",
+    "SKU-2,3,5.50,16.50",
+    "subtotal,56.48",
+    "discount,0.00",
+    "tax,4.52",
+    "total,56.48",
+    "date,2026-12-14"]
+to contain:
+  ["subtotal,56.48", "discount,0.00", "tax,4.52", "total,61.00"]
+but could not find the following element(s):
+  ["total,61.00"]
+
+	at shop.InvoiceExporterTest.writesOneLinePerItemAndTheTotals(InvoiceExporterTest.java:24)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="&#10;Expecting ArrayList:&#10;  [&quot;sku,qty,unit_price,line_total&quot;,&#10;    &quot;SKU-1,2,19.99,39.98&quot;,&#10;    &quot;SKU-2,3,5.50,16.50&quot;,&#10;    &quot;subtotal,56.48&quot;,&#10;    &quot;discount,0.00&quot;,&#10;    &quot;tax,4.52&quot;,&#10;    &quot;total,56.48&quot;,&#10;    &quot;date,2026-12-14&quot;]&#10;to contain:&#10;  [&quot;subtotal,56.48&quot;, &quot;discount,0.00&quot;, &quot;tax,4.52&quot;, &quot;total,61.00&quot;]&#10;but could not find the following element(s):&#10;  [&quot;total,61.00&quot;]&#10;" type="java.lang.AssertionError">
+      <stackTrace><![CDATA[java.lang.AssertionError: 
+
+Expecting ArrayList:
+  ["sku,qty,unit_price,line_total",
+    "SKU-1,2,19.99,39.98",
+    "SKU-2,3,5.50,16.50",
+    "subtotal,56.48",
+    "discount,0.00",
+    "tax,4.52",
+    "total,56.48",
+    "date,2026-12-14"]
+to contain:
+  ["subtotal,56.48", "discount,0.00", "tax,4.52", "total,61.00"]
+but could not find the following element(s):
+  ["total,61.00"]
+
+	at shop.InvoiceExporterTest.writesOneLinePerItemAndTheTotals(InvoiceExporterTest.java:24)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.LineItemTest" skipped="0" tests="2" time="0.035" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.LineItemTest" name="rejectsAZeroQuantity" time="0.027"/>
+  <testcase classname="shop.LineItemTest" name="totalIsUnitPriceTimesQuantity" time="0.003"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="1" flakes="0" name="shop.MoneyTest" skipped="0" tests="5" time="0.001" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.MoneyTest" name="comparesInclusively" time="0.001">
+    <failure message="&#10;Expecting value to be true but was false" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+
+Expecting value to be true but was false
+	at shop.MoneyTest.comparesInclusively(MoneyTest.java:33)
+]]></failure>
+    <rerunFailure message="&#10;Expecting value to be true but was false" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+Expecting value to be true but was false
+	at shop.MoneyTest.comparesInclusively(MoneyTest.java:33)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="&#10;Expecting value to be true but was false" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+Expecting value to be true but was false
+	at shop.MoneyTest.comparesInclusively(MoneyTest.java:33)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+  <testcase classname="shop.MoneyTest" name="multipliesByQuantity" time="0.001"/>
+  <testcase classname="shop.MoneyTest" name="addsAndSubtracts" time="0.0"/>
+  <testcase classname="shop.MoneyTest" name="roundsHalfUpToCents" time="0.0"/>
+  <testcase classname="shop.MoneyTest" name="multipliesByRateAndRounds" time="0.001"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.OrderRepositoryTest" skipped="0" tests="6" time="1.568" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.OrderRepositoryTest" name="savesAndFindsAnOrder" time="1.451"/>
+  <testcase classname="shop.OrderRepositoryTest" name="updatingAMissingOrderFails" time="0.013"/>
+  <testcase classname="shop.OrderRepositoryTest" name="findsACustomersOrdersNewestFirst" time="0.044"/>
+  <testcase classname="shop.OrderRepositoryTest" name="savesTheItemsWithTheirPrices" time="0.015"/>
+  <testcase classname="shop.OrderRepositoryTest" name="countsOrdersByStatus" time="0.025"/>
+  <testcase classname="shop.OrderRepositoryTest" name="updatesTheStatus" time="0.017"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.OrderStatusTest" skipped="0" tests="4" time="0.002" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.OrderStatusTest" name="anIllegalMoveIsRefused" time="0.001"/>
+  <testcase classname="shop.OrderStatusTest" name="aNewOrderCanBePaidOrCancelled" time="0.0"/>
+  <testcase classname="shop.OrderStatusTest" name="aPaidOrderCanShipOrBeCancelled" time="0.0"/>
+  <testcase classname="shop.OrderStatusTest" name="aShippedOrderIsFinal" time="0.001"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="1" flakes="0" name="shop.PaymentClientTest" skipped="0" tests="5" time="0.002" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.PaymentClientTest" name="aGatewayErrorIsReported" time="0.002"/>
+  <testcase classname="shop.PaymentClientTest" name="anApprovedChargeReturnsTheGatewayId" time="0.002"/>
+  <testcase classname="shop.PaymentClientTest" name="sendsTheAmountAsADecimalString" time="0.005"/>
+  <testcase classname="shop.PaymentClientTest" name="anUnreachableGatewayIsReported" time="0.002"/>
+  <testcase classname="shop.PaymentClientTest" name="aDeclinedChargeThrowsWithTheReason" time="0.002">
+    <failure message="&#10;Expecting actual throwable to be an instance of:&#10;  shop.PaymentDeclinedException&#10;but was:&#10;  shop.PaymentGatewayException: Unreadable gateway response: {&quot;reason&quot;:&quot;insufficient_funds&quot;}&#10; at shop.PaymentClient.extract(PaymentClient.java:59)&#10; at shop.PaymentClient.charge(PaymentClient.java:49)&#10; at shop.PaymentClientTest.lambda$aDeclinedChargeThrowsWithTheReason$0(PaymentClientTest.java:37)&#10; ...(86 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: 
+
+Expecting actual throwable to be an instance of:
+  shop.PaymentDeclinedException
+but was:
+  shop.PaymentGatewayException: Unreadable gateway response: {"reason":"insufficient_funds"}
+	at shop.PaymentClient.extract(PaymentClient.java:59)
+	at shop.PaymentClient.charge(PaymentClient.java:49)
+	at shop.PaymentClientTest.lambda$aDeclinedChargeThrowsWithTheReason$0(PaymentClientTest.java:37)
+	...(86 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+	at shop.PaymentClientTest.aDeclinedChargeThrowsWithTheReason(PaymentClientTest.java:38)
+]]></failure>
+    <rerunFailure message="&#10;Expecting actual throwable to be an instance of:&#10;  shop.PaymentDeclinedException&#10;but was:&#10;  shop.PaymentGatewayException: Unreadable gateway response: {&quot;reason&quot;:&quot;insufficient_funds&quot;}&#10; at shop.PaymentClient.extract(PaymentClient.java:59)&#10; at shop.PaymentClient.charge(PaymentClient.java:49)&#10; at shop.PaymentClientTest.lambda$aDeclinedChargeThrowsWithTheReason$0(PaymentClientTest.java:37)&#10; ...(82 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)" type="java.lang.AssertionError">
+      <stackTrace><![CDATA[java.lang.AssertionError: 
+
+Expecting actual throwable to be an instance of:
+  shop.PaymentDeclinedException
+but was:
+  shop.PaymentGatewayException: Unreadable gateway response: {"reason":"insufficient_funds"}
+	at shop.PaymentClient.extract(PaymentClient.java:59)
+	at shop.PaymentClient.charge(PaymentClient.java:49)
+	at shop.PaymentClientTest.lambda$aDeclinedChargeThrowsWithTheReason$0(PaymentClientTest.java:37)
+	...(82 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+	at shop.PaymentClientTest.aDeclinedChargeThrowsWithTheReason(PaymentClientTest.java:38)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="&#10;Expecting actual throwable to be an instance of:&#10;  shop.PaymentDeclinedException&#10;but was:&#10;  shop.PaymentGatewayException: Unreadable gateway response: {&quot;reason&quot;:&quot;insufficient_funds&quot;}&#10; at shop.PaymentClient.extract(PaymentClient.java:59)&#10; at shop.PaymentClient.charge(PaymentClient.java:49)&#10; at shop.PaymentClientTest.lambda$aDeclinedChargeThrowsWithTheReason$0(PaymentClientTest.java:37)&#10; ...(82 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)" type="java.lang.AssertionError">
+      <stackTrace><![CDATA[java.lang.AssertionError: 
+
+Expecting actual throwable to be an instance of:
+  shop.PaymentDeclinedException
+but was:
+  shop.PaymentGatewayException: Unreadable gateway response: {"reason":"insufficient_funds"}
+	at shop.PaymentClient.extract(PaymentClient.java:59)
+	at shop.PaymentClient.charge(PaymentClient.java:49)
+	at shop.PaymentClientTest.lambda$aDeclinedChargeThrowsWithTheReason$0(PaymentClientTest.java:37)
+	...(82 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+	at shop.PaymentClientTest.aDeclinedChargeThrowsWithTheReason(PaymentClientTest.java:38)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="3" flakes="0" name="shop.PricingServiceTest" skipped="0" tests="9" time="0.002" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.PricingServiceTest" name="noDiscountBelowTheLoyaltyThreshold" time="0.001"/>
+  <testcase classname="shop.PricingServiceTest" name="taxIsChargedOnTheDiscountedAmount" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="loyaltyDiscountStartsAtExactly100" time="0.001">
+    <failure message="&#10;expected: 10.00&#10; but was: 0.00" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 10.00
+ but was: 0.00
+	at shop.PricingServiceTest.loyaltyDiscountStartsAtExactly100(PricingServiceTest.java:27)
+]]></failure>
+    <rerunFailure message="&#10;expected: 10.00&#10; but was: 0.00" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 10.00
+ but was: 0.00
+	at shop.PricingServiceTest.loyaltyDiscountStartsAtExactly100(PricingServiceTest.java:27)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="&#10;expected: 10.00&#10; but was: 0.00" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 10.00
+ but was: 0.00
+	at shop.PricingServiceTest.loyaltyDiscountStartsAtExactly100(PricingServiceTest.java:27)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+  <testcase classname="shop.PricingServiceTest" name="subtotalSumsTheLines" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="loyaltyDiscountIsTenPercent" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="anUnknownCouponIsRefused" time="0.001"/>
+  <testcase classname="shop.PricingServiceTest" name="totalOfASmallUsOrder" time="0.0">
+    <failure message="&#10;expected: 61.00&#10; but was: 56.48" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 61.00
+ but was: 56.48
+	at shop.PricingServiceTest.totalOfASmallUsOrder(PricingServiceTest.java:57)
+]]></failure>
+    <rerunFailure message="&#10;expected: 61.00&#10; but was: 56.48" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 61.00
+ but was: 56.48
+	at shop.PricingServiceTest.totalOfASmallUsOrder(PricingServiceTest.java:57)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="&#10;expected: 61.00&#10; but was: 56.48" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 61.00
+ but was: 56.48
+	at shop.PricingServiceTest.totalOfASmallUsOrder(PricingServiceTest.java:57)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+  <testcase classname="shop.PricingServiceTest" name="totalOfALargeEuOrderWithACoupon" time="0.0">
+    <failure message="&#10;expected: 160.80&#10; but was: 134.00" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 160.80
+ but was: 134.00
+	at shop.PricingServiceTest.totalOfALargeEuOrderWithACoupon(PricingServiceTest.java:63)
+]]></failure>
+    <rerunFailure message="&#10;expected: 160.80&#10; but was: 134.00" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 160.80
+ but was: 134.00
+	at shop.PricingServiceTest.totalOfALargeEuOrderWithACoupon(PricingServiceTest.java:63)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="&#10;expected: 160.80&#10; but was: 134.00" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 160.80
+ but was: 134.00
+	at shop.PricingServiceTest.totalOfALargeEuOrderWithACoupon(PricingServiceTest.java:63)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+  <testcase classname="shop.PricingServiceTest" name="couponTakesAFixedAmountOff" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.TaxTableTest" skipped="0" tests="3" time="0.002" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.TaxTableTest" name="acceptsLowerCaseRegionCodes" time="0.001"/>
+  <testcase classname="shop.TaxTableTest" name="refusesAnUnknownRegion" time="0.0"/>
+  <testcase classname="shop.TaxTableTest" name="knowsTheUsRate" time="0.0"/>
+</testsuite></testsuites>

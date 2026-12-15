@@ -1,0 +1,30 @@
+{
+  "id" : "held-out-014",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "new-test-wrong-exception",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/OrderRepositoryTest.java" ],
+    "summary" : "The new test expects findById to throw; it returns an empty Optional."
+  }, {
+    "id" : "csv-separator-changed",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/InvoiceExporter.java" ],
+    "summary" : "The invoice CSV uses semicolons."
+  } ],
+  "noise" : [ "doc-charge-record", "note-tax-review" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)",
+    "outcome" : "FAILED",
+    "fault" : "csv-separator-changed"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)",
+    "outcome" : "FAILED",
+    "fault" : "csv-separator-changed"
+  }, {
+    "test" : "shop.OrderRepositoryTest#findingAMissingOrderFails",
+    "outcome" : "FAILED",
+    "fault" : "new-test-wrong-exception"
+  } ]
+}

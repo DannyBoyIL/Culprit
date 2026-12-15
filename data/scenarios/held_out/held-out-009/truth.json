@@ -1,0 +1,34 @@
+{
+  "id" : "held-out-009",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "csv-separator-changed",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/InvoiceExporter.java" ],
+    "summary" : "The invoice CSV uses semicolons."
+  }, {
+    "id" : "eu-rate-raised-tests-stale",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/TaxTableTest.java", "src/test/java/shop/PricingServiceTest.java" ],
+    "summary" : "An intended rate change; two tests still expect 20%."
+  } ],
+  "noise" : [ "rename-item-insert", "doc-inventory-add" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)",
+    "outcome" : "FAILED",
+    "fault" : "csv-separator-changed"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)",
+    "outcome" : "FAILED",
+    "fault" : "csv-separator-changed"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon",
+    "outcome" : "FAILED",
+    "fault" : "eu-rate-raised-tests-stale"
+  }, {
+    "test" : "shop.TaxTableTest#acceptsLowerCaseRegionCodes",
+    "outcome" : "FAILED",
+    "fault" : "eu-rate-raised-tests-stale"
+  } ]
+}

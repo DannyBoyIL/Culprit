@@ -1,0 +1,60 @@
+Changes in this build
+
+- Document the Charge record
+- Share the CSV separator constant
+- Cover missing orders in the repository tests
+- Note the tax-rate review
+
+
+diff --git a/src/main/java/shop/InvoiceExporter.java b/src/main/java/shop/InvoiceExporter.java
+index 9c157b6..b8bcbba 100644
+--- a/src/main/java/shop/InvoiceExporter.java
++++ b/src/main/java/shop/InvoiceExporter.java
+@@ -10,7 +10,7 @@ import java.time.LocalDate;
+ /** Writes an order's invoice as CSV into the invoice directory. */
+ public class InvoiceExporter {
+ 
+-  static final String SEPARATOR = ",";
++  static final String SEPARATOR = ";";
+ 
+   private final PricingService pricing;
+   private final Path directory;
+diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java
+index 3631772..dc2e8a5 100644
+--- a/src/main/java/shop/PaymentClient.java
++++ b/src/main/java/shop/PaymentClient.java
+@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
+ /** Charges an order through the payment gateway's HTTP API. */
+ public class PaymentClient {
+ 
++  /** A successful charge: the gateway's id and the amount taken. */
+   public record Charge(String id, Money amount) {}
+ 
+   private static final Pattern ID = Pattern.compile("\"id\"\\s*:\\s*\"([^\"]+)\"");
+diff --git a/src/main/resources/tax-rates.properties b/src/main/resources/tax-rates.properties
+index 4b6d333..0756cd8 100644
+--- a/src/main/resources/tax-rates.properties
++++ b/src/main/resources/tax-rates.properties
+@@ -1,4 +1,4 @@
+-# Sales-tax rate per region code.
++# Sales-tax rate per region code. Reviewed by finance, November 2026.
+ US=0.08
+ EU=0.20
+ UK=0.20
+diff --git a/src/test/java/shop/OrderRepositoryTest.java b/src/test/java/shop/OrderRepositoryTest.java
+index 9cdcbb9..7dcda6d 100644
+--- a/src/test/java/shop/OrderRepositoryTest.java
++++ b/src/test/java/shop/OrderRepositoryTest.java
+@@ -65,6 +65,12 @@ class OrderRepositoryTest {
+         .hasMessage("No order with id 999");
+   }
+ 
++  @Test
++  void findingAMissingOrderFails() {
++    assertThatThrownBy(() -> repository.findById(999))
++        .isInstanceOf(IllegalArgumentException.class);
++  }
++
+   @Test
+   void countsOrdersByStatus() {
+     repository.save(Orders.smallUsOrder());

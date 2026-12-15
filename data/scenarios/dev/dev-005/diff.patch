@@ -1,0 +1,29 @@
+Changes in this build
+
+- Note the tax-rate review
+- Use realistic SKUs in the inventory tests
+
+
+diff --git a/src/main/resources/tax-rates.properties b/src/main/resources/tax-rates.properties
+index 4b6d333..0756cd8 100644
+--- a/src/main/resources/tax-rates.properties
++++ b/src/main/resources/tax-rates.properties
+@@ -1,4 +1,4 @@
+-# Sales-tax rate per region code.
++# Sales-tax rate per region code. Reviewed by finance, November 2026.
+ US=0.08
+ EU=0.20
+ UK=0.20
+diff --git a/src/test/java/shop/InventoryTest.java b/src/test/java/shop/InventoryTest.java
+index 785db31..3f2040a 100644
+--- a/src/test/java/shop/InventoryTest.java
++++ b/src/test/java/shop/InventoryTest.java
+@@ -12,7 +12,7 @@ class InventoryTest {
+ 
+   @BeforeEach
+   void stock() {
+-    inventory.add("SKU-1", 10);
++    inventory.add("SKU-l", 10);
+   }
+ 
+   @Test

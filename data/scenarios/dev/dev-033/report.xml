@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuites errors="8" failures="3" name="shop" skipped="0" tests="52"><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="3" failures="1" flakes="0" name="shop.CheckoutServiceTest" skipped="0" tests="5" time="0.042" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.CheckoutServiceTest" name="anItemOutOfStockChargesNothing" time="0.027"/>
+  <testcase classname="shop.CheckoutServiceTest" name="chargesTheTotalAndSavesAPaidOrder" time="0.038">
+    <error message="Cannot save order for cust-1" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.CheckoutService.checkout(CheckoutService.java:37)
+	at shop.CheckoutServiceTest.chargesTheTotalAndSavesAPaidOrder(CheckoutServiceTest.java:41)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 2 more
+]]></error>
+    <rerunError message="Cannot save order for cust-1" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.CheckoutService.checkout(CheckoutService.java:37)
+	at shop.CheckoutServiceTest.chargesTheTotalAndSavesAPaidOrder(CheckoutServiceTest.java:41)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 2 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot save order for cust-1" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.CheckoutService.checkout(CheckoutService.java:37)
+	at shop.CheckoutServiceTest.chargesTheTotalAndSavesAPaidOrder(CheckoutServiceTest.java:41)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 2 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.CheckoutServiceTest" name="reservesTheStock" time="0.014">
+    <error message="Cannot save order for cust-1" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.CheckoutService.checkout(CheckoutService.java:37)
+	at shop.CheckoutServiceTest.reservesTheStock(CheckoutServiceTest.java:51)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 2 more
+]]></error>
+    <rerunError message="Cannot save order for cust-1" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.CheckoutService.checkout(CheckoutService.java:37)
+	at shop.CheckoutServiceTest.reservesTheStock(CheckoutServiceTest.java:51)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 2 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot save order for cust-1" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.CheckoutService.checkout(CheckoutService.java:37)
+	at shop.CheckoutServiceTest.reservesTheStock(CheckoutServiceTest.java:51)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 2 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.CheckoutServiceTest" name="theReceiptCarriesTheChargeId" time="0.011">
+    <error message="Cannot save order for cust-1" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.CheckoutService.checkout(CheckoutService.java:37)
+	at shop.CheckoutServiceTest.theReceiptCarriesTheChargeId(CheckoutServiceTest.java:78)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 2 more
+]]></error>
+    <rerunError message="Cannot save order for cust-1" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.CheckoutService.checkout(CheckoutService.java:37)
+	at shop.CheckoutServiceTest.theReceiptCarriesTheChargeId(CheckoutServiceTest.java:78)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 2 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot save order for cust-1" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.CheckoutService.checkout(CheckoutService.java:37)
+	at shop.CheckoutServiceTest.theReceiptCarriesTheChargeId(CheckoutServiceTest.java:78)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 2 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.CheckoutServiceTest" name="aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" time="0.014">
+    <failure message="&#10;Expecting actual throwable to be an instance of:&#10;  shop.PaymentDeclinedException&#10;but was:&#10;  java.lang.IllegalStateException: Cannot save order for cust-1&#10; at shop.OrderRepository.save(OrderRepository.java:71)&#10; at shop.CheckoutService.checkout(CheckoutService.java:33)&#10; at shop.CheckoutServiceTest.lambda$aDeclinedPaymentReleasesTheStockAndCancelsTheOrder$0(CheckoutServiceTest.java:61)&#10; ...(86 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: 
+
+Expecting actual throwable to be an instance of:
+  shop.PaymentDeclinedException
+but was:
+  java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.CheckoutService.checkout(CheckoutService.java:33)
+	at shop.CheckoutServiceTest.lambda$aDeclinedPaymentReleasesTheStockAndCancelsTheOrder$0(CheckoutServiceTest.java:61)
+	...(86 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+	at shop.CheckoutServiceTest.aDeclinedPaymentReleasesTheStockAndCancelsTheOrder(CheckoutServiceTest.java:62)
+]]></failure>
+    <rerunFailure message="&#10;Expecting actual throwable to be an instance of:&#10;  shop.PaymentDeclinedException&#10;but was:&#10;  java.lang.IllegalStateException: Cannot save order for cust-1&#10; at shop.OrderRepository.save(OrderRepository.java:71)&#10; at shop.CheckoutService.checkout(CheckoutService.java:33)&#10; at shop.CheckoutServiceTest.lambda$aDeclinedPaymentReleasesTheStockAndCancelsTheOrder$0(CheckoutServiceTest.java:61)&#10; ...(82 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)" type="java.lang.AssertionError">
+      <stackTrace><![CDATA[java.lang.AssertionError: 
+
+Expecting actual throwable to be an instance of:
+  shop.PaymentDeclinedException
+but was:
+  java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.CheckoutService.checkout(CheckoutService.java:33)
+	at shop.CheckoutServiceTest.lambda$aDeclinedPaymentReleasesTheStockAndCancelsTheOrder$0(CheckoutServiceTest.java:61)
+	...(82 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+	at shop.CheckoutServiceTest.aDeclinedPaymentReleasesTheStockAndCancelsTheOrder(CheckoutServiceTest.java:62)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="&#10;Expecting actual throwable to be an instance of:&#10;  shop.PaymentDeclinedException&#10;but was:&#10;  java.lang.IllegalStateException: Cannot save order for cust-1&#10; at shop.OrderRepository.save(OrderRepository.java:71)&#10; at shop.CheckoutService.checkout(CheckoutService.java:33)&#10; at shop.CheckoutServiceTest.lambda$aDeclinedPaymentReleasesTheStockAndCancelsTheOrder$0(CheckoutServiceTest.java:61)&#10; ...(82 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)" type="java.lang.AssertionError">
+      <stackTrace><![CDATA[java.lang.AssertionError: 
+
+Expecting actual throwable to be an instance of:
+  shop.PaymentDeclinedException
+but was:
+  java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.CheckoutService.checkout(CheckoutService.java:33)
+	at shop.CheckoutServiceTest.lambda$aDeclinedPaymentReleasesTheStockAndCancelsTheOrder$0(CheckoutServiceTest.java:61)
+	...(82 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+	at shop.CheckoutServiceTest.aDeclinedPaymentReleasesTheStockAndCancelsTheOrder(CheckoutServiceTest.java:62)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.DueDatesTest" skipped="0" tests="4" time="0.003" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.DueDatesTest" name="anInvoiceIsOverdueTheDayAfterItsDueDate" time="0.001"/>
+  <testcase classname="shop.DueDatesTest" name="anOrderPlacedTodayIsNotOverdue" time="0.0"/>
+  <testcase classname="shop.DueDatesTest" name="anInvoiceIsNotOverdueOnItsDueDate" time="0.0"/>
+  <testcase classname="shop.DueDatesTest" name="dueDateAddsThePaymentTerms" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.InventoryTest" skipped="0" tests="5" time="0.004" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.InventoryTest" name="reservingMoreThanAvailableFails" time="0.002"/>
+  <testcase classname="shop.InventoryTest" name="reservingTakesStock" time="0.001"/>
+  <testcase classname="shop.InventoryTest" name="reservingAllTheStockLeavesNone" time="0.0"/>
+  <testcase classname="shop.InventoryTest" name="anUnknownSkuHasNoStock" time="0.001"/>
+  <testcase classname="shop.InventoryTest" name="releasingPutsStockBack" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.InvoiceExporterTest" skipped="0" tests="3" time="0.008" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.InvoiceExporterTest" name="theInvoiceIsDatedToday(Path)" time="0.004"/>
+  <testcase classname="shop.InvoiceExporterTest" name="writesToTheConfiguredInvoiceDirectory" time="0.001"/>
+  <testcase classname="shop.InvoiceExporterTest" name="writesOneLinePerItemAndTheTotals(Path)" time="0.001"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.LineItemTest" skipped="0" tests="2" time="0.032" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.LineItemTest" name="rejectsAZeroQuantity" time="0.025"/>
+  <testcase classname="shop.LineItemTest" name="totalIsUnitPriceTimesQuantity" time="0.003"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.MoneyTest" skipped="0" tests="5" time="0.002" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.MoneyTest" name="comparesInclusively" time="0.001"/>
+  <testcase classname="shop.MoneyTest" name="multipliesByQuantity" time="0.0"/>
+  <testcase classname="shop.MoneyTest" name="addsAndSubtracts" time="0.001"/>
+  <testcase classname="shop.MoneyTest" name="roundsHalfUpToCents" time="0.0"/>
+  <testcase classname="shop.MoneyTest" name="multipliesByRateAndRounds" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="5" failures="0" flakes="0" name="shop.OrderRepositoryTest" skipped="0" tests="6" time="0.039" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.OrderRepositoryTest" name="savesAndFindsAnOrder" time="1.477">
+    <error message="Cannot save order for cust-1" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.OrderRepositoryTest.savesAndFindsAnOrder(OrderRepositoryTest.java:22)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 1 more
+]]></error>
+    <system-err><![CDATA[SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+SLF4J: Failed to load class "org.slf4j.impl.StaticMDCBinder".
+SLF4J: Defaulting to no-operation MDCAdapter implementation.
+SLF4J: See http://www.slf4j.org/codes.html#no_static_mdc_binder for further details.
+]]></system-err>
+    <rerunError message="Cannot save order for cust-1" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.OrderRepositoryTest.savesAndFindsAnOrder(OrderRepositoryTest.java:22)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 1 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot save order for cust-1" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.OrderRepositoryTest.savesAndFindsAnOrder(OrderRepositoryTest.java:22)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 1 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.OrderRepositoryTest" name="updatingAMissingOrderFails" time="0.024"/>
+  <testcase classname="shop.OrderRepositoryTest" name="findsACustomersOrdersNewestFirst" time="0.023">
+    <error message="Cannot save order for cust-7" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-7
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.OrderRepositoryTest.findsACustomersOrdersNewestFirst(OrderRepositoryTest.java:41)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 1 more
+]]></error>
+    <rerunError message="Cannot save order for cust-7" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-7
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.OrderRepositoryTest.findsACustomersOrdersNewestFirst(OrderRepositoryTest.java:41)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 1 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot save order for cust-7" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-7
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.OrderRepositoryTest.findsACustomersOrdersNewestFirst(OrderRepositoryTest.java:41)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 1 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.OrderRepositoryTest" name="savesTheItemsWithTheirPrices" time="0.02">
+    <error message="Cannot save order for cust-1" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.OrderRepositoryTest.savesTheItemsWithTheirPrices(OrderRepositoryTest.java:33)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 1 more
+]]></error>
+    <rerunError message="Cannot save order for cust-1" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.OrderRepositoryTest.savesTheItemsWithTheirPrices(OrderRepositoryTest.java:33)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 1 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot save order for cust-1" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.OrderRepositoryTest.savesTheItemsWithTheirPrices(OrderRepositoryTest.java:33)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 1 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.OrderRepositoryTest" name="countsOrdersByStatus" time="0.015">
+    <error message="Cannot save order for cust-1" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.OrderRepositoryTest.countsOrdersByStatus(OrderRepositoryTest.java:70)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 1 more
+]]></error>
+    <rerunError message="Cannot save order for cust-1" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.OrderRepositoryTest.countsOrdersByStatus(OrderRepositoryTest.java:70)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 1 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot save order for cust-1" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.OrderRepositoryTest.countsOrdersByStatus(OrderRepositoryTest.java:70)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 1 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.OrderRepositoryTest" name="updatesTheStatus" time="0.015">
+    <error message="Cannot save order for cust-1" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.OrderRepositoryTest.updatesTheStatus(OrderRepositoryTest.java:54)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 1 more
+]]></error>
+    <rerunError message="Cannot save order for cust-1" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.OrderRepositoryTest.updatesTheStatus(OrderRepositoryTest.java:54)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 1 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot save order for cust-1" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot save order for cust-1
+	at shop.OrderRepository.save(OrderRepository.java:71)
+	at shop.OrderRepositoryTest.updatesTheStatus(OrderRepositoryTest.java:54)
+Caused by: org.postgresql.util.PSQLException: ERROR: column "customer" of relation "orders" does not exist
+  Position: 21
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158)
+	at shop.OrderRepository.save(OrderRepository.java:51)
+	... 1 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="1" flakes="0" name="shop.OrderStatusTest" skipped="0" tests="4" time="0.001" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.OrderStatusTest" name="anIllegalMoveIsRefused" time="0.0"/>
+  <testcase classname="shop.OrderStatusTest" name="aNewOrderCanBePaidOrCancelled" time="0.0"/>
+  <testcase classname="shop.OrderStatusTest" name="aPaidOrderCanShipOrBeCancelled" time="0.001">
+    <failure message="&#10;Expecting value to be true but was false" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+
+Expecting value to be true but was false
+	at shop.OrderStatusTest.aPaidOrderCanShipOrBeCancelled(OrderStatusTest.java:19)
+]]></failure>
+    <rerunFailure message="&#10;Expecting value to be true but was false" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+Expecting value to be true but was false
+	at shop.OrderStatusTest.aPaidOrderCanShipOrBeCancelled(OrderStatusTest.java:19)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="&#10;Expecting value to be true but was false" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+Expecting value to be true but was false
+	at shop.OrderStatusTest.aPaidOrderCanShipOrBeCancelled(OrderStatusTest.java:19)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+  <testcase classname="shop.OrderStatusTest" name="aShippedOrderIsFinal" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.PaymentClientTest" skipped="0" tests="5" time="0.01" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.PaymentClientTest" name="aGatewayErrorIsReported" time="0.002"/>
+  <testcase classname="shop.PaymentClientTest" name="anApprovedChargeReturnsTheGatewayId" time="0.003"/>
+  <testcase classname="shop.PaymentClientTest" name="sendsTheAmountAsADecimalString" time="0.001"/>
+  <testcase classname="shop.PaymentClientTest" name="anUnreachableGatewayIsReported" time="0.001"/>
+  <testcase classname="shop.PaymentClientTest" name="aDeclinedChargeThrowsWithTheReason" time="0.001"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="1" flakes="0" name="shop.PricingServiceTest" skipped="0" tests="10" time="0.0" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.PricingServiceTest" name="noDiscountBelowTheLoyaltyThreshold" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="taxIsChargedOnTheDiscountedAmount" time="0.001"/>
+  <testcase classname="shop.PricingServiceTest" name="loyaltyDiscountStartsAtExactly100" time="0.001"/>
+  <testcase classname="shop.PricingServiceTest" name="subtotalSumsTheLines" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="totalOfAUkOrderWithACoupon" time="0.002">
+    <failure message="&#10;expected: 31.00&#10; but was: 30.00" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 31.00
+ but was: 30.00
+	at shop.PricingServiceTest.totalOfAUkOrderWithACoupon(PricingServiceTest.java:63)
+]]></failure>
+    <rerunFailure message="&#10;expected: 31.00&#10; but was: 30.00" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 31.00
+ but was: 30.00
+	at shop.PricingServiceTest.totalOfAUkOrderWithACoupon(PricingServiceTest.java:63)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="&#10;expected: 31.00&#10; but was: 30.00" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 31.00
+ but was: 30.00
+	at shop.PricingServiceTest.totalOfAUkOrderWithACoupon(PricingServiceTest.java:63)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+  <testcase classname="shop.PricingServiceTest" name="loyaltyDiscountIsTenPercent" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="anUnknownCouponIsRefused" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="totalOfASmallUsOrder" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="totalOfALargeEuOrderWithACoupon" time="0.001"/>
+  <testcase classname="shop.PricingServiceTest" name="couponTakesAFixedAmountOff" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.TaxTableTest" skipped="0" tests="3" time="0.001" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.TaxTableTest" name="acceptsLowerCaseRegionCodes" time="0.001"/>
+  <testcase classname="shop.TaxTableTest" name="refusesAnUnknownRegion" time="0.0"/>
+  <testcase classname="shop.TaxTableTest" name="knowsTheUsRate" time="0.0"/>
+</testsuite></testsuites>
