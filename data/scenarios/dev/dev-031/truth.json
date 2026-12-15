@@ -1,0 +1,49 @@
+{
+  "id" : "dev-031",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "release-subtracts",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/Inventory.java" ],
+    "summary" : "Releasing stock subtracts instead of adding it back."
+  }, {
+    "id" : "flaky-sandbox-payment-test",
+    "category" : "FLAKY",
+    "files" : [ "src/test/java/shop/PaymentClientTest.java" ],
+    "summary" : "The new test calls a shared sandbox whose first request is slower than the client timeout; it passes on rerun."
+  }, {
+    "id" : "runner-timezone",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The runner's timezone puts its date on a different day than UTC."
+  } ],
+  "noise" : [ "note-tax-review", "rename-reserve-all" ],
+  "env" : {
+    "TZ" : "Etc/GMT-14"
+  },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "release-subtracts"
+  }, {
+    "test" : "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing",
+    "outcome" : "FAILED",
+    "fault" : "release-subtracts"
+  }, {
+    "test" : "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue",
+    "outcome" : "FAILED",
+    "fault" : "runner-timezone"
+  }, {
+    "test" : "shop.InventoryTest#releasingPutsStockBack",
+    "outcome" : "FAILED",
+    "fault" : "release-subtracts"
+  }, {
+    "test" : "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)",
+    "outcome" : "FAILED",
+    "fault" : "runner-timezone"
+  }, {
+    "test" : "shop.PaymentClientTest#chargesThroughTheSharedSandbox",
+    "outcome" : "FLAKY",
+    "fault" : "flaky-sandbox-payment-test"
+  } ]
+}

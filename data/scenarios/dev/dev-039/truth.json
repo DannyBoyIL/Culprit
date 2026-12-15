@@ -1,0 +1,53 @@
+{
+  "id" : "dev-039",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "loyalty-raised-tests-stale",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/PricingServiceTest.java" ],
+    "summary" : "An intended change to 15%; the pricing tests still expect 10%."
+  }, {
+    "id" : "runner-timezone",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The runner's timezone puts its date on a different day than UTC."
+  }, {
+    "id" : "paid-cannot-cancel",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/OrderStatus.java" ],
+    "summary" : "A paid order can no longer be cancelled."
+  } ],
+  "noise" : [ "doc-charge-record", "doc-inventory-add" ],
+  "env" : {
+    "TZ" : "Etc/GMT-14"
+  },
+  "failures" : [ {
+    "test" : "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue",
+    "outcome" : "FAILED",
+    "fault" : "runner-timezone"
+  }, {
+    "test" : "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)",
+    "outcome" : "FAILED",
+    "fault" : "runner-timezone"
+  }, {
+    "test" : "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled",
+    "outcome" : "FAILED",
+    "fault" : "paid-cannot-cancel"
+  }, {
+    "test" : "shop.PricingServiceTest#loyaltyDiscountIsTenPercent",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-raised-tests-stale"
+  }, {
+    "test" : "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-raised-tests-stale"
+  }, {
+    "test" : "shop.PricingServiceTest#taxIsChargedOnTheDiscountedAmount",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-raised-tests-stale"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-raised-tests-stale"
+  } ]
+}

@@ -1,0 +1,30 @@
+{
+  "id" : "held-out-008",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "csv-separator-changed",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/InvoiceExporter.java" ],
+    "summary" : "The invoice CSV uses semicolons."
+  }, {
+    "id" : "customer-orders-oldest-first",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/OrderRepository.java" ],
+    "summary" : "A customer's orders come back oldest first."
+  } ],
+  "noise" : [ "doc-inventory-add", "doc-charge-record" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)",
+    "outcome" : "FAILED",
+    "fault" : "csv-separator-changed"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)",
+    "outcome" : "FAILED",
+    "fault" : "csv-separator-changed"
+  }, {
+    "test" : "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst",
+    "outcome" : "FAILED",
+    "fault" : "customer-orders-oldest-first"
+  } ]
+}

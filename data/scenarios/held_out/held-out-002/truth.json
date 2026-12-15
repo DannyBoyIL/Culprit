@@ -1,0 +1,59 @@
+{
+  "id" : "held-out-002",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "ci-database-host-unknown",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The CI database host name does not resolve."
+  } ],
+  "noise" : [ "rename-item-insert", "doc-inventory-add" ],
+  "env" : {
+    "SHOP_DB_URL" : "jdbc:postgresql://db.ci.invalid:5432/shop"
+  },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.CheckoutServiceTest#reservesTheStock",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#countsOrdersByStatus",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#savesAndFindsAnOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#updatesTheStatus",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#updatingAMissingOrderFails",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  } ]
+}

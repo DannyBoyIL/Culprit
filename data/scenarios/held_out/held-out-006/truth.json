@@ -1,0 +1,21 @@
+{
+  "id" : "held-out-006",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "eu-rate-raised-tests-stale",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/TaxTableTest.java", "src/test/java/shop/PricingServiceTest.java" ],
+    "summary" : "An intended rate change; two tests still expect 20%."
+  } ],
+  "noise" : [ "doc-inventory-add", "note-tax-review" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon",
+    "outcome" : "FAILED",
+    "fault" : "eu-rate-raised-tests-stale"
+  }, {
+    "test" : "shop.TaxTableTest#acceptsLowerCaseRegionCodes",
+    "outcome" : "FAILED",
+    "fault" : "eu-rate-raised-tests-stale"
+  } ]
+}

@@ -1,0 +1,55 @@
+{
+  "id" : "dev-037",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "tax-dropped",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/PricingService.java" ],
+    "summary" : "The total no longer adds tax."
+  }, {
+    "id" : "decline-read-as-success",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/PaymentClient.java" ],
+    "summary" : "A declined charge (402) is parsed as a success, so the decline is lost and the missing id breaks parsing."
+  }, {
+    "id" : "loyalty-threshold-exclusive",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/Money.java" ],
+    "summary" : "isAtLeast became strictly greater, so an order of exactly 100.00 loses its loyalty discount."
+  } ],
+  "noise" : [ "doc-inventory-add", "rename-item-insert" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "decline-read-as-success"
+  }, {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  }, {
+    "test" : "shop.MoneyTest#comparesInclusively",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-threshold-exclusive"
+  }, {
+    "test" : "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason",
+    "outcome" : "FAILED",
+    "fault" : "decline-read-as-success"
+  }, {
+    "test" : "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-threshold-exclusive"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfASmallUsOrder",
+    "outcome" : "FAILED",
+    "fault" : "tax-dropped"
+  } ]
+}

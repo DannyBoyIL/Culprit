@@ -1,0 +1,17 @@
+{
+  "id" : "held-out-004",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "customer-orders-oldest-first",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/OrderRepository.java" ],
+    "summary" : "A customer's orders come back oldest first."
+  } ],
+  "noise" : [ "doc-inventory-add" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst",
+    "outcome" : "FAILED",
+    "fault" : "customer-orders-oldest-first"
+  } ]
+}

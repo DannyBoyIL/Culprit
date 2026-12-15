@@ -1,0 +1,31 @@
+Changes in this build
+
+- Document the Charge record
+- Skip region normalisation in TaxTable
+
+
+diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java
+index 3631772..dc2e8a5 100644
+--- a/src/main/java/shop/PaymentClient.java
++++ b/src/main/java/shop/PaymentClient.java
+@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
+ /** Charges an order through the payment gateway's HTTP API. */
+ public class PaymentClient {
+ 
++  /** A successful charge: the gateway's id and the amount taken. */
+   public record Charge(String id, Money amount) {}
+ 
+   private static final Pattern ID = Pattern.compile("\"id\"\\s*:\\s*\"([^\"]+)\"");
+diff --git a/src/main/java/shop/TaxTable.java b/src/main/java/shop/TaxTable.java
+index 1c084b4..8c88932 100644
+--- a/src/main/java/shop/TaxTable.java
++++ b/src/main/java/shop/TaxTable.java
+@@ -21,7 +21,7 @@ public class TaxTable {
+   }
+ 
+   public BigDecimal rateFor(String region) {
+-    String rate = rates.getProperty(region.toUpperCase(Locale.ROOT));
++    String rate = rates.getProperty(region);
+     if (rate == null) {
+       throw new IllegalArgumentException("Unknown tax region: " + region);
+     }

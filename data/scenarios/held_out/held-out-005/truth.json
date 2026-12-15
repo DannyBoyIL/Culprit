@@ -1,0 +1,19 @@
+{
+  "id" : "held-out-005",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "invoice-dir-missing",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The runner's configured invoice directory does not exist."
+  } ],
+  "noise" : [ "rename-reserve-all" ],
+  "env" : {
+    "INVOICE_DIR" : "/var/shop/invoices"
+  },
+  "failures" : [ {
+    "test" : "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory",
+    "outcome" : "FAILED",
+    "fault" : "invoice-dir-missing"
+  } ]
+}

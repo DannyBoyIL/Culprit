@@ -1,0 +1,31 @@
+Changes in this build
+
+- Simplify status transitions
+- Document Inventory.add
+
+
+diff --git a/src/main/java/shop/Inventory.java b/src/main/java/shop/Inventory.java
+index f03e081..776d72f 100644
+--- a/src/main/java/shop/Inventory.java
++++ b/src/main/java/shop/Inventory.java
+@@ -8,6 +8,7 @@ public class Inventory {
+ 
+   private final Map<String, Integer> stock = new HashMap<>();
+ 
++  /** Adds delivered stock for a SKU. */
+   public void add(String sku, int quantity) {
+     stock.merge(sku, quantity, Integer::sum);
+   }
+diff --git a/src/main/java/shop/OrderStatus.java b/src/main/java/shop/OrderStatus.java
+index cbca6bf..4413ef3 100644
+--- a/src/main/java/shop/OrderStatus.java
++++ b/src/main/java/shop/OrderStatus.java
+@@ -11,7 +11,7 @@ public enum OrderStatus {
+   public boolean canMoveTo(OrderStatus next) {
+     return switch (this) {
+       case NEW -> Set.of(PAID, CANCELLED).contains(next);
+-      case PAID -> Set.of(SHIPPED, CANCELLED).contains(next);
++      case PAID -> Set.of(SHIPPED).contains(next);
+       case SHIPPED, CANCELLED -> false;
+     };
+   }

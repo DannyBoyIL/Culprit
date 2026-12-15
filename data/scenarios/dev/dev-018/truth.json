@@ -1,0 +1,76 @@
+{
+  "id" : "dev-018",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "ci-database-down",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The CI database is not reachable (connection refused)."
+  }, {
+    "id" : "due-date-off-by-one",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/DueDates.java" ],
+    "summary" : "The due date is one day early."
+  } ],
+  "noise" : [ "doc-inventory-add" ],
+  "env" : {
+    "SHOP_DB_URL" : "jdbc:postgresql://localhost:1/shop"
+  },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.CheckoutServiceTest#reservesTheStock",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.DueDatesTest#anInvoiceIsNotOverdueOnItsDueDate",
+    "outcome" : "FAILED",
+    "fault" : "due-date-off-by-one"
+  }, {
+    "test" : "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue",
+    "outcome" : "FAILED",
+    "fault" : "due-date-off-by-one"
+  }, {
+    "test" : "shop.DueDatesTest#dueDateAddsThePaymentTerms",
+    "outcome" : "FAILED",
+    "fault" : "due-date-off-by-one"
+  }, {
+    "test" : "shop.OrderRepositoryTest#countsOrdersByStatus",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#savesAndFindsAnOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#updatesTheStatus",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#updatingAMissingOrderFails",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  } ]
+}

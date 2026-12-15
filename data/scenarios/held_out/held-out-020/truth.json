@@ -1,0 +1,39 @@
+{
+  "id" : "held-out-020",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "new-test-wrong-exception",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/OrderRepositoryTest.java" ],
+    "summary" : "The new test expects findById to throw; it returns an empty Optional."
+  }, {
+    "id" : "csv-separator-changed",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/InvoiceExporter.java" ],
+    "summary" : "The invoice CSV uses semicolons."
+  }, {
+    "id" : "flaky-sandbox-checkout-test",
+    "category" : "FLAKY",
+    "files" : [ "src/test/java/shop/CheckoutServiceTest.java" ],
+    "summary" : "The new checkout test calls a shared sandbox whose first request times out; it passes on rerun."
+  } ],
+  "noise" : [ "rename-reserve-all" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#checksOutThroughTheSharedSandbox",
+    "outcome" : "FLAKY",
+    "fault" : "flaky-sandbox-checkout-test"
+  }, {
+    "test" : "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)",
+    "outcome" : "FAILED",
+    "fault" : "csv-separator-changed"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)",
+    "outcome" : "FAILED",
+    "fault" : "csv-separator-changed"
+  }, {
+    "test" : "shop.OrderRepositoryTest#findingAMissingOrderFails",
+    "outcome" : "FAILED",
+    "fault" : "new-test-wrong-exception"
+  } ]
+}

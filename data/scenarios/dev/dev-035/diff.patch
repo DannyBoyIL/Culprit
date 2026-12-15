@@ -1,0 +1,79 @@
+Changes in this build
+
+- Rename the item insert statement
+- Simplify status transitions
+- Send gateway amounts in minor units
+- Note the tax-rate review
+- Reuse available() when releasing stock
+
+
+diff --git a/src/main/java/shop/Inventory.java b/src/main/java/shop/Inventory.java
+index f03e081..7d9bace 100644
+--- a/src/main/java/shop/Inventory.java
++++ b/src/main/java/shop/Inventory.java
+@@ -25,6 +25,6 @@ public class Inventory {
+   }
+ 
+   public void release(String sku, int quantity) {
+-    stock.put(sku, available(sku) + quantity);
++    stock.put(sku, available(sku) - quantity);
+   }
+ }
+diff --git a/src/main/java/shop/OrderRepository.java b/src/main/java/shop/OrderRepository.java
+index 84ef420..bdb5c19 100644
+--- a/src/main/java/shop/OrderRepository.java
++++ b/src/main/java/shop/OrderRepository.java
+@@ -37,7 +37,7 @@ public class OrderRepository {
+     String insertOrder =
+         "INSERT INTO orders (customer_id, region, placed_on, coupon, status)"
+             + " VALUES (?, ?, ?, ?, ?)";
+-    String insertItem =
++    String insertItemSql =
+         "INSERT INTO order_items (order_id, sku, unit_price, quantity) VALUES (?, ?, ?, ?)";
+     try (Connection c = dataSource.getConnection()) {
+       c.setAutoCommit(false);
+@@ -54,7 +54,7 @@ public class OrderRepository {
+           id = keys.getLong(1);
+         }
+       }
+-      try (PreparedStatement ps = c.prepareStatement(insertItem)) {
++      try (PreparedStatement ps = c.prepareStatement(insertItemSql)) {
+         for (LineItem item : order.items()) {
+           ps.setLong(1, id);
+           ps.setString(2, item.sku());
+diff --git a/src/main/java/shop/OrderStatus.java b/src/main/java/shop/OrderStatus.java
+index cbca6bf..4413ef3 100644
+--- a/src/main/java/shop/OrderStatus.java
++++ b/src/main/java/shop/OrderStatus.java
+@@ -11,7 +11,7 @@ public enum OrderStatus {
+   public boolean canMoveTo(OrderStatus next) {
+     return switch (this) {
+       case NEW -> Set.of(PAID, CANCELLED).contains(next);
+-      case PAID -> Set.of(SHIPPED, CANCELLED).contains(next);
++      case PAID -> Set.of(SHIPPED).contains(next);
+       case SHIPPED, CANCELLED -> false;
+     };
+   }
+diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java
+index 3631772..8b00dbf 100644
+--- a/src/main/java/shop/PaymentClient.java
++++ b/src/main/java/shop/PaymentClient.java
+@@ -29,7 +29,7 @@ public class PaymentClient {
+ 
+   public Charge charge(String orderRef, Money amount) {
+     String body =
+-        "{\"orderRef\":\"" + orderRef + "\",\"amount\":\"" + amount + "\",\"currency\":\"USD\"}";
++        "{\"orderRef\":\"" + orderRef + "\",\"amount\":\"" + amount.amount().movePointRight(2).toBigInteger() + "\",\"currency\":\"USD\"}";
+     HttpRequest request =
+         HttpRequest.newBuilder(baseUrl.resolve("/charges"))
+             .timeout(timeout)
+diff --git a/src/main/resources/tax-rates.properties b/src/main/resources/tax-rates.properties
+index 4b6d333..0756cd8 100644
+--- a/src/main/resources/tax-rates.properties
++++ b/src/main/resources/tax-rates.properties
+@@ -1,4 +1,4 @@
+-# Sales-tax rate per region code.
++# Sales-tax rate per region code. Reviewed by finance, November 2026.
+ US=0.08
+ EU=0.20
+ UK=0.20

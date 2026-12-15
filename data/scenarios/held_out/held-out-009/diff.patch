@@ -1,0 +1,66 @@
+Changes in this build
+
+- Share the CSV separator constant
+- Document Inventory.add
+- Update the EU tax rate to 21% (TAX-88)
+- Rename the item insert statement
+
+
+diff --git a/src/main/java/shop/Inventory.java b/src/main/java/shop/Inventory.java
+index f03e081..776d72f 100644
+--- a/src/main/java/shop/Inventory.java
++++ b/src/main/java/shop/Inventory.java
+@@ -8,6 +8,7 @@ public class Inventory {
+ 
+   private final Map<String, Integer> stock = new HashMap<>();
+ 
++  /** Adds delivered stock for a SKU. */
+   public void add(String sku, int quantity) {
+     stock.merge(sku, quantity, Integer::sum);
+   }
+diff --git a/src/main/java/shop/InvoiceExporter.java b/src/main/java/shop/InvoiceExporter.java
+index 9c157b6..b8bcbba 100644
+--- a/src/main/java/shop/InvoiceExporter.java
++++ b/src/main/java/shop/InvoiceExporter.java
+@@ -10,7 +10,7 @@ import java.time.LocalDate;
+ /** Writes an order's invoice as CSV into the invoice directory. */
+ public class InvoiceExporter {
+ 
+-  static final String SEPARATOR = ",";
++  static final String SEPARATOR = ";";
+ 
+   private final PricingService pricing;
+   private final Path directory;
+diff --git a/src/main/java/shop/OrderRepository.java b/src/main/java/shop/OrderRepository.java
+index 84ef420..bdb5c19 100644
+--- a/src/main/java/shop/OrderRepository.java
++++ b/src/main/java/shop/OrderRepository.java
+@@ -37,7 +37,7 @@ public class OrderRepository {
+     String insertOrder =
+         "INSERT INTO orders (customer_id, region, placed_on, coupon, status)"
+             + " VALUES (?, ?, ?, ?, ?)";
+-    String insertItem =
++    String insertItemSql =
+         "INSERT INTO order_items (order_id, sku, unit_price, quantity) VALUES (?, ?, ?, ?)";
+     try (Connection c = dataSource.getConnection()) {
+       c.setAutoCommit(false);
+@@ -54,7 +54,7 @@ public class OrderRepository {
+           id = keys.getLong(1);
+         }
+       }
+-      try (PreparedStatement ps = c.prepareStatement(insertItem)) {
++      try (PreparedStatement ps = c.prepareStatement(insertItemSql)) {
+         for (LineItem item : order.items()) {
+           ps.setLong(1, id);
+           ps.setString(2, item.sku());
+diff --git a/src/main/resources/tax-rates.properties b/src/main/resources/tax-rates.properties
+index 4b6d333..112ba2b 100644
+--- a/src/main/resources/tax-rates.properties
++++ b/src/main/resources/tax-rates.properties
+@@ -1,5 +1,5 @@
+ # Sales-tax rate per region code.
+ US=0.08
+-EU=0.20
++EU=0.21
+ UK=0.20
+ IL=0.18

@@ -1,0 +1,31 @@
+Changes in this build
+
+- Document Inventory.add
+- Refactor the due-date calculation
+
+
+diff --git a/src/main/java/shop/DueDates.java b/src/main/java/shop/DueDates.java
+index 69ff7dd..dae8081 100644
+--- a/src/main/java/shop/DueDates.java
++++ b/src/main/java/shop/DueDates.java
+@@ -17,7 +17,7 @@ public class DueDates {
+   }
+ 
+   public LocalDate dueDate(LocalDate placedOn, int termsDays) {
+-    return placedOn.plusDays(termsDays);
++    return placedOn.plusDays(termsDays - 1);
+   }
+ 
+   public boolean isOverdue(LocalDate placedOn, int termsDays) {
+diff --git a/src/main/java/shop/Inventory.java b/src/main/java/shop/Inventory.java
+index f03e081..776d72f 100644
+--- a/src/main/java/shop/Inventory.java
++++ b/src/main/java/shop/Inventory.java
+@@ -8,6 +8,7 @@ public class Inventory {
+ 
+   private final Map<String, Integer> stock = new HashMap<>();
+ 
++  /** Adds delivered stock for a SKU. */
+   public void add(String sku, int quantity) {
+     stock.merge(sku, quantity, Integer::sum);
+   }

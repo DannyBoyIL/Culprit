@@ -1,0 +1,43 @@
+{
+  "id" : "dev-040",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "loyalty-threshold-exclusive",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/Money.java" ],
+    "summary" : "isAtLeast became strictly greater, so an order of exactly 100.00 loses its loyalty discount."
+  }, {
+    "id" : "paid-cannot-cancel",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/OrderStatus.java" ],
+    "summary" : "A paid order can no longer be cancelled."
+  }, {
+    "id" : "decline-read-as-success",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/PaymentClient.java" ],
+    "summary" : "A declined charge (402) is parsed as a success, so the decline is lost and the missing id breaks parsing."
+  } ],
+  "noise" : [ "doc-inventory-add" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "decline-read-as-success"
+  }, {
+    "test" : "shop.MoneyTest#comparesInclusively",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-threshold-exclusive"
+  }, {
+    "test" : "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled",
+    "outcome" : "FAILED",
+    "fault" : "paid-cannot-cancel"
+  }, {
+    "test" : "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason",
+    "outcome" : "FAILED",
+    "fault" : "decline-read-as-success"
+  }, {
+    "test" : "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100",
+    "outcome" : "FAILED",
+    "fault" : "loyalty-threshold-exclusive"
+  } ]
+}

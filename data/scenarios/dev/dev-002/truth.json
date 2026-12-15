@@ -1,0 +1,59 @@
+{
+  "id" : "dev-002",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "ci-database-down",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The CI database is not reachable (connection refused)."
+  } ],
+  "noise" : [ "rename-item-insert", "note-tax-review" ],
+  "env" : {
+    "SHOP_DB_URL" : "jdbc:postgresql://localhost:1/shop"
+  },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.CheckoutServiceTest#reservesTheStock",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#countsOrdersByStatus",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#savesAndFindsAnOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#updatesTheStatus",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#updatingAMissingOrderFails",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  } ]
+}

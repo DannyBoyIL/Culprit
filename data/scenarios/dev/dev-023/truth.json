@@ -1,0 +1,42 @@
+{
+  "id" : "dev-023",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "rounding-truncates",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/Money.java" ],
+    "summary" : "Money rounds down instead of half-up, so tax and totals lose a cent."
+  }, {
+    "id" : "flaky-sandbox-payment-test",
+    "category" : "FLAKY",
+    "files" : [ "src/test/java/shop/PaymentClientTest.java" ],
+    "summary" : "The new test calls a shared sandbox whose first request is slower than the client timeout; it passes on rerun."
+  } ],
+  "noise" : [ "rename-reserve-all", "doc-charge-record" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.MoneyTest#multipliesByRateAndRounds",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.MoneyTest#roundsHalfUpToCents",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  }, {
+    "test" : "shop.PaymentClientTest#chargesThroughTheSharedSandbox",
+    "outcome" : "FLAKY",
+    "fault" : "flaky-sandbox-payment-test"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfASmallUsOrder",
+    "outcome" : "FAILED",
+    "fault" : "rounding-truncates"
+  } ]
+}

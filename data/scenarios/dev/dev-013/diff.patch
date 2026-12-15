@@ -1,0 +1,66 @@
+Changes in this build
+
+- Simplify status transitions
+- Note the tax-rate review
+- Rename reserveAll to reserveItems
+- Refactor the due-date calculation
+
+
+diff --git a/src/main/java/shop/CheckoutService.java b/src/main/java/shop/CheckoutService.java
+index afea15f..78b663e 100644
+--- a/src/main/java/shop/CheckoutService.java
++++ b/src/main/java/shop/CheckoutService.java
+@@ -22,7 +22,7 @@ public class CheckoutService {
+   }
+ 
+   public Receipt checkout(Order order) {
+-    List<LineItem> reserved = reserveAll(order);
++    List<LineItem> reserved = reserveItems(order);
+     Money total = pricing.total(order);
+     PaymentClient.Charge charge;
+     try {
+@@ -38,7 +38,7 @@ public class CheckoutService {
+     return new Receipt(id, total, charge.id());
+   }
+ 
+-  private List<LineItem> reserveAll(Order order) {
++  private List<LineItem> reserveItems(Order order) {
+     List<LineItem> reserved = new ArrayList<>();
+     try {
+       for (LineItem item : order.items()) {
+diff --git a/src/main/java/shop/DueDates.java b/src/main/java/shop/DueDates.java
+index 69ff7dd..dae8081 100644
+--- a/src/main/java/shop/DueDates.java
++++ b/src/main/java/shop/DueDates.java
+@@ -17,7 +17,7 @@ public class DueDates {
+   }
+ 
+   public LocalDate dueDate(LocalDate placedOn, int termsDays) {
+-    return placedOn.plusDays(termsDays);
++    return placedOn.plusDays(termsDays - 1);
+   }
+ 
+   public boolean isOverdue(LocalDate placedOn, int termsDays) {
+diff --git a/src/main/java/shop/OrderStatus.java b/src/main/java/shop/OrderStatus.java
+index cbca6bf..4413ef3 100644
+--- a/src/main/java/shop/OrderStatus.java
++++ b/src/main/java/shop/OrderStatus.java
+@@ -11,7 +11,7 @@ public enum OrderStatus {
+   public boolean canMoveTo(OrderStatus next) {
+     return switch (this) {
+       case NEW -> Set.of(PAID, CANCELLED).contains(next);
+-      case PAID -> Set.of(SHIPPED, CANCELLED).contains(next);
++      case PAID -> Set.of(SHIPPED).contains(next);
+       case SHIPPED, CANCELLED -> false;
+     };
+   }
+diff --git a/src/main/resources/tax-rates.properties b/src/main/resources/tax-rates.properties
+index 4b6d333..0756cd8 100644
+--- a/src/main/resources/tax-rates.properties
++++ b/src/main/resources/tax-rates.properties
+@@ -1,4 +1,4 @@
+-# Sales-tax rate per region code.
++# Sales-tax rate per region code. Reviewed by finance, November 2026.
+ US=0.08
+ EU=0.20
+ UK=0.20

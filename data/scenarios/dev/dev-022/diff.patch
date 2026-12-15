@@ -1,0 +1,58 @@
+Changes in this build
+
+- Add a UK coupon pricing test
+- Rename the item insert statement
+- Document the Charge record
+
+
+diff --git a/src/main/java/shop/OrderRepository.java b/src/main/java/shop/OrderRepository.java
+index 84ef420..bdb5c19 100644
+--- a/src/main/java/shop/OrderRepository.java
++++ b/src/main/java/shop/OrderRepository.java
+@@ -37,7 +37,7 @@ public class OrderRepository {
+     String insertOrder =
+         "INSERT INTO orders (customer_id, region, placed_on, coupon, status)"
+             + " VALUES (?, ?, ?, ?, ?)";
+-    String insertItem =
++    String insertItemSql =
+         "INSERT INTO order_items (order_id, sku, unit_price, quantity) VALUES (?, ?, ?, ?)";
+     try (Connection c = dataSource.getConnection()) {
+       c.setAutoCommit(false);
+@@ -54,7 +54,7 @@ public class OrderRepository {
+           id = keys.getLong(1);
+         }
+       }
+-      try (PreparedStatement ps = c.prepareStatement(insertItem)) {
++      try (PreparedStatement ps = c.prepareStatement(insertItemSql)) {
+         for (LineItem item : order.items()) {
+           ps.setLong(1, id);
+           ps.setString(2, item.sku());
+diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java
+index 3631772..dc2e8a5 100644
+--- a/src/main/java/shop/PaymentClient.java
++++ b/src/main/java/shop/PaymentClient.java
+@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
+ /** Charges an order through the payment gateway's HTTP API. */
+ public class PaymentClient {
+ 
++  /** A successful charge: the gateway's id and the amount taken. */
+   public record Charge(String id, Money amount) {}
+ 
+   private static final Pattern ID = Pattern.compile("\"id\"\\s*:\\s*\"([^\"]+)\"");
+diff --git a/src/test/java/shop/PricingServiceTest.java b/src/test/java/shop/PricingServiceTest.java
+index bf2b27e..4f85e05 100644
+--- a/src/test/java/shop/PricingServiceTest.java
++++ b/src/test/java/shop/PricingServiceTest.java
+@@ -57,6 +57,12 @@ class PricingServiceTest {
+     assertThat(pricing.total(Orders.smallUsOrder())).isEqualTo(Money.of("61.00"));
+   }
+ 
++  @Test
++  void totalOfAUkOrderWithACoupon() {
++    assertThat(pricing.total(order("UK", "SAVE5", item("SKU-1", "30.00", 1))))
++        .isEqualTo(Money.of("31.00"));
++  }
++
+   @Test
+   void totalOfALargeEuOrderWithACoupon() {
+     assertThat(pricing.total(order("EU", "WELCOME10", item("SKU-1", "80.00", 2))))

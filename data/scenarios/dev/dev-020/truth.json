@@ -1,0 +1,68 @@
+{
+  "id" : "dev-020",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "ci-database-down",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The CI database is not reachable (connection refused)."
+  }, {
+    "id" : "paid-cannot-cancel",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/OrderStatus.java" ],
+    "summary" : "A paid order can no longer be cancelled."
+  } ],
+  "noise" : [ "note-tax-review" ],
+  "env" : {
+    "SHOP_DB_URL" : "jdbc:postgresql://localhost:1/shop"
+  },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.CheckoutServiceTest#reservesTheStock",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#countsOrdersByStatus",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#savesAndFindsAnOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#updatesTheStatus",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderRepositoryTest#updatingAMissingOrderFails",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-down"
+  }, {
+    "test" : "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled",
+    "outcome" : "FAILED",
+    "fault" : "paid-cannot-cancel"
+  } ]
+}

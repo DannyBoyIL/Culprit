@@ -22,3 +22,8 @@ jobs:
           java-version: "21"
           cache: maven
       - run: ./mvnw -B verify
+      # The sample app the dataset is made from: its own suite must stay green, or the frozen
+      # scenarios no longer describe it.
+      - name: Subject app tests
+        run: ./mvnw -B test
+        working-directory: subject

@@ -1,0 +1,17 @@
+{
+  "id" : "dev-004",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "paid-cannot-cancel",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/OrderStatus.java" ],
+    "summary" : "A paid order can no longer be cancelled."
+  } ],
+  "noise" : [ "doc-inventory-add" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled",
+    "outcome" : "FAILED",
+    "fault" : "paid-cannot-cancel"
+  } ]
+}

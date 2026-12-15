@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuites errors="1" failures="1" name="shop" skipped="0" tests="51"><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="1" flakes="0" name="shop.CheckoutServiceTest" skipped="0" tests="5" time="0.012" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.CheckoutServiceTest" name="anItemOutOfStockChargesNothing" time="0.02"/>
+  <testcase classname="shop.CheckoutServiceTest" name="chargesTheTotalAndSavesAPaidOrder" time="0.054"/>
+  <testcase classname="shop.CheckoutServiceTest" name="reservesTheStock" time="0.019"/>
+  <testcase classname="shop.CheckoutServiceTest" name="theReceiptCarriesTheChargeId" time="0.016"/>
+  <testcase classname="shop.CheckoutServiceTest" name="aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" time="0.019">
+    <failure message="&#10;expected: 10&#10; but was: 8" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 10
+ but was: 8
+	at shop.CheckoutServiceTest.aDeclinedPaymentReleasesTheStockAndCancelsTheOrder(CheckoutServiceTest.java:63)
+]]></failure>
+    <rerunFailure message="&#10;expected: 10&#10; but was: 8" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 10
+ but was: 8
+	at shop.CheckoutServiceTest.aDeclinedPaymentReleasesTheStockAndCancelsTheOrder(CheckoutServiceTest.java:63)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="&#10;expected: 10&#10; but was: 8" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+expected: 10
+ but was: 8
+	at shop.CheckoutServiceTest.aDeclinedPaymentReleasesTheStockAndCancelsTheOrder(CheckoutServiceTest.java:63)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.DueDatesTest" skipped="0" tests="4" time="0.002" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.DueDatesTest" name="anInvoiceIsOverdueTheDayAfterItsDueDate" time="0.001"/>
+  <testcase classname="shop.DueDatesTest" name="anOrderPlacedTodayIsNotOverdue" time="0.0"/>
+  <testcase classname="shop.DueDatesTest" name="anInvoiceIsNotOverdueOnItsDueDate" time="0.0"/>
+  <testcase classname="shop.DueDatesTest" name="dueDateAddsThePaymentTerms" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.InventoryTest" skipped="0" tests="5" time="0.007" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.InventoryTest" name="reservingMoreThanAvailableFails" time="0.001"/>
+  <testcase classname="shop.InventoryTest" name="reservingTakesStock" time="0.001"/>
+  <testcase classname="shop.InventoryTest" name="reservingAllTheStockLeavesNone" time="0.0"/>
+  <testcase classname="shop.InventoryTest" name="anUnknownSkuHasNoStock" time="0.001"/>
+  <testcase classname="shop.InventoryTest" name="releasingPutsStockBack" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="1" failures="0" flakes="0" name="shop.InvoiceExporterTest" skipped="0" tests="3" time="0.001" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.InvoiceExporterTest" name="theInvoiceIsDatedToday(Path)" time="0.005"/>
+  <testcase classname="shop.InvoiceExporterTest" name="writesToTheConfiguredInvoiceDirectory" time="0.002">
+    <error message="Cannot write invoice /var/shop/invoices/invoice-cust-1-2026-11-02.csv" type="java.io.UncheckedIOException"><![CDATA[java.io.UncheckedIOException: Cannot write invoice /var/shop/invoices/invoice-cust-1-2026-11-02.csv
+	at shop.InvoiceExporter.export(InvoiceExporter.java:53)
+	at shop.InvoiceExporterTest.writesToTheConfiguredInvoiceDirectory(InvoiceExporterTest.java:39)
+Caused by: java.nio.file.NoSuchFileException: /var/shop/invoices/invoice-cust-1-2026-11-02.csv
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261)
+	at java.base/java.nio.file.spi.FileSystemProvider.newOutputStream(FileSystemProvider.java:482)
+	at java.base/java.nio.file.Files.newOutputStream(Files.java:228)
+	at java.base/java.nio.file.Files.write(Files.java:3505)
+	at java.base/java.nio.file.Files.writeString(Files.java:3727)
+	at java.base/java.nio.file.Files.writeString(Files.java:3667)
+	at shop.InvoiceExporter.export(InvoiceExporter.java:51)
+	... 1 more
+]]></error>
+    <rerunError message="Cannot write invoice /var/shop/invoices/invoice-cust-1-2026-11-02.csv" type="java.io.UncheckedIOException">
+      <stackTrace><![CDATA[java.io.UncheckedIOException: Cannot write invoice /var/shop/invoices/invoice-cust-1-2026-11-02.csv
+	at shop.InvoiceExporter.export(InvoiceExporter.java:53)
+	at shop.InvoiceExporterTest.writesToTheConfiguredInvoiceDirectory(InvoiceExporterTest.java:39)
+Caused by: java.nio.file.NoSuchFileException: /var/shop/invoices/invoice-cust-1-2026-11-02.csv
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261)
+	at java.base/java.nio.file.spi.FileSystemProvider.newOutputStream(FileSystemProvider.java:482)
+	at java.base/java.nio.file.Files.newOutputStream(Files.java:228)
+	at java.base/java.nio.file.Files.write(Files.java:3505)
+	at java.base/java.nio.file.Files.writeString(Files.java:3727)
+	at java.base/java.nio.file.Files.writeString(Files.java:3667)
+	at shop.InvoiceExporter.export(InvoiceExporter.java:51)
+	... 1 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot write invoice /var/shop/invoices/invoice-cust-1-2026-11-02.csv" type="java.io.UncheckedIOException">
+      <stackTrace><![CDATA[java.io.UncheckedIOException: Cannot write invoice /var/shop/invoices/invoice-cust-1-2026-11-02.csv
+	at shop.InvoiceExporter.export(InvoiceExporter.java:53)
+	at shop.InvoiceExporterTest.writesToTheConfiguredInvoiceDirectory(InvoiceExporterTest.java:39)
+Caused by: java.nio.file.NoSuchFileException: /var/shop/invoices/invoice-cust-1-2026-11-02.csv
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261)
+	at java.base/java.nio.file.spi.FileSystemProvider.newOutputStream(FileSystemProvider.java:482)
+	at java.base/java.nio.file.Files.newOutputStream(Files.java:228)
+	at java.base/java.nio.file.Files.write(Files.java:3505)
+	at java.base/java.nio.file.Files.writeString(Files.java:3727)
+	at java.base/java.nio.file.Files.writeString(Files.java:3667)
+	at shop.InvoiceExporter.export(InvoiceExporter.java:51)
+	... 1 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.InvoiceExporterTest" name="writesOneLinePerItemAndTheTotals(Path)" time="0.001"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.LineItemTest" skipped="0" tests="2" time="0.032" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.LineItemTest" name="rejectsAZeroQuantity" time="0.025"/>
+  <testcase classname="shop.LineItemTest" name="totalIsUnitPriceTimesQuantity" time="0.003"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.MoneyTest" skipped="0" tests="5" time="0.002" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.MoneyTest" name="comparesInclusively" time="0.0"/>
+  <testcase classname="shop.MoneyTest" name="multipliesByQuantity" time="0.0"/>
+  <testcase classname="shop.MoneyTest" name="addsAndSubtracts" time="0.001"/>
+  <testcase classname="shop.MoneyTest" name="roundsHalfUpToCents" time="0.0"/>
+  <testcase classname="shop.MoneyTest" name="multipliesByRateAndRounds" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.OrderRepositoryTest" skipped="0" tests="6" time="1.634" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.OrderRepositoryTest" name="savesAndFindsAnOrder" time="1.522"/>
+  <testcase classname="shop.OrderRepositoryTest" name="updatingAMissingOrderFails" time="0.015"/>
+  <testcase classname="shop.OrderRepositoryTest" name="findsACustomersOrdersNewestFirst" time="0.032"/>
+  <testcase classname="shop.OrderRepositoryTest" name="savesTheItemsWithTheirPrices" time="0.017"/>
+  <testcase classname="shop.OrderRepositoryTest" name="countsOrdersByStatus" time="0.026"/>
+  <testcase classname="shop.OrderRepositoryTest" name="updatesTheStatus" time="0.017"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.OrderStatusTest" skipped="0" tests="4" time="0.001" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.OrderStatusTest" name="anIllegalMoveIsRefused" time="0.0"/>
+  <testcase classname="shop.OrderStatusTest" name="aNewOrderCanBePaidOrCancelled" time="0.0"/>
+  <testcase classname="shop.OrderStatusTest" name="aPaidOrderCanShipOrBeCancelled" time="0.0"/>
+  <testcase classname="shop.OrderStatusTest" name="aShippedOrderIsFinal" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.PaymentClientTest" skipped="0" tests="5" time="0.016" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.PaymentClientTest" name="aGatewayErrorIsReported" time="0.003"/>
+  <testcase classname="shop.PaymentClientTest" name="anApprovedChargeReturnsTheGatewayId" time="0.002"/>
+  <testcase classname="shop.PaymentClientTest" name="sendsTheAmountAsADecimalString" time="0.002"/>
+  <testcase classname="shop.PaymentClientTest" name="anUnreachableGatewayIsReported" time="0.002"/>
+  <testcase classname="shop.PaymentClientTest" name="aDeclinedChargeThrowsWithTheReason" time="0.006"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.PricingServiceTest" skipped="0" tests="9" time="0.007" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.PricingServiceTest" name="noDiscountBelowTheLoyaltyThreshold" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="taxIsChargedOnTheDiscountedAmount" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="loyaltyDiscountStartsAtExactly100" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="subtotalSumsTheLines" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="loyaltyDiscountIsTenPercent" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="anUnknownCouponIsRefused" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="totalOfASmallUsOrder" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="totalOfALargeEuOrderWithACoupon" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="couponTakesAFixedAmountOff" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.TaxTableTest" skipped="0" tests="3" time="0.002" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.TaxTableTest" name="acceptsLowerCaseRegionCodes" time="0.001"/>
+  <testcase classname="shop.TaxTableTest" name="refusesAnUnknownRegion" time="0.001"/>
+  <testcase classname="shop.TaxTableTest" name="knowsTheUsRate" time="0.0"/>
+</testsuite></testsuites>

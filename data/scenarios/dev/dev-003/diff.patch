@@ -1,0 +1,41 @@
+Changes in this build
+
+- Rename reserveAll to reserveItems
+- Raise the loyalty discount to 15% (PRICING-212)
+
+
+diff --git a/src/main/java/shop/CheckoutService.java b/src/main/java/shop/CheckoutService.java
+index afea15f..78b663e 100644
+--- a/src/main/java/shop/CheckoutService.java
++++ b/src/main/java/shop/CheckoutService.java
+@@ -22,7 +22,7 @@ public class CheckoutService {
+   }
+ 
+   public Receipt checkout(Order order) {
+-    List<LineItem> reserved = reserveAll(order);
++    List<LineItem> reserved = reserveItems(order);
+     Money total = pricing.total(order);
+     PaymentClient.Charge charge;
+     try {
+@@ -38,7 +38,7 @@ public class CheckoutService {
+     return new Receipt(id, total, charge.id());
+   }
+ 
+-  private List<LineItem> reserveAll(Order order) {
++  private List<LineItem> reserveItems(Order order) {
+     List<LineItem> reserved = new ArrayList<>();
+     try {
+       for (LineItem item : order.items()) {
+diff --git a/src/main/java/shop/PricingService.java b/src/main/java/shop/PricingService.java
+index c42697d..2e1a341 100644
+--- a/src/main/java/shop/PricingService.java
++++ b/src/main/java/shop/PricingService.java
+@@ -7,7 +7,7 @@ import java.util.Map;
+ public class PricingService {
+ 
+   static final Money LOYALTY_THRESHOLD = Money.of("100.00");
+-  static final BigDecimal LOYALTY_RATE = new BigDecimal("0.10");
++  static final BigDecimal LOYALTY_RATE = new BigDecimal("0.15");
+   static final Map<String, Money> COUPONS =
+       Map.of("SAVE5", Money.of("5.00"), "WELCOME10", Money.of("10.00"));
+ 

@@ -1,0 +1,32 @@
+{
+  "id" : "dev-028",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "runner-timezone",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The runner's timezone puts its date on a different day than UTC."
+  }, {
+    "id" : "flaky-sandbox-payment-test",
+    "category" : "FLAKY",
+    "files" : [ "src/test/java/shop/PaymentClientTest.java" ],
+    "summary" : "The new test calls a shared sandbox whose first request is slower than the client timeout; it passes on rerun."
+  } ],
+  "noise" : [ "note-tax-review" ],
+  "env" : {
+    "TZ" : "Etc/GMT-14"
+  },
+  "failures" : [ {
+    "test" : "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue",
+    "outcome" : "FAILED",
+    "fault" : "runner-timezone"
+  }, {
+    "test" : "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)",
+    "outcome" : "FAILED",
+    "fault" : "runner-timezone"
+  }, {
+    "test" : "shop.PaymentClientTest#chargesThroughTheSharedSandbox",
+    "outcome" : "FLAKY",
+    "fault" : "flaky-sandbox-payment-test"
+  } ]
+}

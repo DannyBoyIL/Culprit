@@ -1,0 +1,47 @@
+{
+  "id" : "dev-035",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "amount-in-cents",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/PaymentClient.java" ],
+    "summary" : "The client sends the amount in cents while the gateway expects a decimal amount."
+  }, {
+    "id" : "paid-cannot-cancel",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/OrderStatus.java" ],
+    "summary" : "A paid order can no longer be cancelled."
+  }, {
+    "id" : "release-subtracts",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/Inventory.java" ],
+    "summary" : "Releasing stock subtracts instead of adding it back."
+  } ],
+  "noise" : [ "note-tax-review", "rename-item-insert" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "release-subtracts"
+  }, {
+    "test" : "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing",
+    "outcome" : "FAILED",
+    "fault" : "release-subtracts"
+  }, {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "amount-in-cents"
+  }, {
+    "test" : "shop.InventoryTest#releasingPutsStockBack",
+    "outcome" : "FAILED",
+    "fault" : "release-subtracts"
+  }, {
+    "test" : "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled",
+    "outcome" : "FAILED",
+    "fault" : "paid-cannot-cancel"
+  }, {
+    "test" : "shop.PaymentClientTest#sendsTheAmountAsADecimalString",
+    "outcome" : "FAILED",
+    "fault" : "amount-in-cents"
+  } ]
+}

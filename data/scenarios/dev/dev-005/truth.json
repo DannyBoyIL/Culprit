@@ -1,0 +1,29 @@
+{
+  "id" : "dev-005",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "inventory-fixture-typo",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/InventoryTest.java" ],
+    "summary" : "The test fixture stocks SKU-l (letter l) while the tests use SKU-1."
+  } ],
+  "noise" : [ "note-tax-review" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.InventoryTest#releasingPutsStockBack",
+    "outcome" : "FAILED",
+    "fault" : "inventory-fixture-typo"
+  }, {
+    "test" : "shop.InventoryTest#reservingAllTheStockLeavesNone",
+    "outcome" : "FAILED",
+    "fault" : "inventory-fixture-typo"
+  }, {
+    "test" : "shop.InventoryTest#reservingMoreThanAvailableFails",
+    "outcome" : "FAILED",
+    "fault" : "inventory-fixture-typo"
+  }, {
+    "test" : "shop.InventoryTest#reservingTakesStock",
+    "outcome" : "FAILED",
+    "fault" : "inventory-fixture-typo"
+  } ]
+}

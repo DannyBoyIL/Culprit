@@ -1,0 +1,28 @@
+Changes in this build
+
+- Handle 402 like 201 for gateway v2
+- Document the Charge record
+
+
+diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java
+index 3631772..1c25fe7 100644
+--- a/src/main/java/shop/PaymentClient.java
++++ b/src/main/java/shop/PaymentClient.java
+@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
+ /** Charges an order through the payment gateway's HTTP API. */
+ public class PaymentClient {
+ 
++  /** A successful charge: the gateway's id and the amount taken. */
+   public record Charge(String id, Money amount) {}
+ 
+   private static final Pattern ID = Pattern.compile("\"id\"\\s*:\\s*\"([^\"]+)\"");
+@@ -46,8 +47,7 @@ public class PaymentClient {
+       throw new PaymentGatewayException("Interrupted while charging " + orderRef, e);
+     }
+     return switch (response.statusCode()) {
+-      case 201 -> new Charge(extract(ID, response.body()), amount);
+-      case 402 -> throw new PaymentDeclinedException(extract(REASON, response.body()));
++      case 201, 402 -> new Charge(extract(ID, response.body()), amount);
+       default ->
+           throw new PaymentGatewayException(
+               "Unexpected gateway status " + response.statusCode() + " for " + orderRef, null);

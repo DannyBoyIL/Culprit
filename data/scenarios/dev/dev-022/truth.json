@@ -1,0 +1,32 @@
+{
+  "id" : "dev-022",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "new-test-wrong-total",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/PricingServiceTest.java" ],
+    "summary" : "The new test expects tax on the amount before the coupon (31.00); the code taxes the discounted amount (30.00)."
+  }, {
+    "id" : "runner-timezone",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The runner's timezone puts its date on a different day than UTC."
+  } ],
+  "noise" : [ "rename-item-insert", "doc-charge-record" ],
+  "env" : {
+    "TZ" : "Etc/GMT-14"
+  },
+  "failures" : [ {
+    "test" : "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue",
+    "outcome" : "FAILED",
+    "fault" : "runner-timezone"
+  }, {
+    "test" : "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)",
+    "outcome" : "FAILED",
+    "fault" : "runner-timezone"
+  }, {
+    "test" : "shop.PricingServiceTest#totalOfAUkOrderWithACoupon",
+    "outcome" : "FAILED",
+    "fault" : "new-test-wrong-total"
+  } ]
+}

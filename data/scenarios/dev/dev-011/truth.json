@@ -1,0 +1,17 @@
+{
+  "id" : "dev-011",
+  "split" : "dev",
+  "faults" : [ {
+    "id" : "flaky-sandbox-payment-test",
+    "category" : "FLAKY",
+    "files" : [ "src/test/java/shop/PaymentClientTest.java" ],
+    "summary" : "The new test calls a shared sandbox whose first request is slower than the client timeout; it passes on rerun."
+  } ],
+  "noise" : [ "doc-inventory-add" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.PaymentClientTest#chargesThroughTheSharedSandbox",
+    "outcome" : "FLAKY",
+    "fault" : "flaky-sandbox-payment-test"
+  } ]
+}

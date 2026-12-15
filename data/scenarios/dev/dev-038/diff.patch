@@ -1,0 +1,68 @@
+Changes in this build
+
+- Simplify status transitions
+- Simplify the order total calculation
+- Rename reserveAll to reserveItems
+- Tidy Money comparisons
+
+
+diff --git a/src/main/java/shop/CheckoutService.java b/src/main/java/shop/CheckoutService.java
+index afea15f..78b663e 100644
+--- a/src/main/java/shop/CheckoutService.java
++++ b/src/main/java/shop/CheckoutService.java
+@@ -22,7 +22,7 @@ public class CheckoutService {
+   }
+ 
+   public Receipt checkout(Order order) {
+-    List<LineItem> reserved = reserveAll(order);
++    List<LineItem> reserved = reserveItems(order);
+     Money total = pricing.total(order);
+     PaymentClient.Charge charge;
+     try {
+@@ -38,7 +38,7 @@ public class CheckoutService {
+     return new Receipt(id, total, charge.id());
+   }
+ 
+-  private List<LineItem> reserveAll(Order order) {
++  private List<LineItem> reserveItems(Order order) {
+     List<LineItem> reserved = new ArrayList<>();
+     try {
+       for (LineItem item : order.items()) {
+diff --git a/src/main/java/shop/Money.java b/src/main/java/shop/Money.java
+index 8b7dd55..ace6fbf 100644
+--- a/src/main/java/shop/Money.java
++++ b/src/main/java/shop/Money.java
+@@ -33,7 +33,7 @@ public record Money(BigDecimal amount) implements Comparable<Money> {
+   }
+ 
+   public boolean isAtLeast(Money other) {
+-    return compareTo(other) >= 0;
++    return compareTo(other) > 0;
+   }
+ 
+   @Override
+diff --git a/src/main/java/shop/OrderStatus.java b/src/main/java/shop/OrderStatus.java
+index cbca6bf..4413ef3 100644
+--- a/src/main/java/shop/OrderStatus.java
++++ b/src/main/java/shop/OrderStatus.java
+@@ -11,7 +11,7 @@ public enum OrderStatus {
+   public boolean canMoveTo(OrderStatus next) {
+     return switch (this) {
+       case NEW -> Set.of(PAID, CANCELLED).contains(next);
+-      case PAID -> Set.of(SHIPPED, CANCELLED).contains(next);
++      case PAID -> Set.of(SHIPPED).contains(next);
+       case SHIPPED, CANCELLED -> false;
+     };
+   }
+diff --git a/src/main/java/shop/PricingService.java b/src/main/java/shop/PricingService.java
+index c42697d..bddfae6 100644
+--- a/src/main/java/shop/PricingService.java
++++ b/src/main/java/shop/PricingService.java
+@@ -48,6 +48,6 @@ public class PricingService {
+   }
+ 
+   public Money total(Order order) {
+-    return subtotal(order).minus(discount(order)).plus(tax(order));
++    return subtotal(order).minus(discount(order));
+   }
+ }

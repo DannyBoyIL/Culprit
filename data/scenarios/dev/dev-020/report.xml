@@ -1,0 +1,1110 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuites errors="11" failures="1" name="shop" skipped="0" tests="51"><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="5" failures="0" flakes="0" name="shop.CheckoutServiceTest" skipped="0" tests="5" time="0.006" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.CheckoutServiceTest" name="anItemOutOfStockChargesNothing" time="0.003">
+    <error message="Cannot create schema" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.CheckoutServiceTest.setUp(CheckoutServiceTest.java:22)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></error>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.CheckoutServiceTest.setUp(CheckoutServiceTest.java:22)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.CheckoutServiceTest.setUp(CheckoutServiceTest.java:22)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.CheckoutServiceTest" name="chargesTheTotalAndSavesAPaidOrder" time="0.002">
+    <error message="Cannot create schema" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.CheckoutServiceTest.setUp(CheckoutServiceTest.java:22)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></error>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.CheckoutServiceTest.setUp(CheckoutServiceTest.java:22)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.CheckoutServiceTest.setUp(CheckoutServiceTest.java:22)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.CheckoutServiceTest" name="reservesTheStock" time="0.002">
+    <error message="Cannot create schema" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.CheckoutServiceTest.setUp(CheckoutServiceTest.java:22)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></error>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.CheckoutServiceTest.setUp(CheckoutServiceTest.java:22)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.CheckoutServiceTest.setUp(CheckoutServiceTest.java:22)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.CheckoutServiceTest" name="theReceiptCarriesTheChargeId" time="0.001">
+    <error message="Cannot create schema" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.CheckoutServiceTest.setUp(CheckoutServiceTest.java:22)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></error>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.CheckoutServiceTest.setUp(CheckoutServiceTest.java:22)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.CheckoutServiceTest.setUp(CheckoutServiceTest.java:22)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.CheckoutServiceTest" name="aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" time="0.001">
+    <error message="Cannot create schema" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.CheckoutServiceTest.setUp(CheckoutServiceTest.java:22)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></error>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.CheckoutServiceTest.setUp(CheckoutServiceTest.java:22)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.CheckoutServiceTest.setUp(CheckoutServiceTest.java:22)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.DueDatesTest" skipped="0" tests="4" time="0.005" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.DueDatesTest" name="anInvoiceIsOverdueTheDayAfterItsDueDate" time="0.002"/>
+  <testcase classname="shop.DueDatesTest" name="anOrderPlacedTodayIsNotOverdue" time="0.002"/>
+  <testcase classname="shop.DueDatesTest" name="anInvoiceIsNotOverdueOnItsDueDate" time="0.0"/>
+  <testcase classname="shop.DueDatesTest" name="dueDateAddsThePaymentTerms" time="0.001"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.InventoryTest" skipped="0" tests="5" time="0.005" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.InventoryTest" name="reservingMoreThanAvailableFails" time="0.002"/>
+  <testcase classname="shop.InventoryTest" name="reservingTakesStock" time="0.001"/>
+  <testcase classname="shop.InventoryTest" name="reservingAllTheStockLeavesNone" time="0.0"/>
+  <testcase classname="shop.InventoryTest" name="anUnknownSkuHasNoStock" time="0.0"/>
+  <testcase classname="shop.InventoryTest" name="releasingPutsStockBack" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.InvoiceExporterTest" skipped="0" tests="3" time="0.021" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.InvoiceExporterTest" name="theInvoiceIsDatedToday(Path)" time="0.017"/>
+  <testcase classname="shop.InvoiceExporterTest" name="writesToTheConfiguredInvoiceDirectory" time="0.001"/>
+  <testcase classname="shop.InvoiceExporterTest" name="writesOneLinePerItemAndTheTotals(Path)" time="0.001"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.LineItemTest" skipped="0" tests="2" time="0.029" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.LineItemTest" name="rejectsAZeroQuantity" time="0.022"/>
+  <testcase classname="shop.LineItemTest" name="totalIsUnitPriceTimesQuantity" time="0.002"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.MoneyTest" skipped="0" tests="5" time="0.002" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.MoneyTest" name="comparesInclusively" time="0.001"/>
+  <testcase classname="shop.MoneyTest" name="multipliesByQuantity" time="0.0"/>
+  <testcase classname="shop.MoneyTest" name="addsAndSubtracts" time="0.0"/>
+  <testcase classname="shop.MoneyTest" name="roundsHalfUpToCents" time="0.001"/>
+  <testcase classname="shop.MoneyTest" name="multipliesByRateAndRounds" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="6" failures="0" flakes="0" name="shop.OrderRepositoryTest" skipped="0" tests="6" time="0.005" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.OrderRepositoryTest" name="savesAndFindsAnOrder" time="0.028">
+    <error message="Cannot create schema" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></error>
+    <system-err><![CDATA[SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+]]></system-err>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.OrderRepositoryTest" name="updatingAMissingOrderFails" time="0.002">
+    <error message="Cannot create schema" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></error>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.OrderRepositoryTest" name="findsACustomersOrdersNewestFirst" time="0.001">
+    <error message="Cannot create schema" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></error>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.OrderRepositoryTest" name="savesTheItemsWithTheirPrices" time="0.001">
+    <error message="Cannot create schema" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></error>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.OrderRepositoryTest" name="countsOrdersByStatus" time="0.001">
+    <error message="Cannot create schema" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></error>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase classname="shop.OrderRepositoryTest" name="updatesTheStatus" time="0.001">
+    <error message="Cannot create schema" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></error>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="Cannot create schema" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: Cannot create schema
+	at shop.OrderRepository.createSchema(OrderRepository.java:32)
+	at shop.Database.dataSource(Database.java:35)
+	at shop.OrderRepositoryTest.cleanDatabase(OrderRepositoryTest.java:16)
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:1 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:99)
+	at org.postgresql.ds.common.BaseDataSource.getConnection(BaseDataSource.java:83)
+	at shop.OrderRepository.createSchema(OrderRepository.java:28)
+	... 2 more
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 11 more
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="1" flakes="0" name="shop.OrderStatusTest" skipped="0" tests="4" time="0.001" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.OrderStatusTest" name="anIllegalMoveIsRefused" time="0.0"/>
+  <testcase classname="shop.OrderStatusTest" name="aNewOrderCanBePaidOrCancelled" time="0.0"/>
+  <testcase classname="shop.OrderStatusTest" name="aPaidOrderCanShipOrBeCancelled" time="0.003">
+    <failure message="&#10;Expecting value to be true but was false" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+
+Expecting value to be true but was false
+	at shop.OrderStatusTest.aPaidOrderCanShipOrBeCancelled(OrderStatusTest.java:19)
+]]></failure>
+    <rerunFailure message="&#10;Expecting value to be true but was false" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+Expecting value to be true but was false
+	at shop.OrderStatusTest.aPaidOrderCanShipOrBeCancelled(OrderStatusTest.java:19)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="&#10;Expecting value to be true but was false" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: 
+
+Expecting value to be true but was false
+	at shop.OrderStatusTest.aPaidOrderCanShipOrBeCancelled(OrderStatusTest.java:19)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+  <testcase classname="shop.OrderStatusTest" name="aShippedOrderIsFinal" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.PaymentClientTest" skipped="0" tests="5" time="0.088" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.PaymentClientTest" name="aGatewayErrorIsReported" time="0.025"/>
+  <testcase classname="shop.PaymentClientTest" name="anApprovedChargeReturnsTheGatewayId" time="0.002"/>
+  <testcase classname="shop.PaymentClientTest" name="sendsTheAmountAsADecimalString" time="0.002"/>
+  <testcase classname="shop.PaymentClientTest" name="anUnreachableGatewayIsReported" time="0.001"/>
+  <testcase classname="shop.PaymentClientTest" name="aDeclinedChargeThrowsWithTheReason" time="0.002"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.PricingServiceTest" skipped="0" tests="9" time="0.004" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.PricingServiceTest" name="noDiscountBelowTheLoyaltyThreshold" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="taxIsChargedOnTheDiscountedAmount" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="loyaltyDiscountStartsAtExactly100" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="subtotalSumsTheLines" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="loyaltyDiscountIsTenPercent" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="anUnknownCouponIsRefused" time="0.001"/>
+  <testcase classname="shop.PricingServiceTest" name="totalOfASmallUsOrder" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="totalOfALargeEuOrderWithACoupon" time="0.0"/>
+  <testcase classname="shop.PricingServiceTest" name="couponTakesAFixedAmountOff" time="0.0"/>
+</testsuite><testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" errors="0" failures="0" flakes="0" name="shop.TaxTableTest" skipped="0" tests="3" time="0.002" version="3.0.2" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd">
+  
+  <testcase classname="shop.TaxTableTest" name="acceptsLowerCaseRegionCodes" time="0.0"/>
+  <testcase classname="shop.TaxTableTest" name="refusesAnUnknownRegion" time="0.0"/>
+  <testcase classname="shop.TaxTableTest" name="knowsTheUsRate" time="0.0"/>
+</testsuite></testsuites>

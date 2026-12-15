@@ -1,0 +1,17 @@
+{
+  "id" : "held-out-001",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "new-test-wrong-exception",
+    "category" : "TEST_BUG",
+    "files" : [ "src/test/java/shop/OrderRepositoryTest.java" ],
+    "summary" : "The new test expects findById to throw; it returns an empty Optional."
+  } ],
+  "noise" : [ "doc-charge-record", "doc-inventory-add" ],
+  "env" : { },
+  "failures" : [ {
+    "test" : "shop.OrderRepositoryTest#findingAMissingOrderFails",
+    "outcome" : "FAILED",
+    "fault" : "new-test-wrong-exception"
+  } ]
+}

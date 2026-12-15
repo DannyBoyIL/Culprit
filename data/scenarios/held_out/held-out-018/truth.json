@@ -1,0 +1,78 @@
+{
+  "id" : "held-out-018",
+  "split" : "held_out",
+  "faults" : [ {
+    "id" : "ci-database-host-unknown",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The CI database host name does not resolve."
+  }, {
+    "id" : "tax-region-case-sensitive",
+    "category" : "PRODUCT_BUG",
+    "files" : [ "src/main/java/shop/TaxTable.java" ],
+    "summary" : "Region codes are no longer upper-cased, so lower-case codes are unknown."
+  }, {
+    "id" : "invoice-dir-missing",
+    "category" : "ENVIRONMENT",
+    "files" : [ ],
+    "summary" : "The runner's configured invoice directory does not exist."
+  } ],
+  "noise" : [ "doc-charge-record" ],
+  "env" : {
+    "INVOICE_DIR" : "/var/shop/invoices",
+    "SHOP_DB_URL" : "jdbc:postgresql://db.ci.invalid:5432/shop"
+  },
+  "failures" : [ {
+    "test" : "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.CheckoutServiceTest#reservesTheStock",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory",
+    "outcome" : "FAILED",
+    "fault" : "invoice-dir-missing"
+  }, {
+    "test" : "shop.OrderRepositoryTest#countsOrdersByStatus",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#savesAndFindsAnOrder",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#updatesTheStatus",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.OrderRepositoryTest#updatingAMissingOrderFails",
+    "outcome" : "FAILED",
+    "fault" : "ci-database-host-unknown"
+  }, {
+    "test" : "shop.TaxTableTest#acceptsLowerCaseRegionCodes",
+    "outcome" : "FAILED",
+    "fault" : "tax-region-case-sensitive"
+  } ]
+}

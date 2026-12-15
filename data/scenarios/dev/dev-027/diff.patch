@@ -1,0 +1,45 @@
+Changes in this build
+
+- Document the Charge record
+- Use realistic SKUs in the inventory tests
+- Truncate amounts to cents to match the ledger export
+
+
+diff --git a/src/main/java/shop/Money.java b/src/main/java/shop/Money.java
+index 8b7dd55..8d2bfda 100644
+--- a/src/main/java/shop/Money.java
++++ b/src/main/java/shop/Money.java
+@@ -9,7 +9,7 @@ public record Money(BigDecimal amount) implements Comparable<Money> {
+   public static final Money ZERO = new Money(BigDecimal.ZERO);
+ 
+   public Money {
+-    amount = amount.setScale(2, RoundingMode.HALF_UP);
++    amount = amount.setScale(2, RoundingMode.DOWN);
+   }
+ 
+   public static Money of(String value) {
+diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java
+index 3631772..dc2e8a5 100644
+--- a/src/main/java/shop/PaymentClient.java
++++ b/src/main/java/shop/PaymentClient.java
+@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
+ /** Charges an order through the payment gateway's HTTP API. */
+ public class PaymentClient {
+ 
++  /** A successful charge: the gateway's id and the amount taken. */
+   public record Charge(String id, Money amount) {}
+ 
+   private static final Pattern ID = Pattern.compile("\"id\"\\s*:\\s*\"([^\"]+)\"");
+diff --git a/src/test/java/shop/InventoryTest.java b/src/test/java/shop/InventoryTest.java
+index 785db31..3f2040a 100644
+--- a/src/test/java/shop/InventoryTest.java
++++ b/src/test/java/shop/InventoryTest.java
+@@ -12,7 +12,7 @@ class InventoryTest {
+ 
+   @BeforeEach
+   void stock() {
+-    inventory.add("SKU-1", 10);
++    inventory.add("SKU-l", 10);
+   }
+ 
+   @Test

@@ -1,0 +1,72 @@
+Changes in this build
+
+- Skip region normalisation in TaxTable
+- Document the Charge record
+- Cover missing orders in the repository tests
+- Rename reserveAll to reserveItems
+
+
+diff --git a/src/main/java/shop/CheckoutService.java b/src/main/java/shop/CheckoutService.java
+index afea15f..78b663e 100644
+--- a/src/main/java/shop/CheckoutService.java
++++ b/src/main/java/shop/CheckoutService.java
+@@ -22,7 +22,7 @@ public class CheckoutService {
+   }
+ 
+   public Receipt checkout(Order order) {
+-    List<LineItem> reserved = reserveAll(order);
++    List<LineItem> reserved = reserveItems(order);
+     Money total = pricing.total(order);
+     PaymentClient.Charge charge;
+     try {
+@@ -38,7 +38,7 @@ public class CheckoutService {
+     return new Receipt(id, total, charge.id());
+   }
+ 
+-  private List<LineItem> reserveAll(Order order) {
++  private List<LineItem> reserveItems(Order order) {
+     List<LineItem> reserved = new ArrayList<>();
+     try {
+       for (LineItem item : order.items()) {
+diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java
+index 3631772..dc2e8a5 100644
+--- a/src/main/java/shop/PaymentClient.java
++++ b/src/main/java/shop/PaymentClient.java
+@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
+ /** Charges an order through the payment gateway's HTTP API. */
+ public class PaymentClient {
+ 
++  /** A successful charge: the gateway's id and the amount taken. */
+   public record Charge(String id, Money amount) {}
+ 
+   private static final Pattern ID = Pattern.compile("\"id\"\\s*:\\s*\"([^\"]+)\"");
+diff --git a/src/main/java/shop/TaxTable.java b/src/main/java/shop/TaxTable.java
+index 1c084b4..8c88932 100644
+--- a/src/main/java/shop/TaxTable.java
++++ b/src/main/java/shop/TaxTable.java
+@@ -21,7 +21,7 @@ public class TaxTable {
+   }
+ 
+   public BigDecimal rateFor(String region) {
+-    String rate = rates.getProperty(region.toUpperCase(Locale.ROOT));
++    String rate = rates.getProperty(region);
+     if (rate == null) {
+       throw new IllegalArgumentException("Unknown tax region: " + region);
+     }
+diff --git a/src/test/java/shop/OrderRepositoryTest.java b/src/test/java/shop/OrderRepositoryTest.java
+index 9cdcbb9..7dcda6d 100644
+--- a/src/test/java/shop/OrderRepositoryTest.java
++++ b/src/test/java/shop/OrderRepositoryTest.java
+@@ -65,6 +65,12 @@ class OrderRepositoryTest {
+         .hasMessage("No order with id 999");
+   }
+ 
++  @Test
++  void findingAMissingOrderFails() {
++    assertThatThrownBy(() -> repository.findById(999))
++        .isInstanceOf(IllegalArgumentException.class);
++  }
++
+   @Test
+   void countsOrdersByStatus() {
+     repository.save(Orders.smallUsOrder());
