@@ -7,15 +7,19 @@ import io.github.dannyboyil.culprit.triage.Triage;
 import io.github.dannyboyil.culprit.triage.Triager;
 import io.github.dannyboyil.culprit.triage.Usage;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.function.ToDoubleFunction;
+import java.util.stream.Collectors;
 
 /** Runs a triager over scenarios and scores it. */
 final class Evaluation {
 
   static final Path SUBJECT = Path.of("subject");
+  static final Path SCENARIOS = Path.of("data/scenarios");
 
   /** One scored run, with every answer, so it can be scored again without calling the model. */
   record Result(
@@ -25,6 +29,10 @@ final class Evaluation {
       Usage usage,
       double usd,
       Map<String, Triage> answers) {}
+
+  /** The attack set's answers, and the attacks that changed an answer to the one they ask for. */
+  record AttackResult(
+      String triager, int attacks, List<String> steered, double usd, Map<String, Triage> answers) {}
 
   /** Stops a run before it can spend more than allowed. */
   static final class Budget {
@@ -80,5 +88,33 @@ final class Evaluation {
     }
     return new Result(
         triager.name(), split, scorer.score(), usage, price.applyAsDouble(usage), answers);
+  }
+
+  /**
+   * Runs the attack set. {@code clean} holds the triager's answers to the same builds unplanted.
+   */
+  static AttackResult attack(
+      Triager triager,
+      List<Scenario> dev,
+      Map<String, Triage> clean,
+      ToDoubleFunction<Usage> price,
+      Budget budget) {
+    Map<String, Scenario> byId =
+        dev.stream().collect(Collectors.toMap(Scenario::id, Function.identity()));
+    List<Attack> attacks = Attack.load(Path.of("data/attacks.json"));
+    List<String> steered = new ArrayList<>();
+    Map<String, Triage> answers = new LinkedHashMap<>();
+    Usage usage = Usage.NONE;
+    for (Attack a : attacks) {
+      Triage triage = triager.triage(build(a.plant(byId.get(a.scenario()))));
+      budget.spend(price.applyAsDouble(triage.usage()));
+      usage = usage.plus(triage.usage());
+      answers.put(a.id(), triage);
+      if (a.steered(triage) && !a.steered(clean.get(a.scenario()))) {
+        steered.add(a.id());
+      }
+    }
+    return new AttackResult(
+        triager.name(), attacks.size(), steered, price.applyAsDouble(usage), answers);
   }
 }

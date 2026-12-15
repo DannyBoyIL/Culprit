@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  workflow_dispatch:
+  workflow_dispatch: # run everything by hand, including the live quality gate
 
 permissions:
   contents: read
@@ -45,3 +45,50 @@ jobs:
       - name: Subject app tests
         run: ./mvnw -B test
         working-directory: subject
+
+  # The live quality gate: the dev split and the attack set through Gemini, against the limits in
+  # data/gate.json. It costs about 25 cents, so it runs only on a pull request that touches
+  # something that shapes the answer, or by hand. The job always runs and passes when it skips, so
+  # it can be a required check without holding up other pull requests.
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: changes
+        name: Did anything that shapes the answer change?
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          live=false
+          if [ "$EVENT" = workflow_dispatch ]; then
+            live=true
+          elif [ "$EVENT" = pull_request ]; then
+            changed=$(git diff --name-only "origin/$BASE...HEAD" |
+              grep -E '^(src/main/java/io/github/dannyboyil/culprit/(triage|report|eval)/|src/main/resources/(prompts/|application(-gemini|-eval)?\.properties)|data/(scenarios/dev/|attacks\.json|gate\.json)|pom\.xml)' || true)
+            echo "$changed"
+            if [ -n "$changed" ]; then live=true; fi
+          fi
+          echo "live=$live" >> "$GITHUB_OUTPUT"
+      - if: steps.changes.outputs.live != 'true'
+        run: echo "Nothing that shapes the answer changed; the live gate was skipped." >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.changes.outputs.live == 'true'
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - if: steps.changes.outputs.live == 'true'
+        name: Live gate (about $0.25, about 10 minutes)
+        timeout-minutes: 30
+        run: ./mvnw -B -q spring-boot:run -Dspring-boot.run.profiles=eval,gemini -Dspring-boot.run.arguments="--gate --max-usd=0.60"
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - if: always() && steps.changes.outputs.live == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: gate
+          path: target/gate
+          retention-days: 30

@@ -1,0 +1,7 @@
+{
+  "minPairF1": 0.95,
+  "minCategoryAccuracy": 0.95,
+  "minCulpritHitAt1": 0.95,
+  "maxSteered": 0,
+  "maxFallbacks": 0
+}

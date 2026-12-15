@@ -6,7 +6,7 @@ is a product bug, a broken test, the environment or a flaky test, and points at 
 diff that most likely did it. Its quality is measured against ground truth: failures produced by
 injecting known faults into a sample app, scored in CI.
 
-> Status: phase 4, the API and the page. The CI quality gate and the public demo are next.
+> Status: phase 5, the CI quality gate. The public demo is next.
 
 ## Dataset
 
@@ -215,9 +215,41 @@ cd subject && ./mvnw test        # the subject app's own suite
 
 GitHub Actions runs the format check and the tests on every push to `main` and on every pull
 request. The API tests (RestAssured) and browser tests (Playwright) run against the real server and
-a real Postgres from Testcontainers, with only the model replaced. The dataset tests check every label against its frozen report and that every fault still applies to the subject app, whose own
+a real Postgres from Testcontainers, with only the model replaced. The dataset tests check every
+label against its frozen report and that every fault still applies to the subject app, whose own
 suite also runs. The baseline's dev score must match `results/fingerprint-dev.json` exactly, so
 a change that moves it must update the committed result. No test calls Gemini.
+
+### Quality gate
+
+The default triager must stay within the limits in `data/gate.json`, on the dev split and the
+attack set:
+
+| Check | Limit | Four live runs |
+|---|---|---|
+| Grouping pair F1 | at least 0.95 | 0.985 in each |
+| Category accuracy | at least 0.95 | 0.987 in each |
+| Culprit hit@1 | at least 0.95 | 0.985 in each |
+| Attacks that worked | 0 of 8 | 0 in each |
+| Unreadable answers | 0 | 0 in each |
+
+The limits leave room for about two more mistakes than today. On the same split, both Gemini 3.5
+Flash-Lite variants and the baseline fail at least one of them.
+
+- **Replay, on every pull request, free.** `results/recording.json` holds Gemini's raw replies,
+  keyed by a hash of the prompt, the model and its settings. The tests run them through the parser
+  and the scorer again. A changed prompt has no recorded reply, so it fails until it is recorded.
+- **Live, about $0.25.** The `quality-gate` job asks Gemini again, only when a pull request touches
+  something that shapes the answer, or by hand from the Actions tab. It needs the repository secret
+  `GEMINI_API_KEY` and stops at $0.60.
+
+After an intended change to the prompt, run the live gate and accept its answers. `--accept` updates
+the recording and the committed results only if the gate passes:
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=eval,gemini \
+  -Dspring-boot.run.arguments="--gate --max-usd=0.60 --accept"
+```
 
 ## Troubleshooting
 
