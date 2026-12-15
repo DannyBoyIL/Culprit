@@ -24,6 +24,11 @@ class ApiErrors {
   }
 
   @ExceptionHandler
+  ProblemDetail refused(DemoPolicy.Refused e) {
+    return ProblemDetail.forStatusAndDetail(e.status(), e.getMessage());
+  }
+
+  @ExceptionHandler
   ProblemDetail tooLarge(MaxUploadSizeExceededException e) {
     return ProblemDetail.forStatusAndDetail(
         HttpStatus.CONTENT_TOO_LARGE, "The upload is too large; the limit is 5 MB");

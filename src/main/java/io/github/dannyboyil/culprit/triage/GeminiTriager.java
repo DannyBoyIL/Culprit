@@ -24,6 +24,9 @@ public final class GeminiTriager implements Triager {
   public static final int MAX_TOOL_CALLS = 4;
   static final int MAX_OUTPUT_TOKENS = 8192;
 
+  /** About 50,000 tokens, so one call costs at most about 7 cents. */
+  static final int MAX_PROMPT_CHARS = 200_000;
+
   private final ChatModel chatModel;
   private final String model;
   private final boolean agent;
@@ -65,7 +68,11 @@ public final class GeminiTriager implements Triager {
     }
     List<Message> messages = new ArrayList<>();
     messages.add(new SystemMessage(system));
-    messages.add(new UserMessage(TriagePrompt.user(build)));
+    String user = TriagePrompt.user(build);
+    if (user.length() > MAX_PROMPT_CHARS) {
+      throw new BuildTooLargeException();
+    }
+    messages.add(new UserMessage(user));
 
     SourceTools tools = new SourceTools(build);
     Usage usage = Usage.NONE;

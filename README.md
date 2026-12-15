@@ -6,7 +6,7 @@ is a product bug, a broken test, the environment or a flaky test, and points at 
 diff that most likely did it. Its quality is measured against ground truth: failures produced by
 injecting known faults into a sample app, scored in CI.
 
-> Status: phase 5, the CI quality gate. The public demo is next.
+> Status: phase 6, the public demo.
 
 ## Dataset
 
@@ -141,9 +141,11 @@ curl -F report=@target/surefire-reports/TEST-shop.DueDatesTest.xml -F diff=@comm
 | `POST /api/triages` | Triages a build and stores it. The same build sent again returns the stored answer, unpaid |
 | `GET /api/triages/{id}` | A stored triage |
 | `GET /api/examples`, `GET /api/examples/{id}` | Dev scenarios with recorded answers |
+| `GET /api/demo` | Whether the public demo's rules are on |
 
 Uploads are limited to 5 MB and 150 failures. Errors are RFC 9457 problem details. There is no list
-of stored triages: whoever has the id can read it.
+of stored triages: whoever has the id can read it. In the public demo an upload also needs an
+`X-Access-Code` header and stays under a daily cap ([docs/DEPLOY.md](docs/DEPLOY.md)).
 
 ### Gemini connection check
 
@@ -189,6 +191,7 @@ src/main/java/io/github/dannyboyil/culprit/
   eval/                          scenario loading, scoring and the eval runner (profile "eval")
   datagen/                       fault injection and dataset generation (profile "datagen")
 src/main/resources/              application properties, prompts, Flyway migrations
+deploy/, docs/DEPLOY.md           the server's compose file, demo rules and setup
 web/                             the React page; Spring Boot serves its build (web/dist)
 src/test/java/                   JUnit tests, including the dataset's integrity checks
 subject/                         the sample shop app the dataset is made from (own Maven build)
@@ -250,6 +253,11 @@ the recording and the committed results only if the gate passes:
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=eval,gemini \
   -Dspring-boot.run.arguments="--gate --max-usd=0.60 --accept"
 ```
+
+### Image and deploy
+
+Every pull request builds the production image. A push to `main` publishes it to `ghcr.io` and, once
+all jobs pass, releases it to the demo server. Setup and demo rules: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Troubleshooting
 
