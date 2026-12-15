@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  # Free and deterministic: formatting, compile, tests. The smoke test starts a real Postgres with
+  # Free and deterministic: formatting, compile, tests. The server tests start a real Postgres with
   # Testcontainers (Docker is preinstalled on the runner). No test calls Gemini.
   check:
     runs-on: ubuntu-latest
@@ -21,7 +21,25 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
+      # The page: format, types, build. The build (web/dist) is what the browser tests open.
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: web/.nvmrc
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: web
+      - run: pnpm format:check
+        working-directory: web
+      - run: pnpm build
+        working-directory: web
       - run: ./mvnw -B verify
+      # Uses the Chrome that is preinstalled on the runner.
+      - name: Browser tests
+        run: ./mvnw -B test -Dgroups=browser -DexcludedGroups=none
       # The sample app the dataset is made from: its own suite must stay green, or the frozen
       # scenarios no longer describe it.
       - name: Subject app tests

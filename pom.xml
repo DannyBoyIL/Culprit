@@ -21,6 +21,10 @@
     <java.version>21</java.version>
     <spring-ai.version>2.1.0</spring-ai.version>
     <spotless.version>3.12.0</spotless.version>
+    <rest-assured.version>7.0.0</rest-assured.version>
+    <playwright.version>1.65.2</playwright.version>
+    <!-- Browser tests need the built page (web/dist); see "Running Tests" in the README. -->
+    <excludedGroups>browser</excludedGroups>
   </properties>
 
   <dependencyManagement>
@@ -47,6 +51,15 @@
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-jdbc</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-flyway</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.flywaydb</groupId>
+      <artifactId>flyway-database-postgresql</artifactId>
+      <scope>runtime</scope>
     </dependency>
     <dependency>
       <groupId>org.postgresql</groupId>
@@ -78,9 +91,54 @@
       <artifactId>testcontainers-junit-jupiter</artifactId>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>rest-assured</artifactId>
+      <version>${rest-assured.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>json-path-gpath</artifactId>
+      <version>${rest-assured.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.microsoft.playwright</groupId>
+      <artifactId>playwright</artifactId>
+      <version>${playwright.version}</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+      </resource>
+      <!-- The page's examples are dev scenarios with the model's recorded answers, so there is one
+           copy of each. The answer key stays out. -->
+      <resource>
+        <directory>data/scenarios/dev</directory>
+        <targetPath>examples</targetPath>
+        <includes>
+          <include>dev-014/*</include>
+          <include>dev-020/*</include>
+          <include>dev-031/*</include>
+          <include>dev-037/*</include>
+        </includes>
+        <excludes>
+          <exclude>**/truth.json</exclude>
+        </excludes>
+      </resource>
+      <resource>
+        <directory>results</directory>
+        <targetPath>examples</targetPath>
+        <includes>
+          <include>single-gemini-3.8-flash-dev.json</include>
+        </includes>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>org.springframework.boot</groupId>
