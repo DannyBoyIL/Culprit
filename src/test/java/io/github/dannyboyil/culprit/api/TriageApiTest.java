@@ -174,4 +174,15 @@ class TriageApiTest extends ServerTest {
 
     verify(triager, never()).triage(any());
   }
+
+  @Test
+  void responsesCarryTheSecurityHeaders() {
+    given(api)
+        .get("/examples")
+        .then()
+        .header("Content-Security-Policy", containsString("default-src 'none'"))
+        .header("X-Content-Type-Options", equalTo("nosniff"))
+        .header("Referrer-Policy", equalTo("no-referrer"));
+    given(api).get("/demo").then().body("enabled", equalTo(false));
+  }
 }

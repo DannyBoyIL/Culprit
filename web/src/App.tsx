@@ -1,6 +1,18 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
-import { type Example, type Triage, createTriage, getExample, getExamples, getTriage } from './api';
+import {
+  type Demo,
+  type Example,
+  type Triage,
+  accessRequestHref,
+  createTriage,
+  getDemo,
+  getExample,
+  getExamples,
+  getTriage,
+} from './api';
 import { TriageResult } from './TriageResult';
+
+const CODE_KEY = 'culprit-access-code';
 
 /** The address names what is shown, so a result can be shared: ?example=… or ?triage=… */
 function fromAddress(): (() => Promise<Triage>) | null {
@@ -14,6 +26,8 @@ function fromAddress(): (() => Promise<Triage>) | null {
 
 export function App() {
   const [examples, setExamples] = useState<Example[]>([]);
+  const [demo, setDemo] = useState<Demo | null>(null);
+  const [accessCode, setAccessCode] = useState(() => localStorage.getItem(CODE_KEY) ?? '');
   const [reports, setReports] = useState<File[]>([]);
   const [diff, setDiff] = useState<File | null>(null);
   const [triage, setTriage] = useState<Triage | null>(null);
@@ -47,6 +61,7 @@ export function App() {
 
   useEffect(() => {
     getExamples().then(setExamples, () => setExamples([]));
+    getDemo().then(setDemo, () => setDemo(null));
     function followAddress() {
       const load = fromAddress();
       if (load) {
@@ -67,7 +82,7 @@ export function App() {
     event.preventDefault();
     if (reports.length === 0 || loading) return;
     void show(
-      () => createTriage(reports, diff),
+      () => createTriage(reports, diff, accessCode.trim()),
       (created) => `?triage=${created.id}`,
     );
   }
@@ -137,6 +152,32 @@ export function App() {
             From <code>git show HEAD &gt; commit.patch</code>. Without it there is no change to blame.
           </span>
         </div>
+        {demo?.enabled && (
+          <div className="field">
+            <label htmlFor="access-code">Access code</label>
+            <input
+              id="access-code"
+              type="password"
+              autoComplete="off"
+              required
+              pattern="[ -~]+"
+              title="Letters, digits and punctuation"
+              value={accessCode}
+              onChange={(event) => {
+                setAccessCode(event.target.value);
+                localStorage.setItem(CODE_KEY, event.target.value);
+              }}
+            />
+            <span className="muted small">
+              Your own builds go to Gemini live and need a personal code.{' '}
+              {demo.requestAccessUrl && <a href={accessRequestHref(demo.requestAccessUrl)}>Request one</a>}
+            </span>
+            <span className="muted small">
+              The triage is stored on this server, and anyone with its link can read it. Leave out private
+              code.
+            </span>
+          </div>
+        )}
         <button type="submit" disabled={loading || reports.length === 0}>
           {loading ? 'Triaging…' : 'Triage'}
         </button>

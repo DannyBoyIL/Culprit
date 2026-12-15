@@ -10,6 +10,8 @@ import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.Request;
+import com.microsoft.playwright.Route;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.FilePayload;
 import java.nio.file.Files;
@@ -60,6 +62,12 @@ class PageTest extends ServerTest {
     context = browser.newContext();
     page = context.newPage();
     page.onPageError(pageErrors::add);
+    // A file blocked by the Content-Security-Policy is reported here, not as a page error.
+    page.onConsoleMessage(m -> {
+      if (m.text().contains("Content Security Policy")) {
+        pageErrors.add(m.text());
+      }
+    });
     page.navigate("http://localhost:" + port + "/");
   }
 
@@ -142,5 +150,34 @@ class PageTest extends ServerTest {
 
     assertThat(page.getByText("<img src=x")).isVisible();
     assertThat(page).hasTitle("Culprit");
+  }
+
+  @Test
+  void theDemoAsksForACodeAndSendsIt() {
+    page.route(
+        "**/api/demo",
+        route ->
+            route.fulfill(
+                new Route.FulfillOptions()
+                    .setContentType("application/json")
+                    .setBody("{\"enabled\":true,\"requestAccessUrl\":\"mailto:me@example.com\"}")));
+    page.reload();
+
+    assertThat(page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Request one")))
+        .hasAttribute("href", Pattern.compile("^mailto:me@example.com\\?subject="));
+    page.getByLabel("JUnit XML report")
+        .setInputFiles(Path.of("data/scenarios/dev/dev-007/report.xml"));
+    page.getByLabel("Access code").fill("secret1");
+    Request upload =
+        page.waitForRequest(
+            "**/api/triages",
+            () ->
+                page.getByRole(
+                        AriaRole.BUTTON,
+                        new Page.GetByRoleOptions().setName("Triage").setExact(true))
+                    .click());
+
+    assertEquals("secret1", upload.headers().get("x-access-code"));
+    assertThat(heading("3 failed tests, 1 cause")).isVisible();
   }
 }

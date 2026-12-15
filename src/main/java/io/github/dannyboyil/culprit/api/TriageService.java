@@ -4,6 +4,7 @@ import io.github.dannyboyil.culprit.report.JUnitReport;
 import io.github.dannyboyil.culprit.report.TestFailure;
 import io.github.dannyboyil.culprit.report.UnifiedDiff;
 import io.github.dannyboyil.culprit.triage.Build;
+import io.github.dannyboyil.culprit.triage.BuildTooLargeException;
 import io.github.dannyboyil.culprit.triage.Sources;
 import io.github.dannyboyil.culprit.triage.Triage;
 import io.github.dannyboyil.culprit.triage.Triager;
@@ -30,14 +31,16 @@ public class TriageService {
 
   private final Triager triager;
   private final TriageStore store;
+  private final DemoPolicy policy;
 
-  TriageService(Triager triager, TriageStore store) {
+  TriageService(Triager triager, TriageStore store, DemoPolicy policy) {
     this.triager = triager;
     this.store = store;
+    this.policy = policy;
   }
 
   /** Not transactional on purpose: no database connection is held while the model answers. */
-  public UUID triage(List<String> reports, String patch) {
+  public UUID triage(List<String> reports, String patch, String visitor) {
     List<TestFailure> failures = new ArrayList<>();
     for (String report : reports) {
       try {
@@ -62,6 +65,7 @@ public class TriageService {
     return store
         .idFor(hash)
         .orElseGet(() -> {
+          policy.spend(visitor);
           Build build = new Build(failures, diff, Sources.none());
           Triage triage = ask(build);
           var view = TriageView.of(null, null, triager.name(), build, triage);
@@ -72,6 +76,8 @@ public class TriageService {
   private Triage ask(Build build) {
     try {
       return triager.triage(build);
+    } catch (BuildTooLargeException e) {
+      throw new BadInputException(e.getMessage());
     } catch (RuntimeException e) {
       log.error("The triager failed", e);
       throw new TriagerDownException();

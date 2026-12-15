@@ -118,6 +118,16 @@ input[type='file'] {
   max-width: 100%;
 }
 
+input[type='password'] {
+  font: inherit;
+  max-width: 280px;
+  padding: 6px 10px;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
 button {
   font: inherit;
   cursor: pointer;

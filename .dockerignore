@@ -1,0 +1,11 @@
+# Only what the image needs. Never .env.
+**
+!.mvn
+!mvnw
+!pom.xml
+!src/main
+!data/scenarios/dev
+!results
+!web
+web/node_modules
+web/dist
