@@ -79,6 +79,17 @@ public record UnifiedDiff(String message, List<FileChange> files, String text) {
     return new UnifiedDiff("", List.of(), "");
   }
 
+  /** The part of the patch about one changed file, from its first hunk on. */
+  public Optional<String> section(String path) {
+    for (String part : text.split("(?m)^(?=diff --git )")) {
+      int hunks = part.indexOf("\n@@");
+      if (hunks >= 0 && part.substring(0, hunks).stripTrailing().endsWith("\n+++ b/" + path)) {
+        return Optional.of(part.substring(hunks + 1).stripTrailing());
+      }
+    }
+    return Optional.empty();
+  }
+
   public Optional<FileChange> fileFor(String sourcePath) {
     return files.stream().filter(f -> f.holds(sourcePath)).findFirst();
   }

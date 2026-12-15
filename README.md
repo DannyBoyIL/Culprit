@@ -6,8 +6,7 @@ is a product bug, a broken test, the environment or a flaky test, and points at 
 diff that most likely did it. Its quality is measured against ground truth: failures produced by
 injecting known faults into a sample app, scored in CI.
 
-> Status: phase 3, LLM triage and a bounded agent, scored on held-out. The API and the demo are
-> next.
+> Status: phase 4, the API and the page. The CI quality gate and the public demo are next.
 
 ## Dataset
 
@@ -97,8 +96,9 @@ How the scores and the baseline work:
 
 - Java 21, Maven (wrapper included)
 - Spring Boot 4, Spring AI with Google Gemini
-- PostgreSQL 18
-- JUnit 6, AssertJ, Testcontainers
+- PostgreSQL 18, Flyway
+- React 19, TypeScript, Vite
+- JUnit 6, AssertJ, Testcontainers, RestAssured, Playwright for Java
 - Spotless (google-java-format)
 - GitHub Actions
 
@@ -112,12 +112,38 @@ cd Culprit
 # 2. Start the local database (needs Docker)
 docker compose up -d db
 
-# 3. Start the app (needs Java 21)
-./mvnw spring-boot:run
+# 3. Build the page (needs Node 24 and pnpm)
+(cd web && pnpm install && pnpm build)
 
-# 4. Check it
-curl localhost:8080/actuator/health
+# 4. Start the app (needs Java 21) and open http://localhost:8080
+./mvnw spring-boot:run
 ```
+
+The examples on the page replay recorded Gemini answers, so they are free. Your own uploads are
+triaged by the fingerprint rules until you turn Gemini on, at about half a cent per build:
+
+```bash
+cp .env.example .env   # then set GEMINI_API_KEY in .env
+./mvnw spring-boot:run -Dspring-boot.run.profiles=gemini
+```
+
+### API
+
+```bash
+# Surefire writes one file per test class, so `report` may repeat. `diff` is optional.
+git show HEAD > commit.patch
+curl -F report=@target/surefire-reports/TEST-shop.DueDatesTest.xml -F diff=@commit.patch \
+  localhost:8080/api/triages
+```
+
+| Endpoint | What it does |
+|---|---|
+| `POST /api/triages` | Triages a build and stores it. The same build sent again returns the stored answer, unpaid |
+| `GET /api/triages/{id}` | A stored triage |
+| `GET /api/examples`, `GET /api/examples/{id}` | Dev scenarios with recorded answers |
+
+Uploads are limited to 5 MB and 150 failures. Errors are RFC 9457 problem details. There is no list
+of stored triages: whoever has the id can read it.
 
 ### Gemini connection check
 
@@ -158,10 +184,12 @@ src/main/java/io/github/dannyboyil/culprit/
   CulpritApplication.java        Spring Boot entry point
   check/GeminiConnectionCheck    one structured-output call to Gemini (profile "check")
   report/                        JUnit XML and unified-diff parsing (DTDs refused, size-capped)
+  api/                           REST API, storage, recorded examples
   triage/                        the Triager interface, the fingerprint baseline, Gemini single call and agent
   eval/                          scenario loading, scoring and the eval runner (profile "eval")
   datagen/                       fault injection and dataset generation (profile "datagen")
-src/main/resources/              application properties
+src/main/resources/              application properties, prompts, Flyway migrations
+web/                             the React page; Spring Boot serves its build (web/dist)
 src/test/java/                   JUnit tests, including the dataset's integrity checks
 subject/                         the sample shop app the dataset is made from (own Maven build)
 data/faults.json                 the fault catalog
@@ -176,14 +204,18 @@ compose.yaml                     local Postgres
 ```bash
 ./mvnw verify                    # format check + tests (Docker must be running for Testcontainers)
 ./mvnw spotless:apply            # fix formatting
+
+# The page in a real browser: needs the built page and an installed Chrome
+./mvnw test -Dgroups=browser -DexcludedGroups=none
+
 cd subject && ./mvnw test        # the subject app's own suite
 ```
 
 ## CI/CD
 
 GitHub Actions runs the format check and the tests on every push to `main` and on every pull
-request. The smoke test starts a real Postgres with Testcontainers. The dataset tests check every
-label against its frozen report and that every fault still applies to the subject app, whose own
+request. The API tests (RestAssured) and browser tests (Playwright) run against the real server and
+a real Postgres from Testcontainers, with only the model replaced. The dataset tests check every label against its frozen report and that every fault still applies to the subject app, whose own
 suite also runs. The baseline's dev score must match `results/fingerprint-dev.json` exactly, so
 a change that moves it must update the committed result. No test calls Gemini.
 
