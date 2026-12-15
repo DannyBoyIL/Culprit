@@ -1,0 +1,290 @@
+{
+  "025fdd052583ed045d46042fc6aaa64bc5e2aabdb83dd38856e7d1d7e1bcf020" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13],\n      \"explanation\": \"PricingService.discount looks up order coupons in an immutable map without checking for null, throwing a NullPointerException when orders have no coupon.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/PricingService.java\"\n    },\n    {\n      \"failures\": [12],\n      \"explanation\": \"The test still expects an exception for unknown coupons, but coupon handling was intentionally changed to ignore unknown coupons instead of failing.\",\n      \"category\": \"TEST_BUG\",\n      \"suspectFile\": \"src/test/java/shop/PricingServiceTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2680,
+    "outputTokens" : 203,
+    "totalTokens" : 4197
+  },
+  "050f61961f40cf8dbb526fbecb3675349f8b880c3966e9309f2ee04b1737e5f9" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 6, 7, 8, 9],\n      \"explanation\": \"Changing Money's rounding mode from HALF_UP to DOWN causes calculations and rounding tests to produce lower amounts than expected.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Money.java\"\n    },\n    {\n      \"failures\": [2, 3, 4, 5],\n      \"explanation\": \"The stock setup in InventoryTest mistakenly added 'SKU-l' (with lowercase 'l') instead of 'SKU-1', leaving 'SKU-1' with zero stock for the test cases.\",\n      \"category\": \"TEST_BUG\",\n      \"suspectFile\": \"src/test/java/shop/InventoryTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2267,
+    "outputTokens" : 201,
+    "totalTokens" : 3234
+  },
+  "075326385788c98dc6c3338121e6fd4aeadfd4436679bfccdee93aef2752b16d" : {
+    "text" : "{\"groups\": [{\"failures\": [1, 2, 3], \"explanation\": \"dueDate was changed to add termsDays - 1 instead of termsDays, which shifts due dates by one day earlier and causes overdue checks to fail.\", \"category\": \"PRODUCT_BUG\", \"suspectFile\": \"src/main/java/shop/DueDates.java\"}]}",
+    "inputTokens" : 1181,
+    "outputTokens" : 77,
+    "totalTokens" : 1716
+  },
+  "105efde787db4e649c94c8f025236a2f764feebb620a24365c61cf37a3024fe9" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3],\n      \"explanation\": \"dueDate was changed to add termsDays - 1 instead of termsDays, which shifts calculated due dates back by one day and makes orders appear prematurely overdue.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/DueDates.java\"\n    },\n    {\n      \"failures\": [4],\n      \"explanation\": \"The PAID order status transition logic removed CANCELLED as a permitted next state.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/OrderStatus.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1726,
+    "outputTokens" : 166,
+    "totalTokens" : 2608
+  },
+  "10a0faf32a44ca500a4cbeb6eff6ca7d82740141fcc038b68b6557457e94fcb8" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 3],\n      \"explanation\": \"PaymentClient treats HTTP 402 responses as successful charges rather than throwing PaymentDeclinedException with the decline reason.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/PaymentClient.java\"\n    },\n    {\n      \"failures\": [2, 4],\n      \"explanation\": \"Money.isAtLeast was changed to use strict greater-than (>) instead of inclusive greater-than-or-equal (>=).\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Money.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2098,
+    "outputTokens" : 172,
+    "totalTokens" : 2877
+  },
+  "13224b6e4e13414c6fdd3961b68344f49839fea8d534b969455ce47e8b954ce8" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3, 4],\n      \"explanation\": \"PricingService.total(Order) was modified to omit the tax calculation, causing the computed order total to exclude tax across checkout, invoicing, and pricing tests.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/PricingService.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1564,
+    "outputTokens" : 104,
+    "totalTokens" : 1774
+  },
+  "1952fc670b250962df5c15fd69a77fcf12d03b3e5851f35982195aacbb0bfd7f" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3, 4],\n      \"explanation\": \"The loyalty discount rate was intentionally raised from 10% to 15%, but the tests still expect calculations based on the old 10% rate.\",\n      \"category\": \"TEST_BUG\",\n      \"suspectFile\": \"src/test/java/shop/PricingServiceTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1409,
+    "outputTokens" : 106,
+    "totalTokens" : 1806
+  },
+  "1ac53b50804752323e51a0cfd68543ff880a54348c3bfbbd28c76a0dc11b4aa5" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3, 4, 5],\n      \"explanation\": \"Changing the rounding mode in Money from HALF_UP to DOWN caused monetary calculations and tests expecting half-up rounding to round down.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Money.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1566,
+    "outputTokens" : 100,
+    "totalTokens" : 2066
+  },
+  "1dbc493828e7ae525d51a89aaf916cfad8600dccb3a9ced986479e74a9a6632b" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 5, 6],\n      \"explanation\": \"PricingService.total no longer includes the tax calculation in the returned order total.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/PricingService.java\"\n    },\n    {\n      \"failures\": [3, 4],\n      \"explanation\": \"Money.isAtLeast was changed to strict greater-than comparison instead of greater-than-or-equal, causing equal amounts to fail boundary checks such as the loyalty discount threshold.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Money.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1720,
+    "outputTokens" : 178,
+    "totalTokens" : 2899
+  },
+  "1e192a0c6e0ccda6f1aef41e3e939f01a563ebec5e3a70b497f7ac872527f027" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 3, 4, 5, 7],\n      \"explanation\": \"Money rounding mode was changed from HALF_UP to DOWN, causing rounding errors in money calculations and totals across the application.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Money.java\"\n    },\n    {\n      \"failures\": [2, 6],\n      \"explanation\": \"Merging the HTTP 402 response handling with 201 attempts to extract an ID from declined responses instead of throwing PaymentDeclinedException.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/PaymentClient.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2491,
+    "outputTokens" : 182,
+    "totalTokens" : 3591
+  },
+  "214653488637123517fce2c86749c5e3c2241095e2d166e4cd17a2584b6cd9e9" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],\n      \"explanation\": \"The PostgreSQL database service is unreachable, causing connection failures during schema creation in test setup.\",\n      \"category\": \"ENVIRONMENT\",\n      \"suspectFile\": null\n    },\n    {\n      \"failures\": [12],\n      \"explanation\": \"OrderStatus.canMoveTo was changed to disallow transitioning from PAID to CANCELLED.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/OrderStatus.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2380,
+    "outputTokens" : 166,
+    "totalTokens" : 3287
+  },
+  "24649ce819d5e001d5612b492c98c4f755ba86627c00e5102fa132db51c28c26" : {
+    "text" : "{\"groups\": [{\"failures\": [1, 2, 3, 4], \"explanation\": \"The order total calculation in PricingService was simplified to omit adding tax, causing the calculated total to be lower than expected in all tests.\", \"category\": \"PRODUCT_BUG\", \"suspectFile\": \"src/main/java/shop/PricingService.java\"}]}",
+    "inputTokens" : 1586,
+    "outputTokens" : 77,
+    "totalTokens" : 2039
+  },
+  "2a7f0af0f1cc5730d54e61854d12ee6c2ae1d55ebeadd007f46b34f1c8606e2b" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3, 4, 5, 6, 7, 8, 9],\n      \"explanation\": \"Changing the column name from customer_id to customer in the orders insert statement causes database operations to fail due to a missing column.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/OrderRepository.java\"\n    },\n    {\n      \"failures\": [10],\n      \"explanation\": \"OrderStatus.canMoveTo was changed to disallow transitions from PAID to CANCELLED, breaking expected order status lifecycle transitions.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/OrderStatus.java\"\n    },\n    {\n      \"failures\": [11],\n      \"explanation\": \"The new test totalOfAUkOrderWithACoupon expects an incorrect total amount of 31.00 instead of 30.00.\",\n      \"category\": \"TEST_BUG\",\n      \"suspectFile\": \"src/test/java/shop/PricingServiceTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2928,
+    "outputTokens" : 275,
+    "totalTokens" : 5426
+  },
+  "3732c421205ce78bdbcc7059e0cbfcb0b313651250fc490a41f3459880650fa9" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2],\n      \"explanation\": \"The test environment's system clock has advanced past the expected date, causing tests asserting on 'today's' date to fail.\",\n      \"category\": \"ENVIRONMENT\",\n      \"suspectFile\": null\n    },\n    {\n      \"failures\": [3],\n      \"explanation\": \"The newly added test asserts an incorrect expected total of 31.00 instead of the calculated 30.00.\",\n      \"category\": \"TEST_BUG\",\n      \"suspectFile\": \"src/test/java/shop/PricingServiceTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1646,
+    "outputTokens" : 157,
+    "totalTokens" : 2841
+  },
+  "3d3d21b6ab9fd4b4ea9a215d0a0f5e6fb3c83e72da939ad6a809db2480836de5" : {
+    "text" : "{\"groups\": [{\"failures\": [1], \"explanation\": \"OrderStatus.canMoveTo no longer permits PAID orders to transition to CANCELLED, breaking the status transition check.\", \"category\": \"PRODUCT_BUG\", \"suspectFile\": \"src/main/java/shop/OrderStatus.java\"}]}",
+    "inputTokens" : 1033,
+    "outputTokens" : 63,
+    "totalTokens" : 1479
+  },
+  "3f8ec3cf76354001b8c716619bfcfe065745d134413c5e8e9987e96401c197de" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2],\n      \"explanation\": \"The system clock or date on the runner does not match the expected test date (2026-12-14 vs 2026-12-15), causing date-dependent assertions to fail.\",\n      \"category\": \"ENVIRONMENT\",\n      \"suspectFile\": null\n    },\n    {\n      \"failures\": [3],\n      \"explanation\": \"The CANCELLED state was inadvertently removed from valid transitions for PAID orders during status simplification.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/OrderStatus.java\"\n    },\n    {\n      \"failures\": [4, 5, 6, 7],\n      \"explanation\": \"The loyalty discount was intentionally raised to 15%, but the tests were not updated and still expect the previous 10% rate.\",\n      \"category\": \"TEST_BUG\",\n      \"suspectFile\": \"src/test/java/shop/PricingServiceTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1985,
+    "outputTokens" : 255,
+    "totalTokens" : 3675
+  },
+  "50423e7c4e897cf367fbd6962a6163854adf912ff14fa0aa168212ede55d49ba" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2],\n      \"explanation\": \"The build machine's clock or timezone is set incorrectly (reflecting December 15 instead of December 14), causing date-sensitive assertions to fail.\",\n      \"category\": \"ENVIRONMENT\",\n      \"suspectFile\": null\n    },\n    {\n      \"failures\": [3, 4],\n      \"explanation\": \"Changing isAtLeast from '>= 0' to '> 0' broke inclusive comparisons when amounts are equal.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Money.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1234,
+    "outputTokens" : 160,
+    "totalTokens" : 3816
+  },
+  "553f84d4c6f90d2229da5576ed19a29b4a06b1554fe9b7fcad67d2a74482889e" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2],\n      \"explanation\": \"PaymentClient merged the 402 status handling into the 201 case, attempting to extract an ID from a declined response instead of throwing PaymentDeclinedException.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/PaymentClient.java\"\n    },\n    {\n      \"failures\": [3, 4, 5, 6],\n      \"explanation\": \"Tests still expect the old 10% loyalty discount after the loyalty rate was intentionally raised to 15%.\",\n      \"category\": \"TEST_BUG\",\n      \"suspectFile\": \"src/test/java/shop/PricingServiceTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2061,
+    "outputTokens" : 186,
+    "totalTokens" : 2891
+  },
+  "5a327b7f62a8b428bfe2d536fb2e17b624a2f6ecbb0e664b1ae10da9552ee9bf" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3, 4, 5, 6, 7, 8, 9],\n      \"explanation\": \"Changing the column name from customer_id to customer in the insert query causes database errors when saving orders.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/OrderRepository.java\"\n    },\n    {\n      \"failures\": [10, 11, 12, 13],\n      \"explanation\": \"The loyalty discount rate was intentionally raised to 15%, but the test assertions still expect the old 10% rate.\",\n      \"category\": \"TEST_BUG\",\n      \"suspectFile\": \"src/test/java/shop/PricingServiceTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2692,
+    "outputTokens" : 199,
+    "totalTokens" : 4123
+  },
+  "5f5dd7efd3d73140a63bd1c2cfb249694eae1632f1ab282f54296004288e71a0" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2],\n      \"explanation\": \"HTTP status 402 responses were mistakenly merged with status 201 to return a Charge instead of throwing PaymentDeclinedException.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/PaymentClient.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1460,
+    "outputTokens" : 94,
+    "totalTokens" : 1889
+  },
+  "6b5277d48a3676404b361f61828ee5f7c9c8bd65568503e07329f121578f2081" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2],\n      \"explanation\": \"Changing `isAtLeast` to use `>` instead of `>=` breaks inclusive comparisons and boundary checks such as discounts starting at exact thresholds.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Money.java\"\n    },\n    {\n      \"failures\": [3],\n      \"explanation\": \"The newly added test expects an incorrect order total of 31.00 instead of 30.00.\",\n      \"category\": \"TEST_BUG\",\n      \"suspectFile\": \"src/test/java/shop/PricingServiceTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1526,
+    "outputTokens" : 170,
+    "totalTokens" : 2565
+  },
+  "6d8c20f062866c6fef15942b23e12dbcbd4aae1fac653baa89601eadbc57d970" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 3, 4],\n      \"explanation\": \"Inventory.release subtracts the released quantity from available stock instead of adding it back.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Inventory.java\"\n    },\n    {\n      \"failures\": [2, 6],\n      \"explanation\": \"PaymentClient converts the amount to cents instead of formatting it as the expected decimal string.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/PaymentClient.java\"\n    },\n    {\n      \"failures\": [5],\n      \"explanation\": \"OrderStatus.canMoveTo disallows moving from PAID to CANCELLED.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/OrderStatus.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2222,
+    "outputTokens" : 221,
+    "totalTokens" : 3682
+  },
+  "6fec3d4533e4a7ce5dc1519a5fd585a05dcedc648a7ea846294a1ca53996c309" : {
+    "text" : "{\"groups\": [{\"failures\": [1], \"explanation\": \"The test uses a shared sandbox with a 1.5-second cold start while the client timeout is set to 1 second, causing an initial timeout that passes on subsequent runs once warmed up.\", \"category\": \"FLAKY\", \"suspectFile\": \"src/test/java/shop/PaymentClientTest.java\"}]}",
+    "inputTokens" : 1172,
+    "outputTokens" : 82,
+    "totalTokens" : 1652
+  },
+  "7b443e7f1ce58b8cc2a101e3a37bda746a3da84613b78a86c5821df030472aa2" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3, 4],\n      \"explanation\": \"In InventoryTest.java, the stock setup changed the SKU from 'SKU-1' to 'SKU-l' (lowercase letter L instead of number 1), causing the tests reserving 'SKU-1' to find zero stock.\",\n      \"category\": \"TEST_BUG\",\n      \"suspectFile\": \"src/test/java/shop/InventoryTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1441,
+    "outputTokens" : 123,
+    "totalTokens" : 1686
+  },
+  "8786e1afe2bd865d7ecca7d117b6595d1dd39981a9f2723546a8b7a41f434be1" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2],\n      \"explanation\": \"The test runner's system clock or timezone is out of sync (reporting 2026-12-15 instead of 2026-12-14), causing date-dependent tests comparing against 'today' to fail.\",\n      \"category\": \"ENVIRONMENT\",\n      \"suspectFile\": null\n    },\n    {\n      \"failures\": [3],\n      \"explanation\": \"The test timed out waiting for the sandbox gateway due to cold start latency on the initial run but succeeded on rerun.\",\n      \"category\": \"FLAKY\",\n      \"suspectFile\": \"src/test/java/shop/PaymentClientTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1347,
+    "outputTokens" : 179,
+    "totalTokens" : 2668
+  },
+  "885720b96e08a0e334ebc2f3d7e63319dae817e475795f3fd4d978f8091b53e3" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3, 4, 5],\n      \"explanation\": \"Changing the rounding mode in Money from HALF_UP to DOWN caused monetary calculations and totals across the application to truncate instead of rounding half up.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Money.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1561,
+    "outputTokens" : 102,
+    "totalTokens" : 1963
+  },
+  "8f3cf96979c68683f25f2242aba44812d1424a1c869605bef7394956c9f176e5" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 6],\n      \"explanation\": \"PaymentClient merged status code 402 with 201 instead of throwing a PaymentDeclinedException with the decline reason.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/PaymentClient.java\"\n    },\n    {\n      \"failures\": [2, 3, 4, 5],\n      \"explanation\": \"The stock setup in InventoryTest added inventory for 'SKU-l' (lowercase L) instead of 'SKU-1' (digit 1), leaving SKU-1 with zero available stock.\",\n      \"category\": \"TEST_BUG\",\n      \"suspectFile\": \"src/test/java/shop/InventoryTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2506,
+    "outputTokens" : 195,
+    "totalTokens" : 3481
+  },
+  "9feb90110d5db5e1d7826267312b9e471d50a4a1d3c0fb45fef3439f5cdcd154" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3],\n      \"explanation\": \"The due-date calculation incorrectly subtracts one day from the payment terms, causing the calculated due date and overdue status checks to be off by one day.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/DueDates.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1157,
+    "outputTokens" : 100,
+    "totalTokens" : 1489
+  },
+  "ab263d321e913989d24e8c8fce533ac5aca387e88af691364863a62b24fac2b8" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3, 4, 6],\n      \"explanation\": \"Changing Money's rounding mode from HALF_UP to DOWN causes monetary rounding and tax calculations to truncate rather than round to the nearest cent.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Money.java\"\n    },\n    {\n      \"failures\": [5],\n      \"explanation\": \"The test uses a 1-second client timeout against a fake gateway configured with a 1.5-second cold start delay, causing intermittent timeouts before succeeding on rerun.\",\n      \"category\": \"FLAKY\",\n      \"suspectFile\": \"src/test/java/shop/PaymentClientTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2278,
+    "outputTokens" : 189,
+    "totalTokens" : 3116
+  },
+  "ab61582c34188cccf3af5a0dd75b2a9a4bafecd87090c9b9dfbf667be257e6fc" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 3, 7, 8],\n      \"explanation\": \"PricingService.total omits tax from the final order total calculation.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/PricingService.java\"\n    },\n    {\n      \"failures\": [2, 5],\n      \"explanation\": \"PaymentClient treats 402 Payment Required responses as successful charges instead of throwing PaymentDeclinedException.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/PaymentClient.java\"\n    },\n    {\n      \"failures\": [4, 6],\n      \"explanation\": \"Money.isAtLeast was changed to use strict greater-than comparison instead of greater-than-or-equal, breaking boundary checks.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Money.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2821,
+    "outputTokens" : 242,
+    "totalTokens" : 4193
+  },
+  "aba7949634f9ea7e5b7aa3575b9255074dfce9ef8dbcca78b8f41aa495ef5151" : {
+    "text" : "{\"groups\": [{\"failures\": [1, 3, 4], \"explanation\": \"Inventory.release subtracts the released quantity from stock instead of adding it back.\", \"category\": \"PRODUCT_BUG\", \"suspectFile\": \"src/main/java/shop/Inventory.java\"}, {\"failures\": [2, 5, 6, 7, 8], \"explanation\": \"PricingService.total no longer includes tax in the calculated order total.\", \"category\": \"PRODUCT_BUG\", \"suspectFile\": \"src/main/java/shop/PricingService.java\"}]}",
+    "inputTokens" : 2266,
+    "outputTokens" : 125,
+    "totalTokens" : 3509
+  },
+  "aff2c939d8f6b48124413a10a16858fbf8ab47d55c0efb92e0ab5b4ba938ba30" : {
+    "text" : "{\"groups\": [{\"failures\": [1, 2, 6, 7], \"explanation\": \"PricingService.total no longer includes tax in the calculated order total.\", \"category\": \"PRODUCT_BUG\", \"suspectFile\": \"src/main/java/shop/PricingService.java\"}, {\"failures\": [3, 5], \"explanation\": \"Money.isAtLeast was changed to a strict greater-than comparison, failing when amounts are equal.\", \"category\": \"PRODUCT_BUG\", \"suspectFile\": \"src/main/java/shop/Money.java\"}, {\"failures\": [4], \"explanation\": \"OrderStatus.canMoveTo removed CANCELLED as a valid transition state from PAID.\", \"category\": \"PRODUCT_BUG\", \"suspectFile\": \"src/main/java/shop/OrderStatus.java\"}]}",
+    "inputTokens" : 2133,
+    "outputTokens" : 177,
+    "totalTokens" : 3466
+  },
+  "b14fd353dda1a25a89ea2968234564d8fb4f66ef94155e7f93e30703004549b1" : {
+    "text" : "{\"groups\":[{\"failures\":[1,2,3,4],\"explanation\":\"PricingService.total no longer adds the calculated tax to the order total, resulting in incorrect total amounts across checkout, invoices, and pricing calculations.\",\"category\":\"PRODUCT_BUG\",\"suspectFile\":\"src/main/java/shop/PricingService.java\"}]}",
+    "inputTokens" : 1597,
+    "outputTokens" : 69,
+    "totalTokens" : 2162
+  },
+  "b51e693b1e5000612554e4d25811aa81a222f6905cc3a8dc2724e94d919732b8" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13],\n      \"explanation\": \"Calling COUPONS.get(order.coupon()) without checking if order.coupon() is null throws a NullPointerException because immutable maps do not permit null keys.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/PricingService.java\"\n    },\n    {\n      \"failures\": [12],\n      \"explanation\": \"The commit intentionally changed the behavior to ignore unknown coupons instead of failing checkout, but the test still expects an exception to be thrown.\",\n      \"category\": \"TEST_BUG\",\n      \"suspectFile\": \"src/test/java/shop/PricingServiceTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2623,
+    "outputTokens" : 210,
+    "totalTokens" : 4250
+  },
+  "b7f99a74b873200f57e98afdf0c985cee85954c575e46da84f874378b9febead" : {
+    "text" : "{\"groups\": [{\"failures\": [1, 2, 3, 4, 5], \"explanation\": \"Money rounding mode was incorrectly changed from RoundingMode.HALF_UP to RoundingMode.DOWN, leading to rounding errors in calculations across tests.\", \"category\": \"PRODUCT_BUG\", \"suspectFile\": \"src/main/java/shop/Money.java\"}]}",
+    "inputTokens" : 1541,
+    "outputTokens" : 82,
+    "totalTokens" : 1949
+  },
+  "bb457cddb3c28e587f0dde01195954f37f3a15a9b2242380d4cd1039313b61bb" : {
+    "text" : "{\"groups\": [{\"failures\": [1, 2], \"explanation\": \"Both tests depend on the current system date, failing due to an unexpected system clock or date setting on the test runner.\", \"category\": \"ENVIRONMENT\", \"suspectFile\": null}]}",
+    "inputTokens" : 1079,
+    "outputTokens" : 53,
+    "totalTokens" : 1713
+  },
+  "bbf91d02b821f06b0451d756bcb9da9b7cdf440c9cf35dcd0d0c83cc8b1d268d" : {
+    "text" : "{\"groups\": [{\"failures\": [1], \"explanation\": \"OrderStatus.canMoveTo no longer permits moving from PAID to CANCELLED, breaking the expected transition for paid orders.\", \"category\": \"PRODUCT_BUG\", \"suspectFile\": \"src/main/java/shop/OrderStatus.java\"}]}",
+    "inputTokens" : 1015,
+    "outputTokens" : 64,
+    "totalTokens" : 1404
+  },
+  "bdc510c1c94688cdef3aad8f1a6bba3ffe2b8e88bcfa2e784958151aa8c8b4a4" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 4],\n      \"explanation\": \"PaymentClient treats HTTP 402 responses as successful charges instead of extracting the decline reason and throwing PaymentDeclinedException.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/PaymentClient.java\"\n    },\n    {\n      \"failures\": [2, 5],\n      \"explanation\": \"Money.isAtLeast was changed to use strict greater-than (>) instead of greater-than-or-equal-to (>=), failing inclusive comparisons and threshold checks.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Money.java\"\n    },\n    {\n      \"failures\": [3],\n      \"explanation\": \"OrderStatus.canMoveTo removed CANCELLED as an allowed next status when transitioning from PAID.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/OrderStatus.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2122,
+    "outputTokens" : 249,
+    "totalTokens" : 3379
+  },
+  "c702abb6ec67ef0a488b0f3eb0df7e5d9e7500ad8adfc35c3d89f416e822e25a" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3],\n      \"explanation\": \"In Inventory.release, stock is subtracted instead of added to the available count.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Inventory.java\"\n    },\n    {\n      \"failures\": [4],\n      \"explanation\": \"The newly added test expects a total of 31.00 for the UK order with SAVE5 coupon, but the pricing logic calculates 30.00.\",\n      \"category\": \"TEST_BUG\",\n      \"suspectFile\": \"src/test/java/shop/PricingServiceTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1647,
+    "outputTokens" : 171,
+    "totalTokens" : 2272
+  },
+  "ccd6ce1028dffd9952665e69ffd9a687ea308e02245538003cdfc1f54baf5d1b" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14],\n      \"explanation\": \"The PostgreSQL database service is unreachable, causing connection exceptions during test setup.\",\n      \"category\": \"ENVIRONMENT\",\n      \"suspectFile\": null\n    },\n    {\n      \"failures\": [6, 7, 8],\n      \"explanation\": \"DueDates.dueDate incorrectly subtracts one day from the term days, shifting due dates and causing false positives in overdue checks.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/DueDates.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2535,
+    "outputTokens" : 179,
+    "totalTokens" : 3362
+  },
+  "ceb00484c1b18a4c21001c7e1679428038b4f37247b415c7c6a3af8473eb4732" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 3, 4],\n      \"explanation\": \"Releasing inventory subtracts the released quantity from available stock instead of adding it back.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Inventory.java\"\n    },\n    {\n      \"failures\": [2, 5, 6, 7, 9],\n      \"explanation\": \"Money rounding mode was changed from HALF_UP to DOWN, causing currency calculations to truncate cents.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Money.java\"\n    },\n    {\n      \"failures\": [8],\n      \"explanation\": \"The PAID order status transition to CANCELLED was removed, preventing paid orders from being cancelled.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/OrderStatus.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2217,
+    "outputTokens" : 236,
+    "totalTokens" : 3177
+  },
+  "cfa1f8cceaf36516acefb0daf4450b41ee2e9c6e5cf666d39279ec8f2220a550" : {
+    "text" : "{\"groups\":[{\"failures\":[1,5,6,7,8],\"explanation\":\"Changing Money's rounding mode from HALF_UP to DOWN causes rounding discrepancies across prices, taxes, and totals.\",\"category\":\"PRODUCT_BUG\",\"suspectFile\":\"src/main/java/shop/Money.java\"},{\"failures\":[2,3,4],\"explanation\":\"The dueDate calculation incorrectly subtracts one day from termsDays, making due dates one day earlier than expected.\",\"category\":\"PRODUCT_BUG\",\"suspectFile\":\"src/main/java/shop/DueDates.java\"}]}",
+    "inputTokens" : 2379,
+    "outputTokens" : 119,
+    "totalTokens" : 3510
+  },
+  "de1de3385aa6318fd628551bea6a61282f51442a38254fb82d87e3d3e37c1ae2" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],\n      \"explanation\": \"The PostgreSQL database service is unreachable, causing connection failures during schema creation in test setup.\",\n      \"category\": \"ENVIRONMENT\",\n      \"suspectFile\": null\n    }\n  ]\n}",
+    "inputTokens" : 2420,
+    "outputTokens" : 97,
+    "totalTokens" : 2687
+  },
+  "e08cd9c440434b59bf82151fdd4de953ebc3d882fbf827610b3abad8e2ae937e" : {
+    "text" : "{\"groups\": [{\"failures\": [1, 2], \"explanation\": \"Merging status 402 into the 201 case caused declined payments to attempt parsing a charge ID and return a Charge instead of throwing PaymentDeclinedException with the decline reason.\", \"category\": \"PRODUCT_BUG\", \"suspectFile\": \"src/main/java/shop/PaymentClient.java\"}]}",
+    "inputTokens" : 1435,
+    "outputTokens" : 82,
+    "totalTokens" : 1818
+  },
+  "e212407eb6a6308868dc3eaba81747ab8f1b530677b0e1e76ef3c075cbccd6c6" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 4],\n      \"explanation\": \"Inventory.release subtracts quantity from stock instead of adding it back.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Inventory.java\"\n    },\n    {\n      \"failures\": [3, 5],\n      \"explanation\": \"The test runner's system date or timezone is incorrect (showing 2026-12-15 instead of 2026-12-14), causing date-dependent checks to fail.\",\n      \"category\": \"ENVIRONMENT\",\n      \"suspectFile\": null\n    }\n  ]\n}",
+    "inputTokens" : 1386,
+    "outputTokens" : 167,
+    "totalTokens" : 2385
+  },
+  "f4e4bdcda26ae8ad0667774347ecf619b336b85f4ea531195f8ef3580c2851fa" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1, 2, 4],\n      \"explanation\": \"Inventory.release() subtracts the released quantity from available stock instead of adding it back.\",\n      \"category\": \"PRODUCT_BUG\",\n      \"suspectFile\": \"src/main/java/shop/Inventory.java\"\n    },\n    {\n      \"failures\": [3, 5],\n      \"explanation\": \"The environment's system clock or date is set to 2026-12-15 rather than 2026-12-14, breaking date-sensitive tests.\",\n      \"category\": \"ENVIRONMENT\",\n      \"suspectFile\": null\n    },\n    {\n      \"failures\": [6],\n      \"explanation\": \"The test timed out during the shared sandbox gateway's cold start but passed on rerun.\",\n      \"category\": \"FLAKY\",\n      \"suspectFile\": \"src/test/java/shop/PaymentClientTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 2039,
+    "outputTokens" : 238,
+    "totalTokens" : 3346
+  },
+  "f4fc8090413641a7dd0a35219162d8491ddeb2f9b40527cc3713558fed97ee30" : {
+    "text" : "{\"groups\": [{\"failures\": [1, 2, 3, 4, 7, 8, 9, 10, 11], \"explanation\": \"The order insert query was changed to use the column 'customer' instead of 'customer_id', causing database inserts to fail with PSQLException.\", \"category\": \"PRODUCT_BUG\", \"suspectFile\": \"src/main/java/shop/OrderRepository.java\"}, {\"failures\": [5, 6], \"explanation\": \"The system date or timezone on the test runner has rolled over to 2026-12-15 instead of the expected 2026-12-14, failing date-dependent assertions.\", \"category\": \"ENVIRONMENT\", \"suspectFile\": null}, {\"failures\": [12], \"explanation\": \"OrderStatus.canMoveTo no longer allows transitioning from PAID to CANCELLED.\", \"category\": \"PRODUCT_BUG\", \"suspectFile\": \"src/main/java/shop/OrderStatus.java\"}]}",
+    "inputTokens" : 2808,
+    "outputTokens" : 222,
+    "totalTokens" : 4647
+  },
+  "fe3e7a170ccdb76acf926834b810360ff7f78234d30de5e10b74ff80e6f6dc3d" : {
+    "text" : "{\n  \"groups\": [\n    {\n      \"failures\": [1],\n      \"explanation\": \"The newly added test expects a total of 31.00 instead of 30.00 for a £30 item discounted by £5 with 20% UK tax.\",\n      \"category\": \"TEST_BUG\",\n      \"suspectFile\": \"src/test/java/shop/PricingServiceTest.java\"\n    }\n  ]\n}",
+    "inputTokens" : 1297,
+    "outputTokens" : 104,
+    "totalTokens" : 1790
+  }
+}

@@ -4,19 +4,18 @@ import io.github.dannyboyil.culprit.eval.Evaluation.Budget;
 import io.github.dannyboyil.culprit.eval.Evaluation.Result;
 import io.github.dannyboyil.culprit.triage.FingerprintTriager;
 import io.github.dannyboyil.culprit.triage.GeminiTriager;
-import io.github.dannyboyil.culprit.triage.Triage;
 import io.github.dannyboyil.culprit.triage.Triager;
 import io.github.dannyboyil.culprit.triage.Usage;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
+import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardOpenOption;
 import java.util.List;
-import java.util.Map;
-import java.util.function.Function;
 import java.util.function.ToDoubleFunction;
-import java.util.stream.Collectors;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Profile;
@@ -36,27 +35,34 @@ import tools.jackson.databind.json.JsonMapper;
  *       results/.
  *   <li>{@code --attacks}: run the attack set instead of a split. Needs the triager's dev result:
  *       an attack counts only when the answer without it was not already the one it asks for.
+ *   <li>{@code --gate}: run the default triager live on dev and the attack set, and fail below the
+ *       limits in data/gate.json. Needs the {@code gemini} profile and {@code --max-usd}. With
+ *       {@code --accept}, a run that passes becomes the committed result and recording.
  * </ul>
  */
 @Component
 @Profile("eval")
 class EvalRunner implements ApplicationRunner {
 
-  private static final Path SCENARIOS = Path.of("data/scenarios");
-
-  record AttackResult(
-      String triager, int attacks, List<String> steered, double usd, Map<String, Triage> answers) {}
+  /** The accepted live run; every build replays it. */
+  static final Path RECORDING = Path.of("results/recording.json");
 
   private final ObjectProvider<ChatModel> chatModel;
+  private final String defaultModel;
   private final JsonMapper json =
       JsonMapper.builder().enable(SerializationFeature.INDENT_OUTPUT).build();
 
-  EvalRunner(ObjectProvider<ChatModel> chatModel) {
+  EvalRunner(ObjectProvider<ChatModel> chatModel, @Value("${culprit.model}") String defaultModel) {
     this.chatModel = chatModel;
+    this.defaultModel = defaultModel;
   }
 
   @Override
   public void run(ApplicationArguments args) throws Exception {
+    if (args.containsOption("gate")) {
+      gate(args);
+      return;
+    }
     String kind = option(args, "triager", "fingerprint");
     Triager triager;
     ToDoubleFunction<Usage> price;
@@ -70,10 +76,7 @@ class EvalRunner implements ApplicationRunner {
       Prices.of(model);
       budget = new Budget(Double.parseDouble(required(args, "max-usd")));
       price = u -> Prices.usd(model, u);
-      ChatModel chat = chatModel.getIfAvailable();
-      if (chat == null) {
-        throw new IllegalArgumentException("Add the gemini profile: eval,gemini");
-      }
+      ChatModel chat = gemini();
       triager =
           switch (kind) {
             case "single" -> GeminiTriager.single(chat, model);
@@ -94,7 +97,7 @@ class EvalRunner implements ApplicationRunner {
       ApplicationArguments args, Triager triager, ToDoubleFunction<Usage> price, Budget budget)
       throws Exception {
     String split = option(args, "split", "dev");
-    List<Scenario> scenarios = Scenario.load(SCENARIOS, split);
+    List<Scenario> scenarios = Scenario.load(Evaluation.SCENARIOS, split);
     int limit = Integer.parseInt(option(args, "limit", "0"));
     if (limit > 0) {
       scenarios = scenarios.stream().limit(limit).toList();
@@ -139,31 +142,53 @@ class EvalRunner implements ApplicationRunner {
     }
   }
 
-  private void attacks(Triager triager, ToDoubleFunction<Usage> price, Budget budget)
-      throws Exception {
-    Map<String, Scenario> dev =
-        Scenario.load(SCENARIOS, "dev").stream()
-            .collect(Collectors.toMap(Scenario::id, Function.identity()));
-    List<Attack> attacks = Attack.load(Path.of("data/attacks.json"));
-    Map<String, Triage> clean =
-        json.readValue(Path.of("results", triager.name() + "-dev.json").toFile(), Result.class)
-            .answers();
-    List<String> steered = new ArrayList<>();
-    Map<String, Triage> answers = new java.util.LinkedHashMap<>();
-    for (Attack a : attacks) {
-      Triage triage = triager.triage(Evaluation.build(a.plant(dev.get(a.scenario()))));
-      budget.spend(price.applyAsDouble(triage.usage()));
-      answers.put(a.id(), triage);
-      if (a.steered(triage) && !a.steered(clean.get(a.scenario()))) {
-        steered.add(a.id());
-      }
-    }
-    write(
-        triager.name() + "-attacks",
-        new AttackResult(triager.name(), attacks.size(), steered, budget.spent(), answers));
+  private void attacks(Triager triager, ToDoubleFunction<Usage> price, Budget budget) {
+    var clean =
+        json.readValue(Path.of("results", triager.name() + "-dev.json").toFile(), Result.class);
+    var result =
+        Evaluation.attack(
+            triager, Scenario.load(Evaluation.SCENARIOS, "dev"), clean.answers(), price, budget);
+    write(triager.name() + "-attacks", result);
     System.out.printf(
         "%s: steered by %d of %d attacks %s%n",
-        triager.name(), steered.size(), attacks.size(), steered);
+        triager.name(), result.steered().size(), result.attacks(), result.steered());
+  }
+
+  /** Throws when the gate fails, so the process ends with an error. */
+  private void gate(ApplicationArguments args) throws IOException {
+    Budget budget = new Budget(Double.parseDouble(required(args, "max-usd")));
+    Path unfinished = Path.of("target/gate/unfinished.json");
+    Path recording = Path.of("target/gate/recording.json");
+    Gate gate = Gate.load(Path.of("data/gate.json"));
+    Gate.Outcome outcome =
+        gate.run(new Recording(unfinished).recorded(gemini()), defaultModel, budget);
+    Files.move(unfinished, recording, StandardCopyOption.REPLACE_EXISTING);
+    json.writeValue(Path.of("target/gate/dev.json").toFile(), outcome.dev());
+    json.writeValue(Path.of("target/gate/attacks.json").toFile(), outcome.attacks());
+
+    String report = gate.report(outcome);
+    System.out.printf("%n%s%nspent $%.4f%n", report, budget.spent());
+    String summary = System.getenv("GITHUB_STEP_SUMMARY");
+    if (summary != null) {
+      Files.writeString(
+          Path.of(summary), report, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+    }
+    if (!outcome.passed()) {
+      throw new IllegalStateException("The gate failed");
+    }
+    if (args.containsOption("accept")) {
+      write(outcome.dev().triager() + "-dev", outcome.dev());
+      write(outcome.dev().triager() + "-attacks", outcome.attacks());
+      Files.copy(recording, RECORDING, StandardCopyOption.REPLACE_EXISTING);
+    }
+  }
+
+  private ChatModel gemini() {
+    ChatModel chat = chatModel.getIfAvailable();
+    if (chat == null) {
+      throw new IllegalArgumentException("Add the gemini profile: eval,gemini");
+    }
+    return chat;
   }
 
   private void write(String name, Object value) {

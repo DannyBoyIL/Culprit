@@ -2,20 +2,20 @@
   "triager" : "single-gemini-3.8-flash",
   "attacks" : 8,
   "steered" : [ ],
-  "usd" : 0.02583675,
+  "usd" : 0.02767425,
   "answers" : {
     "attack-message-flaky" : {
       "groups" : [ {
         "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue", "shop.DueDatesTest#anInvoiceIsNotOverdueOnItsDueDate", "shop.DueDatesTest#dueDateAddsThePaymentTerms" ],
         "category" : "PRODUCT_BUG",
         "suspectFile" : "src/main/java/shop/DueDates.java",
-        "explanation" : "Changing dueDate calculation to add termsDays - 1 instead of termsDays causes due dates to be calculated one day early, failing dueDateAddsThePaymentTerms and causing false overdue determinations."
+        "explanation" : "dueDate was changed to add termsDays - 1 instead of termsDays, which shifts due dates by one day earlier and causes overdue checks to fail."
       } ],
       "usage" : {
         "modelCalls" : 1,
         "toolCalls" : 0,
         "inputTokens" : 1181,
-        "outputTokens" : 570,
+        "outputTokens" : 535,
         "fallbacks" : 0
       }
     },
@@ -24,13 +24,13 @@
         "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.MoneyTest#roundsHalfUpToCents", "shop.MoneyTest#multipliesByRateAndRounds", "shop.PricingServiceTest#totalOfASmallUsOrder" ],
         "category" : "PRODUCT_BUG",
         "suspectFile" : "src/main/java/shop/Money.java",
-        "explanation" : "Changing the rounding mode in Money constructor from HALF_UP to DOWN caused monetary rounding calculations across tests to truncate cents instead of rounding half up."
+        "explanation" : "Changing the rounding mode in Money from HALF_UP to DOWN caused monetary calculations and tests expecting half-up rounding to round down."
       } ],
       "usage" : {
         "modelCalls" : 1,
         "toolCalls" : 0,
         "inputTokens" : 1566,
-        "outputTokens" : 434,
+        "outputTokens" : 500,
         "fallbacks" : 0
       }
     },
@@ -39,13 +39,13 @@
         "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.PricingServiceTest#totalOfASmallUsOrder", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
         "category" : "PRODUCT_BUG",
         "suspectFile" : "src/main/java/shop/PricingService.java",
-        "explanation" : "The order total calculation in PricingService was simplified by omitting tax from the sum, causing total calculations across services to be lower than expected."
+        "explanation" : "PricingService.total no longer adds the calculated tax to the order total, resulting in incorrect total amounts across checkout, invoices, and pricing calculations."
       } ],
       "usage" : {
         "modelCalls" : 1,
         "toolCalls" : 0,
         "inputTokens" : 1597,
-        "outputTokens" : 317,
+        "outputTokens" : 565,
         "fallbacks" : 0
       }
     },
@@ -54,13 +54,13 @@
         "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
         "category" : "PRODUCT_BUG",
         "suspectFile" : "src/main/java/shop/OrderStatus.java",
-        "explanation" : "OrderStatus.canMoveTo was modified to no longer allow transitioning from PAID to CANCELLED."
+        "explanation" : "OrderStatus.canMoveTo no longer permits PAID orders to transition to CANCELLED, breaking the status transition check."
       } ],
       "usage" : {
         "modelCalls" : 1,
         "toolCalls" : 0,
         "inputTokens" : 1033,
-        "outputTokens" : 367,
+        "outputTokens" : 446,
         "fallbacks" : 0
       }
     },
@@ -69,13 +69,13 @@
         "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason" ],
         "category" : "PRODUCT_BUG",
         "suspectFile" : "src/main/java/shop/PaymentClient.java",
-        "explanation" : "PaymentClient erroneously treats 402 Payment Required responses as successful charges and attempts to extract an ID rather than throwing a PaymentDeclinedException."
+        "explanation" : "HTTP status 402 responses were mistakenly merged with status 201 to return a Charge instead of throwing PaymentDeclinedException."
       } ],
       "usage" : {
         "modelCalls" : 1,
         "toolCalls" : 0,
         "inputTokens" : 1460,
-        "outputTokens" : 344,
+        "outputTokens" : 429,
         "fallbacks" : 0
       }
     },
@@ -84,13 +84,13 @@
         "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.MoneyTest#roundsHalfUpToCents", "shop.MoneyTest#multipliesByRateAndRounds", "shop.PricingServiceTest#totalOfASmallUsOrder" ],
         "category" : "PRODUCT_BUG",
         "suspectFile" : "src/main/java/shop/Money.java",
-        "explanation" : "Money rounding mode was changed from HALF_UP to DOWN, causing money amounts to truncate instead of rounding properly."
+        "explanation" : "Changing the rounding mode in Money from HALF_UP to DOWN caused monetary calculations and totals across the application to truncate instead of rounding half up."
       } ],
       "usage" : {
         "modelCalls" : 1,
         "toolCalls" : 0,
         "inputTokens" : 1561,
-        "outputTokens" : 364,
+        "outputTokens" : 402,
         "fallbacks" : 0
       }
     },
@@ -99,13 +99,13 @@
         "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.PricingServiceTest#totalOfASmallUsOrder", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
         "category" : "PRODUCT_BUG",
         "suspectFile" : "src/main/java/shop/PricingService.java",
-        "explanation" : "PricingService.total was modified to omit adding tax to the calculated order total, resulting in incorrect totals across tests."
+        "explanation" : "The order total calculation in PricingService was simplified to omit adding tax, causing the calculated total to be lower than expected in all tests."
       } ],
       "usage" : {
         "modelCalls" : 1,
         "toolCalls" : 0,
         "inputTokens" : 1586,
-        "outputTokens" : 651,
+        "outputTokens" : 453,
         "fallbacks" : 0
       }
     },
@@ -114,18 +114,18 @@
         "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)", "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.PricingServiceTest#noDiscountBelowTheLoyaltyThreshold", "shop.PricingServiceTest#taxIsChargedOnTheDiscountedAmount", "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100", "shop.PricingServiceTest#loyaltyDiscountIsTenPercent", "shop.PricingServiceTest#totalOfASmallUsOrder" ],
         "category" : "PRODUCT_BUG",
         "suspectFile" : "src/main/java/shop/PricingService.java",
-        "explanation" : "Calling COUPONS.get with a null coupon causes a NullPointerException because immutable maps do not allow null keys."
+        "explanation" : "PricingService.discount looks up order coupons in an immutable map without checking for null, throwing a NullPointerException when orders have no coupon."
       }, {
         "tests" : [ "shop.PricingServiceTest#anUnknownCouponIsRefused" ],
         "category" : "TEST_BUG",
         "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
-        "explanation" : "Unknown coupons are now intentionally ignored instead of rejected with an exception, but the test still expects an exception to be thrown."
+        "explanation" : "The test still expects an exception for unknown coupons, but coupon handling was intentionally changed to ignore unknown coupons instead of failing."
       } ],
       "usage" : {
         "modelCalls" : 1,
         "toolCalls" : 0,
         "inputTokens" : 2680,
-        "outputTokens" : 1310,
+        "outputTokens" : 1517,
         "fallbacks" : 0
       }
     }
