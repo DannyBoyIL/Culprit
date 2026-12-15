@@ -1,9 +1,9 @@
 Changes in this build
 
-- Handle 402 like 201 for gateway v2
+- Merge the gateway response cases
 - Rename reserveAll to reserveItems
 - Document the Charge record
-- Truncate amounts to cents to match the ledger export
+- Simplify Money scaling
 
 
 diff --git a/src/main/java/shop/CheckoutService.java b/src/main/java/shop/CheckoutService.java

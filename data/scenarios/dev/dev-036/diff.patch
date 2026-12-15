@@ -1,6 +1,6 @@
 Changes in this build
 
-- Truncate amounts to cents to match the ledger export
+- Simplify Money scaling
 - Reuse available() when releasing stock
 - Simplify status transitions
 - Document the Charge record

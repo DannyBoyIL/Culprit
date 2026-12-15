@@ -1,7 +1,7 @@
 Changes in this build
 
 - Document Inventory.add
-- Use the index order for customer order lookups
+- Tidy the customer order query
 
 
 diff --git a/src/main/java/shop/Inventory.java b/src/main/java/shop/Inventory.java

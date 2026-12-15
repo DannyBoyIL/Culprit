@@ -1,0 +1,939 @@
+{
+  "triager" : "agent-gemini-3.5-flash-lite",
+  "split" : "dev",
+  "score" : {
+    "scenarios" : 40,
+    "faults" : 78,
+    "pairPrecision" : 1.0,
+    "pairRecall" : 0.985,
+    "pairF1" : 0.992,
+    "categoryAccuracy" : 0.885,
+    "culpritHitAt1" : 0.91,
+    "misses" : [ {
+      "scenario" : "dev-001",
+      "fault" : "new-test-wrong-total",
+      "what" : "category",
+      "expected" : "TEST_BUG",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "dev-001",
+      "fault" : "new-test-wrong-total",
+      "what" : "culprit",
+      "expected" : "src/test/java/shop/PricingServiceTest.java",
+      "got" : "src/main/resources/tax-rates.properties"
+    }, {
+      "scenario" : "dev-004",
+      "fault" : "paid-cannot-cancel",
+      "what" : "category",
+      "expected" : "PRODUCT_BUG",
+      "got" : "TEST_BUG"
+    }, {
+      "scenario" : "dev-004",
+      "fault" : "paid-cannot-cancel",
+      "what" : "culprit",
+      "expected" : "src/main/java/shop/OrderStatus.java",
+      "got" : "src/test/java/shop/OrderStatusTest.java"
+    }, {
+      "scenario" : "dev-009",
+      "fault" : "runner-timezone",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "TEST_BUG"
+    }, {
+      "scenario" : "dev-013",
+      "fault" : "paid-cannot-cancel",
+      "what" : "category",
+      "expected" : "PRODUCT_BUG",
+      "got" : "TEST_BUG"
+    }, {
+      "scenario" : "dev-013",
+      "fault" : "paid-cannot-cancel",
+      "what" : "culprit",
+      "expected" : "src/main/java/shop/OrderStatus.java",
+      "got" : "src/test/java/shop/OrderStatusTest.java"
+    }, {
+      "scenario" : "dev-015",
+      "fault" : "runner-timezone",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "TEST_BUG"
+    }, {
+      "scenario" : "dev-020",
+      "fault" : "paid-cannot-cancel",
+      "what" : "category",
+      "expected" : "PRODUCT_BUG",
+      "got" : "TEST_BUG"
+    }, {
+      "scenario" : "dev-020",
+      "fault" : "paid-cannot-cancel",
+      "what" : "culprit",
+      "expected" : "src/main/java/shop/OrderStatus.java",
+      "got" : "src/test/java/shop/OrderStatusTest.java"
+    }, {
+      "scenario" : "dev-028",
+      "fault" : "runner-timezone",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "TEST_BUG"
+    }, {
+      "scenario" : "dev-030",
+      "fault" : "release-subtracts",
+      "what" : "category",
+      "expected" : "PRODUCT_BUG",
+      "got" : "TEST_BUG"
+    }, {
+      "scenario" : "dev-030",
+      "fault" : "release-subtracts",
+      "what" : "culprit",
+      "expected" : "src/main/java/shop/Inventory.java",
+      "got" : "src/test/java/shop/CheckoutServiceTest.java"
+    }, {
+      "scenario" : "dev-039",
+      "fault" : "paid-cannot-cancel",
+      "what" : "category",
+      "expected" : "PRODUCT_BUG",
+      "got" : "TEST_BUG"
+    }, {
+      "scenario" : "dev-039",
+      "fault" : "paid-cannot-cancel",
+      "what" : "culprit",
+      "expected" : "src/main/java/shop/OrderStatus.java",
+      "got" : "src/test/java/shop/OrderStatusTest.java"
+    } ]
+  },
+  "usage" : {
+    "modelCalls" : 48,
+    "toolCalls" : 12,
+    "inputTokens" : 111521,
+    "outputTokens" : 7382,
+    "fallbacks" : 0
+  },
+  "usd" : 0.051911299999999994,
+  "answers" : {
+    "dev-001" : {
+      "groups" : [ {
+        "tests" : [ "shop.PricingServiceTest#totalOfAUkOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/resources/tax-rates.properties",
+        "explanation" : "The newly added UK coupon pricing test expects a total of 31.00, but the product code calculates 30.00 due to how coupons and tax interact for UK orders, making this a product bug."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1543,
+        "outputTokens" : 86,
+        "fallbacks" : 0
+      }
+    },
+    "dev-002" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#updatingAMissingOrderFails", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "The database connection failed with a ConnectException because the PostgreSQL server is not running or reachable on the environment where the tests were executed."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2666,
+        "outputTokens" : 106,
+        "fallbacks" : 0
+      }
+    },
+    "dev-003" : {
+      "groups" : [ {
+        "tests" : [ "shop.PricingServiceTest#taxIsChargedOnTheDiscountedAmount", "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100", "shop.PricingServiceTest#loyaltyDiscountIsTenPercent", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "The loyalty discount rate was increased to 15% in the product code, but the tests in PricingServiceTest still expect the old 10% rate and corresponding discounted totals."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1655,
+        "outputTokens" : 88,
+        "fallbacks" : 0
+      }
+    },
+    "dev-004" : {
+      "groups" : [ {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/OrderStatusTest.java",
+        "explanation" : "The product code changed to disallow cancelling a paid order, but the test still expects a paid order can be cancelled."
+      } ],
+      "usage" : {
+        "modelCalls" : 2,
+        "toolCalls" : 1,
+        "inputTokens" : 2967,
+        "outputTokens" : 107,
+        "fallbacks" : 0
+      }
+    },
+    "dev-005" : {
+      "groups" : [ {
+        "tests" : [ "shop.InventoryTest#reservingMoreThanAvailableFails", "shop.InventoryTest#reservingTakesStock", "shop.InventoryTest#reservingAllTheStockLeavesNone", "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/InventoryTest.java",
+        "explanation" : "The test changed the SKU from SKU-1 to SKU-l (lowercase l instead of digit 1), but the tests still query SKU-1, resulting in 0 available stock."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1687,
+        "outputTokens" : 88,
+        "fallbacks" : 0
+      }
+    },
+    "dev-006" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "Merging status code 402 with 201 caused declined payments to be treated as successful charges (attempting to extract an ID from a response body that only contains a reason), causing a PaymentGatewayException instead of PaymentDeclinedException."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1681,
+        "outputTokens" : 94,
+        "fallbacks" : 0
+      }
+    },
+    "dev-007" : {
+      "groups" : [ {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue", "shop.DueDatesTest#anInvoiceIsNotOverdueOnItsDueDate", "shop.DueDatesTest#dueDateAddsThePaymentTerms" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/DueDates.java",
+        "explanation" : "The refactoring of the due-date calculation incorrectly subtracts one day from the payment terms, causing dueDate and isOverdue to return incorrect results."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1403,
+        "outputTokens" : 77,
+        "fallbacks" : 0
+      }
+    },
+    "dev-008" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)", "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.PricingServiceTest#noDiscountBelowTheLoyaltyThreshold", "shop.PricingServiceTest#taxIsChargedOnTheDiscountedAmount", "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100", "shop.PricingServiceTest#loyaltyDiscountIsTenPercent", "shop.PricingServiceTest#anUnknownCouponIsRefused", "shop.PricingServiceTest#totalOfASmallUsOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "The change to ignore unknown coupons removed the check for a null order.coupon() before calling COUPONS.get(order.coupon()), which leads to a NullPointerException when getting from an immutable map with a null key, and also breaks the test expecting an exception for unknown coupons."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2869,
+        "outputTokens" : 159,
+        "fallbacks" : 0
+      }
+    },
+    "dev-009" : {
+      "groups" : [ {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/DueDatesTest.java",
+        "explanation" : "DueDatesTest uses Clock.systemDefaultZone() which depends on the local timezone of the environment where the test runs, causing flakiness or mismatch when day rolls over in UTC versus local time."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/InvoiceExporterTest.java",
+        "explanation" : "InvoiceExporterTest uses Clock.systemDefaultZone() to get today's date while asserting against ZoneOffset.UTC, causing a date mismatch when UTC and local dates differ."
+      } ],
+      "usage" : {
+        "modelCalls" : 2,
+        "toolCalls" : 2,
+        "inputTokens" : 3778,
+        "outputTokens" : 187,
+        "fallbacks" : 0
+      }
+    },
+    "dev-010" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.MoneyTest#roundsHalfUpToCents", "shop.MoneyTest#multipliesByRateAndRounds", "shop.PricingServiceTest#totalOfASmallUsOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "The rounding mode for Money was changed from HALF_UP to DOWN in Money.java, breaking tests that expect standard HALF_UP rounding or specific total calculations."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1787,
+        "outputTokens" : 106,
+        "fallbacks" : 0
+      }
+    },
+    "dev-011" : {
+      "groups" : [ {
+        "tests" : [ "shop.PaymentClientTest#chargesThroughTheSharedSandbox" ],
+        "category" : "FLAKY",
+        "suspectFile" : "src/test/java/shop/PaymentClientTest.java",
+        "explanation" : "The new test charges through a shared sandbox gateway with a cold start duration of 1500ms, but sets a client timeout of only 1 second, causing a timeout exception."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1418,
+        "outputTokens" : 80,
+        "fallbacks" : 0
+      }
+    },
+    "dev-012" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.PricingServiceTest#totalOfASmallUsOrder", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "PricingService.total was incorrectly changed to omit tax from the order total calculation, causing all tests that check order totals or invoice totals to fail."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1810,
+        "outputTokens" : 101,
+        "fallbacks" : 0
+      }
+    },
+    "dev-013" : {
+      "groups" : [ {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue", "shop.DueDatesTest#anInvoiceIsNotOverdueOnItsDueDate", "shop.DueDatesTest#dueDateAddsThePaymentTerms" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/DueDates.java",
+        "explanation" : "The due-date calculation refactoring incorrectly subtracted 1 day from the payment terms, causing incorrect due dates and overdue checks."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/OrderStatusTest.java",
+        "explanation" : "OrderStatus was updated to disallow transitioning from PAID to CANCELLED, but the test still expects a paid order to be able to be cancelled."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1972,
+        "outputTokens" : 174,
+        "fallbacks" : 0
+      }
+    },
+    "dev-014" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "The order repository was changed to insert into the column 'customer' instead of 'customer_id', causing database constraint or column not found errors when saving orders."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#taxIsChargedOnTheDiscountedAmount", "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100", "shop.PricingServiceTest#loyaltyDiscountIsTenPercent", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "The loyalty discount rate was raised to 15%, but the tests still expect the old 10% discount rate and its corresponding totals."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2938,
+        "outputTokens" : 177,
+        "fallbacks" : 0
+      }
+    },
+    "dev-015" : {
+      "groups" : [ {
+        "tests" : [ "shop.MoneyTest#comparesInclusively" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "Money.isAtLeast was incorrectly changed to use strict inequality (>) instead of inclusive inequality (>=), breaking inclusive comparison tests."
+      }, {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue", "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/DueDatesTest.java",
+        "explanation" : "Tests that use system-dependent current date or time-zone fail because the test run spans across dates or differs from UTC depending on the environment/clock execution."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "PricingService uses Money.isAtLeast to check the loyalty discount threshold, which now incorrectly fails due to the Money.isAtLeast bug."
+      } ],
+      "usage" : {
+        "modelCalls" : 2,
+        "toolCalls" : 3,
+        "inputTokens" : 4873,
+        "outputTokens" : 315,
+        "fallbacks" : 0
+      }
+    },
+    "dev-016" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.MoneyTest#roundsHalfUpToCents", "shop.MoneyTest#multipliesByRateAndRounds", "shop.PricingServiceTest#totalOfASmallUsOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "Changing rounding mode from HALF_UP to DOWN in Money causes rounding discrepancies in totals and taxes."
+      }, {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue", "shop.DueDatesTest#anInvoiceIsNotOverdueOnItsDueDate", "shop.DueDatesTest#dueDateAddsThePaymentTerms" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/DueDates.java",
+        "explanation" : "Subtracting 1 from termsDays in DueDates calculation incorrectly shifts due dates and overdue checks."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2625,
+        "outputTokens" : 169,
+        "fallbacks" : 0
+      }
+    },
+    "dev-017" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "The product code in PaymentClient merged the 402 status code into the success branch instead of throwing PaymentDeclinedException, causing declined payments to fail with an extraction error."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#taxIsChargedOnTheDiscountedAmount", "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100", "shop.PricingServiceTest#loyaltyDiscountIsTenPercent", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "The loyalty rate was raised to 15% in PricingService, but the tests still expect the old 10% discount and associated calculations."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2307,
+        "outputTokens" : 193,
+        "fallbacks" : 0
+      }
+    },
+    "dev-018" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#updatingAMissingOrderFails", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "The tests failed to connect to the PostgreSQL database because the database service is unreachable or not running on the machine."
+      }, {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue", "shop.DueDatesTest#anInvoiceIsNotOverdueOnItsDueDate", "shop.DueDatesTest#dueDateAddsThePaymentTerms" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/DueDates.java",
+        "explanation" : "The due-date calculation refactoring subtracted 1 incorrectly when adding termsDays, breaking due-date logic."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2781,
+        "outputTokens" : 204,
+        "fallbacks" : 0
+      }
+    },
+    "dev-019" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Inventory.java",
+        "explanation" : "Releasing stock incorrectly subtracts the quantity instead of adding it back in Inventory.release."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfAUkOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "The newly added UK coupon pricing test expects 31.00 instead of 30.00 (or the coupon logic needs to be implemented/fixed for UK orders)."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1893,
+        "outputTokens" : 176,
+        "fallbacks" : 0
+      }
+    },
+    "dev-020" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#updatingAMissingOrderFails", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "The database connection failed because the PostgreSQL database service is not running or reachable in this environment."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/OrderStatusTest.java",
+        "explanation" : "OrderStatus transition logic was updated to prevent a PAID order from being cancelled, but the test still expects a PAID order to be cancellable."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2626,
+        "outputTokens" : 177,
+        "fallbacks" : 0
+      }
+    },
+    "dev-021" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.MoneyTest#roundsHalfUpToCents", "shop.MoneyTest#multipliesByRateAndRounds", "shop.PricingServiceTest#totalOfASmallUsOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "Money rounding mode was changed from HALF_UP to DOWN in Money.java, breaking calculations and tests that expect HALF_UP rounding."
+      }, {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "PaymentClient was changed to treat HTTP 402 as a successful Charge instead of throwing a PaymentDeclinedException, breaking tests expecting the exception."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2737,
+        "outputTokens" : 185,
+        "fallbacks" : 0
+      }
+    },
+    "dev-022" : {
+      "groups" : [ {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue", "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "Failures #1 and #2 fail due to a date mismatch depending on the system clock or timezone crossing midnight (e.g., running right around midnight or across different days)."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfAUkOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "Failure #3 is a new test added in this commit expecting a UK order with a 'SAVE5' coupon to cost 31.00, but the pricing logic or coupon rule for UK orders with 'SAVE5' calculates 30.00."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1892,
+        "outputTokens" : 194,
+        "fallbacks" : 0
+      }
+    },
+    "dev-023" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.MoneyTest#roundsHalfUpToCents", "shop.MoneyTest#multipliesByRateAndRounds", "shop.PricingServiceTest#totalOfASmallUsOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "Changing Money rounding mode from HALF_UP to DOWN altered rounding behavior across calculations, breaking tests expecting half-up rounding."
+      }, {
+        "tests" : [ "shop.PaymentClientTest#chargesThroughTheSharedSandbox" ],
+        "category" : "FLAKY",
+        "suspectFile" : "src/test/java/shop/PaymentClientTest.java",
+        "explanation" : "The shared sandbox test failed due to environment/network issues reaching the sandbox gateway, but it passed on rerun."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2524,
+        "outputTokens" : 172,
+        "fallbacks" : 0
+      }
+    },
+    "dev-024" : {
+      "groups" : [ {
+        "tests" : [ "shop.MoneyTest#comparesInclusively", "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "The change in Money.isAtLeast from >= 0 to > 0 broke inclusive comparisons such as isAtLeast when amounts are equal."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfAUkOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "The new test for a UK coupon pricing expected 31.00 but the pricing logic or coupon configuration produced 30.00."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1772,
+        "outputTokens" : 140,
+        "fallbacks" : 0
+      }
+    },
+    "dev-025" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "Merging gateway response case 402 with 201 caused 402 responses to be parsed as successful charges instead of throwing PaymentDeclinedException."
+      }, {
+        "tests" : [ "shop.MoneyTest#comparesInclusively", "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "Changing isAtLeast from >= 0 to > 0 broke inclusive Money comparisons and loyalty discount thresholds."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2344,
+        "outputTokens" : 173,
+        "fallbacks" : 0
+      }
+    },
+    "dev-026" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "Merging gateway response cases for status 200/201 and 402 incorrectly returns a Charge object instead of throwing a PaymentDeclinedException for status 402, causing it to try to parse a charge ID from a response body that only contains a reason."
+      }, {
+        "tests" : [ "shop.InventoryTest#reservingMoreThanAvailableFails", "shop.InventoryTest#reservingTakesStock", "shop.InventoryTest#reservingAllTheStockLeavesNone", "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/InventoryTest.java",
+        "explanation" : "The inventory test setup was changed to add stock to SKU-l (with a lowercase L) instead of SKU-1 (with a 1), leaving SKU-1 out of stock when tests query it."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2752,
+        "outputTokens" : 226,
+        "fallbacks" : 0
+      }
+    },
+    "dev-027" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.MoneyTest#roundsHalfUpToCents", "shop.MoneyTest#multipliesByRateAndRounds", "shop.PricingServiceTest#totalOfASmallUsOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "Changing Money rounding mode from HALF_UP to DOWN causes rounding discrepancies in price/tax calculations and monetary tests."
+      }, {
+        "tests" : [ "shop.InventoryTest#reservingMoreThanAvailableFails", "shop.InventoryTest#reservingTakesStock", "shop.InventoryTest#reservingAllTheStockLeavesNone", "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/InventoryTest.java",
+        "explanation" : "A typo in InventoryTest replaced SKU-1 with SKU-l in the setup method, causing stock lookups for SKU-1 to find zero items."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2513,
+        "outputTokens" : 187,
+        "fallbacks" : 0
+      }
+    },
+    "dev-028" : {
+      "groups" : [ {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue", "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/DueDatesTest.java",
+        "explanation" : "These tests rely on Clock.systemDefaultZone() and LocalDate.now(ZoneOffset.UTC), which depend on the machine's local time zone or calendar date, causing them to fail depending on when or where they are run relative to UTC midnight."
+      }, {
+        "tests" : [ "shop.PaymentClientTest#chargesThroughTheSharedSandbox" ],
+        "category" : "FLAKY",
+        "suspectFile" : "src/test/java/shop/PaymentClientTest.java",
+        "explanation" : "The test uses a shared sandbox with a cold start duration of 1500ms but sets a client timeout of 1 second, causing intermittent timeouts."
+      } ],
+      "usage" : {
+        "modelCalls" : 2,
+        "toolCalls" : 2,
+        "inputTokens" : 4314,
+        "outputTokens" : 243,
+        "fallbacks" : 0
+      }
+    },
+    "dev-029" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.PricingServiceTest#totalOfASmallUsOrder", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "The order total calculation in PricingService was incorrectly simplified to exclude the tax component, causing total calculations and invoice/checkout expectations to fail."
+      }, {
+        "tests" : [ "shop.MoneyTest#comparesInclusively" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "Money.isAtLeast was incorrectly changed from using >= (inclusive comparison) to > (strict comparison), breaking MoneyTest.comparesInclusively."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "Due to the Money.isAtLeast bug making the comparison strict rather than inclusive, loyaltyDiscountStartsAtExactly100 fails to apply the discount at the threshold value of 100."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1966,
+        "outputTokens" : 284,
+        "fallbacks" : 0
+      }
+    },
+    "dev-030" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/CheckoutServiceTest.java",
+        "explanation" : "CheckoutServiceTest failures happen because inventory.release correctly decrements stock after the diff fix, but the test expected the old buggy behavior where release added instead of subtracted."
+      }, {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue", "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "Tests using system default timezone or UTC mismatch failed due to running across midnight or timezone offset differences relative to expected dates."
+      }, {
+        "tests" : [ "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/InventoryTest.java",
+        "explanation" : "InventoryTest.releasingPutsStockBack asserted the wrong expected stock amount after release because it was written assuming the previous buggy add behavior in Inventory.release."
+      } ],
+      "usage" : {
+        "modelCalls" : 5,
+        "toolCalls" : 4,
+        "inputTokens" : 15427,
+        "outputTokens" : 309,
+        "fallbacks" : 0
+      }
+    },
+    "dev-031" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Inventory.java",
+        "explanation" : "Inventory release incorrectly subtracts quantity instead of adding it when reusing available()."
+      }, {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue", "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "These failures are likely due to timezone or date discrepancies between test expectations and local time running the build."
+      }, {
+        "tests" : [ "shop.PaymentClientTest#chargesThroughTheSharedSandbox" ],
+        "category" : "FLAKY",
+        "suspectFile" : "src/test/java/shop/PaymentClientTest.java",
+        "explanation" : "The test failed initially due to gateway timeout/reachability but passed on rerun."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2285,
+        "outputTokens" : 210,
+        "fallbacks" : 0
+      }
+    },
+    "dev-032" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "The order insert statement in OrderRepository was changed to use column name 'customer' instead of 'customer_id', causing SQL exceptions when saving orders."
+      }, {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue", "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "Failures in date-related tests due to running across a date boundary or timezone/date expectation mismatch."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "OrderStatus transition logic for PAID orders was changed to disallow cancellation, but the test still expects a paid order to be cancellable."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 3054,
+        "outputTokens" : 256,
+        "fallbacks" : 0
+      }
+    },
+    "dev-033" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "The order repository insert statement was changed to insert into column 'customer' instead of 'customer_id', causing database constraint or column mismatch errors when saving orders."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "The status transition for PAID orders was restricted to only allow SHIPPED, breaking the test expecting a PAID order to be cancellable."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfAUkOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "The UK coupon pricing test expects a different total than what the pricing logic calculates for a UK order with a coupon."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 3174,
+        "outputTokens" : 273,
+        "fallbacks" : 0
+      }
+    },
+    "dev-034" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Inventory.java",
+        "explanation" : "Inventory.release subtracts quantity instead of adding it when putting stock back."
+      }, {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.PricingServiceTest#totalOfASmallUsOrder", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "PricingService.total erroneously removes tax from the order total calculation."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfAUkOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "The new test for UK coupon pricing expects 31.00 but the coupon/pricing logic results in 25.00."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2512,
+        "outputTokens" : 237,
+        "fallbacks" : 0
+      }
+    },
+    "dev-035" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Inventory.java",
+        "explanation" : "When releasing stock, subtracting the quantity instead of adding it decreased available stock incorrectly."
+      }, {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.PaymentClientTest#sendsTheAmountAsADecimalString" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "The payment client was changed to send the amount as a big integer representing cents instead of the expected decimal string."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "The status transition rule for a PAID order was incorrectly restricted to only allow SHIPPED, removing cancellation."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2468,
+        "outputTokens" : 246,
+        "fallbacks" : 0
+      }
+    },
+    "dev-036" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Inventory.java",
+        "explanation" : "Inventory release subtracts quantity instead of adding it back."
+      }, {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.MoneyTest#roundsHalfUpToCents", "shop.MoneyTest#multipliesByRateAndRounds", "shop.PricingServiceTest#totalOfASmallUsOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "Money rounding mode was incorrectly changed from HALF_UP to DOWN."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "OrderStatus for PAID orders no longer allows cancellation."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2463,
+        "outputTokens" : 163,
+        "fallbacks" : 0
+      }
+    },
+    "dev-037" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.PricingServiceTest#totalOfASmallUsOrder", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "PricingService.total erroneously removed tax and discounts from the order total calculation."
+      }, {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "PaymentClient incorrectly treats status code 402 (payment declined) as a successful charge instead of throwing PaymentDeclinedException."
+      }, {
+        "tests" : [ "shop.MoneyTest#comparesInclusively" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "Money.isAtLeast uses strictly greater than (>) instead of greater than or equal to (>=)."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "Money.isAtLeast comparison fix affects loyaltyDiscountStartsAtExactly100 in PricingServiceTest."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 3067,
+        "outputTokens" : 246,
+        "fallbacks" : 0
+      }
+    },
+    "dev-038" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.PricingServiceTest#totalOfASmallUsOrder", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "The order total calculation was incorrectly simplified by removing tax from PricingService.total."
+      }, {
+        "tests" : [ "shop.MoneyTest#comparesInclusively" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "Money.isAtLeast was changed from >= 0 to > 0, breaking inclusive comparisons."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "Paid orders were incorrectly restricted from being cancelled in OrderStatus."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "Money.isAtLeast comparison change broke loyaltyDiscountStartsAtExactly100 due to >= becoming >."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2379,
+        "outputTokens" : 311,
+        "fallbacks" : 0
+      }
+    },
+    "dev-039" : {
+      "groups" : [ {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "The test compares dates around midnight or relies on the current system date, causing a failure due to date boundary/timezone issues."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "The invoice exporter test expects the date to be 2026-12-14, but the system date is 2026-12-15."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/OrderStatusTest.java",
+        "explanation" : "OrderStatus transition logic was updated to disallow cancelling a paid order, but the test still expects paid orders to be cancellable."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#taxIsChargedOnTheDiscountedAmount", "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100", "shop.PricingServiceTest#loyaltyDiscountIsTenPercent", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "The loyalty discount rate was intentionally raised from 10% to 15% in PricingService, but the existing tests still assert the old 10% values."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2231,
+        "outputTokens" : 257,
+        "fallbacks" : 0
+      }
+    },
+    "dev-040" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "The payment gateway response handling for status code 402 was incorrectly changed to return a Charge instead of throwing a PaymentDeclinedException."
+      }, {
+        "tests" : [ "shop.MoneyTest#comparesInclusively", "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "Money.isAtLeast was incorrectly changed to use strict inequality (> 0) instead of inclusive (>= 0), breaking inclusive comparisons and boundary pricing logic."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "OrderStatus.canMoveTo for PAID was incorrectly restricted to only allow SHIPPED, removing the ability to transition to CANCELLED."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2368,
+        "outputTokens" : 206,
+        "fallbacks" : 0
+      }
+    }
+  }
+}

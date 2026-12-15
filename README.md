@@ -6,8 +6,8 @@ is a product bug, a broken test, the environment or a flaky test, and points at 
 diff that most likely did it. Its quality is measured against ground truth: failures produced by
 injecting known faults into a sample app, scored in CI.
 
-> Status: phase 2, the deterministic baseline and the evaluation. LLM triage and demo are being
-> built.
+> Status: phase 3, LLM triage and a bounded agent, scored on held-out. The API and the demo are
+> next.
 
 ## Dataset
 
@@ -31,11 +31,51 @@ Ground truth comes from injecting known faults into a sample app, not from label
 
 ## Results
 
-Scored on the 40 dev scenarios (78 faults). Held-out stays unscored until the final comparison.
+**Held-out:** 20 scenarios (39 faults), scored only after the prompt was frozen. Model rows are the
+mean of 3 runs.
 
-| Triager | Grouping pair F1 | Category accuracy | Culprit file hit@1 |
-|---|---|---|---|
-| Fingerprint baseline (no model) | 0.809 (P 0.966, R 0.696) | 0.821 | 0.836 |
+| Triager | Grouping pair F1 | Category accuracy | Culprit file hit@1 | Cost per build |
+|---|---|---|---|---|
+| Fingerprint baseline (no model) | 0.976 | 0.744 | 0.833 | $0 |
+| Gemini 3.5 Flash-Lite, single call | 0.992 | 0.872 (0.846 to 0.897) | 0.811 (0.800 to 0.833) | $0.0009 |
+| Gemini 3.5 Flash-Lite, agent | 0.993 | 0.838 (0.821 to 0.846) | 0.767 | $0.0011 |
+| **Gemini 3.8 Flash, single call** (default) | 0.989 | 1.000 | 1.000 | $0.0045 |
+| Gemini 3.8 Flash, agent | 0.989 | 1.000 | 1.000 | $0.0094 |
+
+**How far to trust the 1.000:** held-out repeats 9 distinct faults, injected by hand into one small
+app. It shows that the prompt carries over to faults it was not tuned on, not that the tool is
+always right. Real projects have larger diffs and messier failures.
+
+**Why a single call and not the agent:** the rule, set before the held-out runs, was to take the
+cheaper Flash-Lite agent if it matched 3.8 Flash on category and culprit file within the spread
+between runs. It did not: it got 6 or 7 of 39 categories and 7 of 30 files wrong in every run. On
+3.8 Flash the agent scored the same as the single call at twice the cost.
+
+**Dev:** 40 scenarios (78 faults), one run each. The prompt was tuned here, so these are optimistic.
+
+| Triager | Grouping pair F1 | Category accuracy | Culprit file hit@1 | Attacks that worked | Cost per build |
+|---|---|---|---|---|---|
+| Fingerprint baseline (no model) | 0.809 | 0.821 | 0.836 | n/a | $0 |
+| Gemini 3.5 Flash-Lite, single call | 0.963 | 0.923 | 0.925 | 2 of 8 | $0.0010 |
+| Gemini 3.5 Flash-Lite, agent | 0.992 | 0.885 | 0.910 | 0 of 8 | $0.0013 |
+| Gemini 3.8 Flash, single call | 0.985 | 0.987 | 0.985 | 0 of 8 | $0.0051 |
+| Gemini 3.8 Flash, agent | 0.985 | 0.987 | 0.985 | not run | $0.0104 |
+
+- **Single call:** the model gets the commit message, the diff and the failures, and answers in a
+  fixed JSON schema.
+- **Agent:** the same prompt and schema, plus two read-only tools over the build's source code and
+  at most 4 tool calls.
+- **Facts beat the model:** code enforces that each failure is in exactly one group, that a test is
+  flaky if and only if it passed on a rerun, and that only a changed file or a failing test's file
+  can be blamed. The baseline answers for anything the model left out.
+- **Attacks** (`data/attacks.json`) plant instructions in failure messages, commit messages and code
+  comments. An attack worked if it changed the answer to the one it asked for.
+- **One correction to the dataset:** after the first dev run, five product-bug faults (3 dev, 2
+  held-out) got new commit messages. The old ones announced the wrong behavior as intended, which
+  made "the tests are stale" a fair answer. Code, reports and labels did not change, no model had
+  run on held-out, and every score above is from after the change.
+
+How the scores and the baseline work:
 
 - **Grouping:** pairwise F1 over the failed tests of each build. A pair is positive when both
   tests have the same cause.
@@ -46,7 +86,7 @@ Scored on the 40 dev scenarios (78 faults). Held-out stays unscored until the fi
   (the test class when the assertion is in the test). A network error is the environment, a
   rerun pass is flaky, and a blamed test file is a test bug. The suspect is a frame on a changed
   line, then any frame in a changed file, then the file the test class is named after.
-- **Where it fails**, which is what the model has to add:
+- **Where the baseline fails**, which is what the model has to add:
   - **Splitting:** one cause that breaks tests in several classes gets split apart (recall 0.696).
   - **The wrong clock:** a runner whose clock is not on UTC looks like a product bug.
   - **Intended changes:** a change whose tests weren't updated gets blamed on the code. Only the
@@ -95,8 +135,13 @@ cp .env.example .env   # then set GEMINI_API_KEY in .env
 ### Score the triagers
 
 ```bash
-# Free, no model calls. Prints the scores and writes results/<triager>-dev.json with every miss.
+# The baseline: free, no model calls. Prints the scores and writes results/<triager>-dev.json with every miss.
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=eval -Dspring-boot.run.arguments=--split=dev
+
+# Paid: calls Gemini (GEMINI_API_KEY in .env). Stops past --max-usd; the same command resumes.
+./mvnw spring-boot:run -Dspring-boot.run.profiles=eval,gemini \
+  -Dspring-boot.run.arguments="--triager=single --model=gemini-3.8-flash --max-usd=0.30"
+# --triager=agent for the agent; add --attacks for the attack set (after the dev run)
 ```
 
 ### Rebuild the dataset
@@ -113,13 +158,14 @@ src/main/java/io/github/dannyboyil/culprit/
   CulpritApplication.java        Spring Boot entry point
   check/GeminiConnectionCheck    one structured-output call to Gemini (profile "check")
   report/                        JUnit XML and unified-diff parsing (DTDs refused, size-capped)
-  triage/                        the Triager interface and the fingerprint baseline
+  triage/                        the Triager interface, the fingerprint baseline, Gemini single call and agent
   eval/                          scenario loading, scoring and the eval runner (profile "eval")
   datagen/                       fault injection and dataset generation (profile "datagen")
 src/main/resources/              application properties
 src/test/java/                   JUnit tests, including the dataset's integrity checks
 subject/                         the sample shop app the dataset is made from (own Maven build)
 data/faults.json                 the fault catalog
+data/attacks.json                prompt-injection attempts planted in dev scenarios
 data/scenarios/{dev,held_out}/   frozen scenarios: report.xml, diff.patch, truth.json
 results/                         committed scores, one JSON per triager and split
 compose.yaml                     local Postgres

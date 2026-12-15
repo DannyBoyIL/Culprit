@@ -1,6 +1,6 @@
 Changes in this build
 
-- Use the index order for customer order lookups
+- Tidy the customer order query
 - Document Inventory.add
 - Update the EU tax rate to 21% (TAX-88)
 

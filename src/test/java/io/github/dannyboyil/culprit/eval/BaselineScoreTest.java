@@ -15,11 +15,17 @@ class BaselineScoreTest {
     var recorded =
         JsonMapper.builder()
             .build()
-            .readValue(Path.of("results/fingerprint-dev.json").toFile(), Scorer.Score.class);
+            .readValue(Path.of("results/fingerprint-dev.json").toFile(), Evaluation.Result.class);
 
-    var score =
-        Evaluation.run(new FingerprintTriager(), Scenario.load(Path.of("data/scenarios"), "dev"));
+    var result =
+        Evaluation.run(
+            new FingerprintTriager(),
+            "dev",
+            Scenario.load(Path.of("data/scenarios"), "dev"),
+            usage -> 0,
+            new Evaluation.Budget(0),
+            new Checkpoint(null));
 
-    assertThat(score).isEqualTo(recorded);
+    assertThat(result).isEqualTo(recorded);
   }
 }

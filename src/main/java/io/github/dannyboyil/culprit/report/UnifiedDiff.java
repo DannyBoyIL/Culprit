@@ -12,8 +12,9 @@ import java.util.regex.Pattern;
  * A {@code git show}-style patch: the commit message, then a unified diff.
  *
  * @param message everything before the first {@code diff --git} line
+ * @param text the whole patch as given
  */
-public record UnifiedDiff(String message, List<FileChange> files) {
+public record UnifiedDiff(String message, List<FileChange> files, String text) {
 
   /**
    * One changed file.
@@ -71,11 +72,11 @@ public record UnifiedDiff(String message, List<FileChange> files) {
     if (path != null) {
       files.add(new FileChange(path, changed));
     }
-    return new UnifiedDiff(message, List.copyOf(files));
+    return new UnifiedDiff(message, List.copyOf(files), patch);
   }
 
   public static UnifiedDiff empty() {
-    return new UnifiedDiff("", List.of());
+    return new UnifiedDiff("", List.of(), "");
   }
 
   public Optional<FileChange> fileFor(String sourcePath) {

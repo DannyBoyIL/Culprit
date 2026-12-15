@@ -2,7 +2,7 @@ Changes in this build
 
 - Rename the item insert statement
 - Simplify status transitions
-- Send gateway amounts in minor units
+- Refactor the gateway request body
 - Note the tax-rate review
 - Reuse available() when releasing stock
 

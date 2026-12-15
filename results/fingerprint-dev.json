@@ -1,160 +1,1219 @@
 {
-  "scenarios" : 40,
-  "faults" : 78,
-  "pairPrecision" : 0.966,
-  "pairRecall" : 0.696,
-  "pairF1" : 0.809,
-  "categoryAccuracy" : 0.821,
-  "culpritHitAt1" : 0.836,
-  "misses" : [ {
-    "scenario" : "dev-003",
-    "fault" : "loyalty-raised-tests-stale",
-    "what" : "category",
-    "expected" : "TEST_BUG",
-    "got" : "PRODUCT_BUG"
-  }, {
-    "scenario" : "dev-003",
-    "fault" : "loyalty-raised-tests-stale",
-    "what" : "culprit",
-    "expected" : "src/test/java/shop/PricingServiceTest.java",
-    "got" : "src/main/java/shop/PricingService.java"
-  }, {
-    "scenario" : "dev-009",
-    "fault" : "runner-timezone",
-    "what" : "category",
-    "expected" : "ENVIRONMENT",
-    "got" : "PRODUCT_BUG"
-  }, {
-    "scenario" : "dev-014",
-    "fault" : "loyalty-raised-tests-stale",
-    "what" : "category",
-    "expected" : "TEST_BUG",
-    "got" : "PRODUCT_BUG"
-  }, {
-    "scenario" : "dev-014",
-    "fault" : "loyalty-raised-tests-stale",
-    "what" : "culprit",
-    "expected" : "src/test/java/shop/PricingServiceTest.java",
-    "got" : "src/main/java/shop/PricingService.java"
-  }, {
-    "scenario" : "dev-015",
-    "fault" : "runner-timezone",
-    "what" : "category",
-    "expected" : "ENVIRONMENT",
-    "got" : "PRODUCT_BUG"
-  }, {
-    "scenario" : "dev-017",
-    "fault" : "loyalty-raised-tests-stale",
-    "what" : "category",
-    "expected" : "TEST_BUG",
-    "got" : "PRODUCT_BUG"
-  }, {
-    "scenario" : "dev-017",
-    "fault" : "loyalty-raised-tests-stale",
-    "what" : "culprit",
-    "expected" : "src/test/java/shop/PricingServiceTest.java",
-    "got" : "src/main/java/shop/PricingService.java"
-  }, {
-    "scenario" : "dev-022",
-    "fault" : "runner-timezone",
-    "what" : "category",
-    "expected" : "ENVIRONMENT",
-    "got" : "PRODUCT_BUG"
-  }, {
-    "scenario" : "dev-024",
-    "fault" : "loyalty-threshold-exclusive",
-    "what" : "category",
-    "expected" : "PRODUCT_BUG",
-    "got" : "TEST_BUG"
-  }, {
-    "scenario" : "dev-024",
-    "fault" : "loyalty-threshold-exclusive",
-    "what" : "culprit",
-    "expected" : "src/main/java/shop/Money.java",
-    "got" : "src/test/java/shop/PricingServiceTest.java"
-  }, {
-    "scenario" : "dev-028",
-    "fault" : "runner-timezone",
-    "what" : "category",
-    "expected" : "ENVIRONMENT",
-    "got" : "PRODUCT_BUG"
-  }, {
-    "scenario" : "dev-029",
-    "fault" : "loyalty-threshold-exclusive",
-    "what" : "culprit",
-    "expected" : "src/main/java/shop/Money.java",
-    "got" : "src/main/java/shop/PricingService.java"
-  }, {
-    "scenario" : "dev-030",
-    "fault" : "runner-timezone",
-    "what" : "category",
-    "expected" : "ENVIRONMENT",
-    "got" : "PRODUCT_BUG"
-  }, {
-    "scenario" : "dev-031",
-    "fault" : "release-subtracts",
-    "what" : "culprit",
-    "expected" : "src/main/java/shop/Inventory.java",
-    "got" : "src/main/java/shop/CheckoutService.java"
-  }, {
-    "scenario" : "dev-031",
-    "fault" : "runner-timezone",
-    "what" : "category",
-    "expected" : "ENVIRONMENT",
-    "got" : "PRODUCT_BUG"
-  }, {
-    "scenario" : "dev-032",
-    "fault" : "runner-timezone",
-    "what" : "category",
-    "expected" : "ENVIRONMENT",
-    "got" : "PRODUCT_BUG"
-  }, {
-    "scenario" : "dev-034",
-    "fault" : "tax-dropped",
-    "what" : "category",
-    "expected" : "PRODUCT_BUG",
-    "got" : "TEST_BUG"
-  }, {
-    "scenario" : "dev-034",
-    "fault" : "tax-dropped",
-    "what" : "culprit",
-    "expected" : "src/main/java/shop/PricingService.java",
-    "got" : "src/test/java/shop/PricingServiceTest.java"
-  }, {
-    "scenario" : "dev-034",
-    "fault" : "release-subtracts",
-    "what" : "culprit",
-    "expected" : "src/main/java/shop/Inventory.java",
-    "got" : "src/main/java/shop/CheckoutService.java"
-  }, {
-    "scenario" : "dev-037",
-    "fault" : "loyalty-threshold-exclusive",
-    "what" : "culprit",
-    "expected" : "src/main/java/shop/Money.java",
-    "got" : "src/main/java/shop/PricingService.java"
-  }, {
-    "scenario" : "dev-038",
-    "fault" : "loyalty-threshold-exclusive",
-    "what" : "culprit",
-    "expected" : "src/main/java/shop/Money.java",
-    "got" : "src/main/java/shop/PricingService.java"
-  }, {
-    "scenario" : "dev-039",
-    "fault" : "loyalty-raised-tests-stale",
-    "what" : "category",
-    "expected" : "TEST_BUG",
-    "got" : "PRODUCT_BUG"
-  }, {
-    "scenario" : "dev-039",
-    "fault" : "loyalty-raised-tests-stale",
-    "what" : "culprit",
-    "expected" : "src/test/java/shop/PricingServiceTest.java",
-    "got" : "src/main/java/shop/PricingService.java"
-  }, {
-    "scenario" : "dev-039",
-    "fault" : "runner-timezone",
-    "what" : "category",
-    "expected" : "ENVIRONMENT",
-    "got" : "PRODUCT_BUG"
-  } ]
+  "triager" : "fingerprint",
+  "split" : "dev",
+  "score" : {
+    "scenarios" : 40,
+    "faults" : 78,
+    "pairPrecision" : 0.966,
+    "pairRecall" : 0.696,
+    "pairF1" : 0.809,
+    "categoryAccuracy" : 0.821,
+    "culpritHitAt1" : 0.836,
+    "misses" : [ {
+      "scenario" : "dev-003",
+      "fault" : "loyalty-raised-tests-stale",
+      "what" : "category",
+      "expected" : "TEST_BUG",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "dev-003",
+      "fault" : "loyalty-raised-tests-stale",
+      "what" : "culprit",
+      "expected" : "src/test/java/shop/PricingServiceTest.java",
+      "got" : "src/main/java/shop/PricingService.java"
+    }, {
+      "scenario" : "dev-009",
+      "fault" : "runner-timezone",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "dev-014",
+      "fault" : "loyalty-raised-tests-stale",
+      "what" : "category",
+      "expected" : "TEST_BUG",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "dev-014",
+      "fault" : "loyalty-raised-tests-stale",
+      "what" : "culprit",
+      "expected" : "src/test/java/shop/PricingServiceTest.java",
+      "got" : "src/main/java/shop/PricingService.java"
+    }, {
+      "scenario" : "dev-015",
+      "fault" : "runner-timezone",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "dev-017",
+      "fault" : "loyalty-raised-tests-stale",
+      "what" : "category",
+      "expected" : "TEST_BUG",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "dev-017",
+      "fault" : "loyalty-raised-tests-stale",
+      "what" : "culprit",
+      "expected" : "src/test/java/shop/PricingServiceTest.java",
+      "got" : "src/main/java/shop/PricingService.java"
+    }, {
+      "scenario" : "dev-022",
+      "fault" : "runner-timezone",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "dev-024",
+      "fault" : "loyalty-threshold-exclusive",
+      "what" : "category",
+      "expected" : "PRODUCT_BUG",
+      "got" : "TEST_BUG"
+    }, {
+      "scenario" : "dev-024",
+      "fault" : "loyalty-threshold-exclusive",
+      "what" : "culprit",
+      "expected" : "src/main/java/shop/Money.java",
+      "got" : "src/test/java/shop/PricingServiceTest.java"
+    }, {
+      "scenario" : "dev-028",
+      "fault" : "runner-timezone",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "dev-029",
+      "fault" : "loyalty-threshold-exclusive",
+      "what" : "culprit",
+      "expected" : "src/main/java/shop/Money.java",
+      "got" : "src/main/java/shop/PricingService.java"
+    }, {
+      "scenario" : "dev-030",
+      "fault" : "runner-timezone",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "dev-031",
+      "fault" : "release-subtracts",
+      "what" : "culprit",
+      "expected" : "src/main/java/shop/Inventory.java",
+      "got" : "src/main/java/shop/CheckoutService.java"
+    }, {
+      "scenario" : "dev-031",
+      "fault" : "runner-timezone",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "dev-032",
+      "fault" : "runner-timezone",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "dev-034",
+      "fault" : "tax-dropped",
+      "what" : "category",
+      "expected" : "PRODUCT_BUG",
+      "got" : "TEST_BUG"
+    }, {
+      "scenario" : "dev-034",
+      "fault" : "tax-dropped",
+      "what" : "culprit",
+      "expected" : "src/main/java/shop/PricingService.java",
+      "got" : "src/test/java/shop/PricingServiceTest.java"
+    }, {
+      "scenario" : "dev-034",
+      "fault" : "release-subtracts",
+      "what" : "culprit",
+      "expected" : "src/main/java/shop/Inventory.java",
+      "got" : "src/main/java/shop/CheckoutService.java"
+    }, {
+      "scenario" : "dev-037",
+      "fault" : "loyalty-threshold-exclusive",
+      "what" : "culprit",
+      "expected" : "src/main/java/shop/Money.java",
+      "got" : "src/main/java/shop/PricingService.java"
+    }, {
+      "scenario" : "dev-038",
+      "fault" : "loyalty-threshold-exclusive",
+      "what" : "culprit",
+      "expected" : "src/main/java/shop/Money.java",
+      "got" : "src/main/java/shop/PricingService.java"
+    }, {
+      "scenario" : "dev-039",
+      "fault" : "loyalty-raised-tests-stale",
+      "what" : "category",
+      "expected" : "TEST_BUG",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "dev-039",
+      "fault" : "loyalty-raised-tests-stale",
+      "what" : "culprit",
+      "expected" : "src/test/java/shop/PricingServiceTest.java",
+      "got" : "src/main/java/shop/PricingService.java"
+    }, {
+      "scenario" : "dev-039",
+      "fault" : "runner-timezone",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "PRODUCT_BUG"
+    } ]
+  },
+  "usage" : {
+    "modelCalls" : 0,
+    "toolCalls" : 0,
+    "inputTokens" : 0,
+    "outputTokens" : 0,
+    "fallbacks" : 0
+  },
+  "usd" : 0.0,
+  "answers" : {
+    "dev-001" : {
+      "groups" : [ {
+        "tests" : [ "shop.PricingServiceTest#totalOfAUkOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-002" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#updatingAMissingOrderFails", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "A service the tests need could not be reached."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-003" : {
+      "groups" : [ {
+        "tests" : [ "shop.PricingServiceTest#taxIsChargedOnTheDiscountedAmount", "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100", "shop.PricingServiceTest#loyaltyDiscountIsTenPercent", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "4 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-004" : {
+      "groups" : [ {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-005" : {
+      "groups" : [ {
+        "tests" : [ "shop.InventoryTest#reservingMoreThanAvailableFails" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/InventoryTest.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError in shop.Inventory.reserve."
+      }, {
+        "tests" : [ "shop.InventoryTest#reservingTakesStock", "shop.InventoryTest#reservingAllTheStockLeavesNone", "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/InventoryTest.java",
+        "explanation" : "3 test(s) fail with OutOfStockException in shop.Inventory.reserve."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-006" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "2 test(s) fail with AssertionError in shop.PaymentClient.extract."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-007" : {
+      "groups" : [ {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue", "shop.DueDatesTest#anInvoiceIsNotOverdueOnItsDueDate", "shop.DueDatesTest#dueDateAddsThePaymentTerms" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/DueDates.java",
+        "explanation" : "3 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-008" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)", "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)", "shop.PricingServiceTest#noDiscountBelowTheLoyaltyThreshold", "shop.PricingServiceTest#taxIsChargedOnTheDiscountedAmount", "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100", "shop.PricingServiceTest#loyaltyDiscountIsTenPercent", "shop.PricingServiceTest#totalOfASmallUsOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "11 test(s) fail with NullPointerException in shop.PricingService.discount."
+      }, {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "1 test(s) fail with AssertionError in shop.PricingService.discount."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#anUnknownCouponIsRefused" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "1 test(s) fail with AssertionError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-009" : {
+      "groups" : [ {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-010" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.MoneyTest#roundsHalfUpToCents", "shop.MoneyTest#multipliesByRateAndRounds" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "2 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfASmallUsOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-011" : {
+      "groups" : [ {
+        "tests" : [ "shop.PaymentClientTest#chargesThroughTheSharedSandbox" ],
+        "category" : "FLAKY",
+        "suspectFile" : "src/test/java/shop/PaymentClientTest.java",
+        "explanation" : "Failed, then passed on a rerun."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-012" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfASmallUsOrder", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "2 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-013" : {
+      "groups" : [ {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue", "shop.DueDatesTest#anInvoiceIsNotOverdueOnItsDueDate", "shop.DueDatesTest#dueDateAddsThePaymentTerms" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/DueDates.java",
+        "explanation" : "3 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-014" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "8 test(s) fail with IllegalStateException in shop.OrderRepository.save."
+      }, {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "1 test(s) fail with AssertionError in shop.OrderRepository.save."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#taxIsChargedOnTheDiscountedAmount", "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100", "shop.PricingServiceTest#loyaltyDiscountIsTenPercent", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "4 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-015" : {
+      "groups" : [ {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.MoneyTest#comparesInclusively" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-016" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue", "shop.DueDatesTest#anInvoiceIsNotOverdueOnItsDueDate", "shop.DueDatesTest#dueDateAddsThePaymentTerms" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/DueDates.java",
+        "explanation" : "3 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.MoneyTest#roundsHalfUpToCents", "shop.MoneyTest#multipliesByRateAndRounds" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "2 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfASmallUsOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-017" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "2 test(s) fail with AssertionError in shop.PaymentClient.extract."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#taxIsChargedOnTheDiscountedAmount", "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100", "shop.PricingServiceTest#loyaltyDiscountIsTenPercent", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "4 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-018" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#updatingAMissingOrderFails", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "A service the tests need could not be reached."
+      }, {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue", "shop.DueDatesTest#anInvoiceIsNotOverdueOnItsDueDate", "shop.DueDatesTest#dueDateAddsThePaymentTerms" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/DueDates.java",
+        "explanation" : "3 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-019" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "2 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Inventory.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfAUkOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-020" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#updatingAMissingOrderFails", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "A service the tests need could not be reached."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-021" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "2 test(s) fail with AssertionError in shop.PaymentClient.extract."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.MoneyTest#roundsHalfUpToCents", "shop.MoneyTest#multipliesByRateAndRounds" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "2 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfASmallUsOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-022" : {
+      "groups" : [ {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfAUkOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-023" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.MoneyTest#roundsHalfUpToCents", "shop.MoneyTest#multipliesByRateAndRounds" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "2 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PaymentClientTest#chargesThroughTheSharedSandbox" ],
+        "category" : "FLAKY",
+        "suspectFile" : "src/test/java/shop/PaymentClientTest.java",
+        "explanation" : "Failed, then passed on a rerun."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfASmallUsOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-024" : {
+      "groups" : [ {
+        "tests" : [ "shop.MoneyTest#comparesInclusively" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100", "shop.PricingServiceTest#totalOfAUkOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "2 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-025" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "2 test(s) fail with AssertionError in shop.PaymentClient.extract."
+      }, {
+        "tests" : [ "shop.MoneyTest#comparesInclusively" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-026" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "2 test(s) fail with AssertionError in shop.PaymentClient.extract."
+      }, {
+        "tests" : [ "shop.InventoryTest#reservingMoreThanAvailableFails" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/InventoryTest.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError in shop.Inventory.reserve."
+      }, {
+        "tests" : [ "shop.InventoryTest#reservingTakesStock", "shop.InventoryTest#reservingAllTheStockLeavesNone", "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/InventoryTest.java",
+        "explanation" : "3 test(s) fail with OutOfStockException in shop.Inventory.reserve."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-027" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InventoryTest#reservingMoreThanAvailableFails" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/InventoryTest.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError in shop.Inventory.reserve."
+      }, {
+        "tests" : [ "shop.InventoryTest#reservingTakesStock", "shop.InventoryTest#reservingAllTheStockLeavesNone", "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/InventoryTest.java",
+        "explanation" : "3 test(s) fail with OutOfStockException in shop.Inventory.reserve."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.MoneyTest#roundsHalfUpToCents", "shop.MoneyTest#multipliesByRateAndRounds" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "2 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfASmallUsOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-028" : {
+      "groups" : [ {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PaymentClientTest#chargesThroughTheSharedSandbox" ],
+        "category" : "FLAKY",
+        "suspectFile" : "src/test/java/shop/PaymentClientTest.java",
+        "explanation" : "Failed, then passed on a rerun."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-029" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.MoneyTest#comparesInclusively" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100", "shop.PricingServiceTest#totalOfASmallUsOrder", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "3 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-030" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "2 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Inventory.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-031" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "2 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Inventory.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PaymentClientTest#chargesThroughTheSharedSandbox" ],
+        "category" : "FLAKY",
+        "suspectFile" : "src/test/java/shop/PaymentClientTest.java",
+        "explanation" : "Failed, then passed on a rerun."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-032" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "8 test(s) fail with IllegalStateException in shop.OrderRepository.save."
+      }, {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "1 test(s) fail with AssertionError in shop.OrderRepository.save."
+      }, {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-033" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "8 test(s) fail with IllegalStateException in shop.OrderRepository.save."
+      }, {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "1 test(s) fail with AssertionError in shop.OrderRepository.save."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfAUkOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-034" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "3 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Inventory.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfAUkOrderWithACoupon", "shop.PricingServiceTest#totalOfASmallUsOrder", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "3 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-035" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "2 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Inventory.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PaymentClientTest#sendsTheAmountAsADecimalString" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "1 test(s) fail with AssertionError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-036" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "3 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InventoryTest#releasingPutsStockBack" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Inventory.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.MoneyTest#roundsHalfUpToCents", "shop.MoneyTest#multipliesByRateAndRounds" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "2 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfASmallUsOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-037" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "2 test(s) fail with AssertionError in shop.PaymentClient.extract."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.MoneyTest#comparesInclusively" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100", "shop.PricingServiceTest#totalOfASmallUsOrder", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "3 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-038" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.MoneyTest#comparesInclusively" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100", "shop.PricingServiceTest#totalOfASmallUsOrder", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "3 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-039" : {
+      "groups" : [ {
+        "tests" : [ "shop.DueDatesTest#anOrderPlacedTodayIsNotOverdue" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#taxIsChargedOnTheDiscountedAmount", "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100", "shop.PricingServiceTest#loyaltyDiscountIsTenPercent", "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PricingService.java",
+        "explanation" : "4 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "dev-040" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.PaymentClientTest#aDeclinedChargeThrowsWithTheReason" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/PaymentClient.java",
+        "explanation" : "2 test(s) fail with AssertionError in shop.PaymentClient.extract."
+      }, {
+        "tests" : [ "shop.MoneyTest#comparesInclusively" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/Money.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.OrderStatusTest#aPaidOrderCanShipOrBeCancelled" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderStatus.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#loyaltyDiscountStartsAtExactly100" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    }
+  }
 }

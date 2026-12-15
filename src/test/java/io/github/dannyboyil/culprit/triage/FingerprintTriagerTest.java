@@ -15,8 +15,10 @@ class FingerprintTriagerTest {
   private Triage triage(String scenario) throws Exception {
     Path dir = Path.of("data/scenarios/dev", scenario);
     return triager.triage(
-        JUnitReport.failures(Files.readString(dir.resolve("report.xml"))),
-        UnifiedDiff.parse(Files.readString(dir.resolve("diff.patch"))));
+        new Build(
+            JUnitReport.failures(Files.readString(dir.resolve("report.xml"))),
+            UnifiedDiff.parse(Files.readString(dir.resolve("diff.patch"))),
+            Sources.none()));
   }
 
   @Test

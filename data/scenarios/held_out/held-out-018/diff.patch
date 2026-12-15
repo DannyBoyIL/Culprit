@@ -1,7 +1,7 @@
 Changes in this build
 
 - Document the Charge record
-- Skip region normalisation in TaxTable
+- Simplify the TaxTable lookup
 
 
 diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java
