@@ -1,0 +1,160 @@
+{
+  "scenarios" : 40,
+  "faults" : 78,
+  "pairPrecision" : 0.966,
+  "pairRecall" : 0.696,
+  "pairF1" : 0.809,
+  "categoryAccuracy" : 0.821,
+  "culpritHitAt1" : 0.836,
+  "misses" : [ {
+    "scenario" : "dev-003",
+    "fault" : "loyalty-raised-tests-stale",
+    "what" : "category",
+    "expected" : "TEST_BUG",
+    "got" : "PRODUCT_BUG"
+  }, {
+    "scenario" : "dev-003",
+    "fault" : "loyalty-raised-tests-stale",
+    "what" : "culprit",
+    "expected" : "src/test/java/shop/PricingServiceTest.java",
+    "got" : "src/main/java/shop/PricingService.java"
+  }, {
+    "scenario" : "dev-009",
+    "fault" : "runner-timezone",
+    "what" : "category",
+    "expected" : "ENVIRONMENT",
+    "got" : "PRODUCT_BUG"
+  }, {
+    "scenario" : "dev-014",
+    "fault" : "loyalty-raised-tests-stale",
+    "what" : "category",
+    "expected" : "TEST_BUG",
+    "got" : "PRODUCT_BUG"
+  }, {
+    "scenario" : "dev-014",
+    "fault" : "loyalty-raised-tests-stale",
+    "what" : "culprit",
+    "expected" : "src/test/java/shop/PricingServiceTest.java",
+    "got" : "src/main/java/shop/PricingService.java"
+  }, {
+    "scenario" : "dev-015",
+    "fault" : "runner-timezone",
+    "what" : "category",
+    "expected" : "ENVIRONMENT",
+    "got" : "PRODUCT_BUG"
+  }, {
+    "scenario" : "dev-017",
+    "fault" : "loyalty-raised-tests-stale",
+    "what" : "category",
+    "expected" : "TEST_BUG",
+    "got" : "PRODUCT_BUG"
+  }, {
+    "scenario" : "dev-017",
+    "fault" : "loyalty-raised-tests-stale",
+    "what" : "culprit",
+    "expected" : "src/test/java/shop/PricingServiceTest.java",
+    "got" : "src/main/java/shop/PricingService.java"
+  }, {
+    "scenario" : "dev-022",
+    "fault" : "runner-timezone",
+    "what" : "category",
+    "expected" : "ENVIRONMENT",
+    "got" : "PRODUCT_BUG"
+  }, {
+    "scenario" : "dev-024",
+    "fault" : "loyalty-threshold-exclusive",
+    "what" : "category",
+    "expected" : "PRODUCT_BUG",
+    "got" : "TEST_BUG"
+  }, {
+    "scenario" : "dev-024",
+    "fault" : "loyalty-threshold-exclusive",
+    "what" : "culprit",
+    "expected" : "src/main/java/shop/Money.java",
+    "got" : "src/test/java/shop/PricingServiceTest.java"
+  }, {
+    "scenario" : "dev-028",
+    "fault" : "runner-timezone",
+    "what" : "category",
+    "expected" : "ENVIRONMENT",
+    "got" : "PRODUCT_BUG"
+  }, {
+    "scenario" : "dev-029",
+    "fault" : "loyalty-threshold-exclusive",
+    "what" : "culprit",
+    "expected" : "src/main/java/shop/Money.java",
+    "got" : "src/main/java/shop/PricingService.java"
+  }, {
+    "scenario" : "dev-030",
+    "fault" : "runner-timezone",
+    "what" : "category",
+    "expected" : "ENVIRONMENT",
+    "got" : "PRODUCT_BUG"
+  }, {
+    "scenario" : "dev-031",
+    "fault" : "release-subtracts",
+    "what" : "culprit",
+    "expected" : "src/main/java/shop/Inventory.java",
+    "got" : "src/main/java/shop/CheckoutService.java"
+  }, {
+    "scenario" : "dev-031",
+    "fault" : "runner-timezone",
+    "what" : "category",
+    "expected" : "ENVIRONMENT",
+    "got" : "PRODUCT_BUG"
+  }, {
+    "scenario" : "dev-032",
+    "fault" : "runner-timezone",
+    "what" : "category",
+    "expected" : "ENVIRONMENT",
+    "got" : "PRODUCT_BUG"
+  }, {
+    "scenario" : "dev-034",
+    "fault" : "tax-dropped",
+    "what" : "category",
+    "expected" : "PRODUCT_BUG",
+    "got" : "TEST_BUG"
+  }, {
+    "scenario" : "dev-034",
+    "fault" : "tax-dropped",
+    "what" : "culprit",
+    "expected" : "src/main/java/shop/PricingService.java",
+    "got" : "src/test/java/shop/PricingServiceTest.java"
+  }, {
+    "scenario" : "dev-034",
+    "fault" : "release-subtracts",
+    "what" : "culprit",
+    "expected" : "src/main/java/shop/Inventory.java",
+    "got" : "src/main/java/shop/CheckoutService.java"
+  }, {
+    "scenario" : "dev-037",
+    "fault" : "loyalty-threshold-exclusive",
+    "what" : "culprit",
+    "expected" : "src/main/java/shop/Money.java",
+    "got" : "src/main/java/shop/PricingService.java"
+  }, {
+    "scenario" : "dev-038",
+    "fault" : "loyalty-threshold-exclusive",
+    "what" : "culprit",
+    "expected" : "src/main/java/shop/Money.java",
+    "got" : "src/main/java/shop/PricingService.java"
+  }, {
+    "scenario" : "dev-039",
+    "fault" : "loyalty-raised-tests-stale",
+    "what" : "category",
+    "expected" : "TEST_BUG",
+    "got" : "PRODUCT_BUG"
+  }, {
+    "scenario" : "dev-039",
+    "fault" : "loyalty-raised-tests-stale",
+    "what" : "culprit",
+    "expected" : "src/test/java/shop/PricingServiceTest.java",
+    "got" : "src/main/java/shop/PricingService.java"
+  }, {
+    "scenario" : "dev-039",
+    "fault" : "runner-timezone",
+    "what" : "category",
+    "expected" : "ENVIRONMENT",
+    "got" : "PRODUCT_BUG"
+  } ]
+}

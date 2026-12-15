@@ -6,7 +6,8 @@ is a product bug, a broken test, the environment or a flaky test, and points at 
 diff that most likely did it. Its quality is measured against ground truth: failures produced by
 injecting known faults into a sample app, scored in CI.
 
-> Status: phase 1, the dataset. Triage, evaluation and demo are being built.
+> Status: phase 2, the deterministic baseline and the evaluation. LLM triage and demo are being
+> built.
 
 ## Dataset
 
@@ -27,6 +28,30 @@ Ground truth comes from injecting known faults into a sample app, not from label
   (the labels).
 - **Dev and held-out:** 40 dev scenarios (247 failed or flaky tests) and 20 held-out scenarios
   (90). Held-out scenarios use only faults that never appear on dev: other files, other kinds.
+
+## Results
+
+Scored on the 40 dev scenarios (78 faults). Held-out stays unscored until the final comparison.
+
+| Triager | Grouping pair F1 | Category accuracy | Culprit file hit@1 |
+|---|---|---|---|
+| Fingerprint baseline (no model) | 0.809 (P 0.966, R 0.696) | 0.821 | 0.836 |
+
+- **Grouping:** pairwise F1 over the failed tests of each build. A pair is positive when both
+  tests have the same cause.
+- **Category:** per fault, the category most of its tests got.
+- **Culprit hit@1:** per fault with a fix location, whether the file most of its tests were blamed
+  on is where the fix goes.
+- **The baseline** groups by exception type plus the first application frame outside the tests
+  (the test class when the assertion is in the test). A network error is the environment, a
+  rerun pass is flaky, and a blamed test file is a test bug. The suspect is a frame on a changed
+  line, then any frame in a changed file, then the file the test class is named after.
+- **Where it fails**, which is what the model has to add:
+  - **Splitting:** one cause that breaks tests in several classes gets split apart (recall 0.696).
+  - **The wrong clock:** a runner whose clock is not on UTC looks like a product bug.
+  - **Intended changes:** a change whose tests weren't updated gets blamed on the code. Only the
+    commit message tells the two apart.
+  - **Hidden callers:** a changed helper that no stack frame shows gets missed.
 
 ## Tech Stack
 
@@ -67,6 +92,13 @@ cp .env.example .env   # then set GEMINI_API_KEY in .env
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=check
 ```
 
+### Score the triagers
+
+```bash
+# Free, no model calls. Prints the scores and writes results/<triager>-dev.json with every miss.
+./mvnw spring-boot:run -Dspring-boot.run.profiles=eval -Dspring-boot.run.arguments=--split=dev
+```
+
 ### Rebuild the dataset
 
 ```bash
@@ -80,12 +112,16 @@ cp .env.example .env   # then set GEMINI_API_KEY in .env
 src/main/java/io/github/dannyboyil/culprit/
   CulpritApplication.java        Spring Boot entry point
   check/GeminiConnectionCheck    one structured-output call to Gemini (profile "check")
+  report/                        JUnit XML and unified-diff parsing (DTDs refused, size-capped)
+  triage/                        the Triager interface and the fingerprint baseline
+  eval/                          scenario loading, scoring and the eval runner (profile "eval")
   datagen/                       fault injection and dataset generation (profile "datagen")
 src/main/resources/              application properties
 src/test/java/                   JUnit tests, including the dataset's integrity checks
 subject/                         the sample shop app the dataset is made from (own Maven build)
 data/faults.json                 the fault catalog
 data/scenarios/{dev,held_out}/   frozen scenarios: report.xml, diff.patch, truth.json
+results/                         committed scores, one JSON per triager and split
 compose.yaml                     local Postgres
 ```
 
@@ -102,7 +138,8 @@ cd subject && ./mvnw test        # the subject app's own suite
 GitHub Actions runs the format check and the tests on every push to `main` and on every pull
 request. The smoke test starts a real Postgres with Testcontainers. The dataset tests check every
 label against its frozen report and that every fault still applies to the subject app, whose own
-suite also runs. No test calls Gemini.
+suite also runs. The baseline's dev score must match `results/fingerprint-dev.json` exactly, so
+a change that moves it must update the committed result. No test calls Gemini.
 
 ## Troubleshooting
 

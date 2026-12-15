@@ -1,5 +1,6 @@
 package io.github.dannyboyil.culprit.datagen;
 
+import io.github.dannyboyil.culprit.report.JUnitReport;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.nio.file.Files;
@@ -9,9 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.stream.Stream;
-import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.transform.OutputKeys;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
@@ -38,16 +37,7 @@ public final class TestReport {
 
   /** A parser that refuses DOCTYPEs, so a report cannot pull in external entities. */
   public static DocumentBuilder secureParser() {
-    try {
-      DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();
-      f.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-      f.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-      f.setXIncludeAware(false);
-      f.setExpandEntityReferences(false);
-      return f.newDocumentBuilder();
-    } catch (Exception e) {
-      throw new IllegalStateException(e);
-    }
+    return JUnitReport.secureParser();
   }
 
   /** Outcomes keyed by {@code class#method}, from a report with testsuite elements anywhere. */
