@@ -2,7 +2,7 @@ Changes in this build
 
 - Note the tax-rate review
 - Raise the loyalty discount to 15% (PRICING-212)
-- Handle 402 like 201 for gateway v2
+- Merge the gateway response cases
 
 
 diff --git a/src/main/java/shop/PaymentClient.java b/src/main/java/shop/PaymentClient.java

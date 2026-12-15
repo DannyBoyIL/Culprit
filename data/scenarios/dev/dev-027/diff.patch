@@ -2,7 +2,7 @@ Changes in this build
 
 - Document the Charge record
 - Use realistic SKUs in the inventory tests
-- Truncate amounts to cents to match the ledger export
+- Simplify Money scaling
 
 
 diff --git a/src/main/java/shop/Money.java b/src/main/java/shop/Money.java

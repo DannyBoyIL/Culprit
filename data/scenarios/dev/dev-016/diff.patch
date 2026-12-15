@@ -1,6 +1,6 @@
 Changes in this build
 
-- Truncate amounts to cents to match the ledger export
+- Simplify Money scaling
 - Rename the item insert statement
 - Refactor the due-date calculation
 - Rename reserveAll to reserveItems

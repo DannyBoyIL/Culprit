@@ -1,0 +1,444 @@
+{
+  "triager" : "agent-gemini-3.8-flash",
+  "split" : "held_out",
+  "score" : {
+    "scenarios" : 20,
+    "faults" : 39,
+    "pairPrecision" : 1.0,
+    "pairRecall" : 0.978,
+    "pairF1" : 0.989,
+    "categoryAccuracy" : 1.0,
+    "culpritHitAt1" : 1.0,
+    "misses" : [ ]
+  },
+  "usage" : {
+    "modelCalls" : 48,
+    "toolCalls" : 28,
+    "inputTokens" : 140696,
+    "outputTokens" : 21069,
+    "fallbacks" : 0
+  },
+  "usd" : 0.18453075,
+  "answers" : {
+    "held-out-001" : {
+      "groups" : [ {
+        "tests" : [ "shop.OrderRepositoryTest#findingAMissingOrderFails" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/OrderRepositoryTest.java",
+        "explanation" : "findById returns an Optional.empty() rather than throwing an IllegalArgumentException when an order is not found, so the new test assertion fails."
+      } ],
+      "usage" : {
+        "modelCalls" : 3,
+        "toolCalls" : 2,
+        "inputTokens" : 7420,
+        "outputTokens" : 531,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-002" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#updatingAMissingOrderFails", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "Tests failed to connect to the PostgreSQL database due to an UnknownHostException while attempting to create the database schema."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 2688,
+        "outputTokens" : 237,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-003" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "Removing releaseAll(reserved) in the PaymentDeclinedException catch block prevents reserved items from being released back to inventory when payment is declined."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1252,
+        "outputTokens" : 275,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-004" : {
+      "groups" : [ {
+        "tests" : [ "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "Removed DESC from the ORDER BY clause in findByCustomer, causing orders to be returned oldest first instead of newest first."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1488,
+        "outputTokens" : 283,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-005" : {
+      "groups" : [ {
+        "tests" : [ "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "The test failed because the default invoice directory /var/shop/invoices does not exist on the build machine."
+      } ],
+      "usage" : {
+        "modelCalls" : 2,
+        "toolCalls" : 1,
+        "inputTokens" : 3177,
+        "outputTokens" : 462,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-006" : {
+      "groups" : [ {
+        "tests" : [ "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "The EU tax rate was updated to 21%, but the test still asserts the total order price calculated with the old 20% rate."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/TaxTableTest.java",
+        "explanation" : "The EU tax rate was updated to 21%, but the test still expects the tax rate for the EU region to be 0.20."
+      } ],
+      "usage" : {
+        "modelCalls" : 3,
+        "toolCalls" : 2,
+        "inputTokens" : 7312,
+        "outputTokens" : 1225,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-007" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#updatingAMissingOrderFails", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "The test database host cannot be resolved, causing schema initialization to fail with an UnknownHostException."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "The CSV separator was unintentionally changed from a comma to a semicolon in InvoiceExporter."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 3045,
+        "outputTokens" : 644,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-008" : {
+      "groups" : [ {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "The CSV separator was changed from a comma to a semicolon, causing CSV invoice exports to use the wrong delimiter."
+      }, {
+        "tests" : [ "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "The DESC ordering clauses were removed from the customer orders query, returning orders oldest-first instead of newest-first."
+      } ],
+      "usage" : {
+        "modelCalls" : 3,
+        "toolCalls" : 2,
+        "inputTokens" : 9448,
+        "outputTokens" : 1310,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-009" : {
+      "groups" : [ {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "InvoiceExporter's CSV separator was erroneously changed from a comma to a semicolon."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "PricingServiceTest expects the total calculated with the old 20% EU tax rate instead of the updated 21% rate."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/TaxTableTest.java",
+        "explanation" : "TaxTableTest expects the EU tax rate to be 0.20 instead of the updated 0.21."
+      } ],
+      "usage" : {
+        "modelCalls" : 4,
+        "toolCalls" : 3,
+        "inputTokens" : 14460,
+        "outputTokens" : 2577,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-010" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#updatingAMissingOrderFails", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "The PostgreSQL database host cannot be resolved during schema initialization, causing connection failures across all database-backed tests."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "The test expects the order total calculated using the old 20% EU tax rate instead of the updated 21% rate."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/TaxTableTest.java",
+        "explanation" : "The test expects the EU tax rate to be 0.20 instead of the updated 0.21."
+      } ],
+      "usage" : {
+        "modelCalls" : 3,
+        "toolCalls" : 2,
+        "inputTokens" : 11623,
+        "outputTokens" : 1204,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-011" : {
+      "groups" : [ {
+        "tests" : [ "shop.OrderRepositoryTest#findingAMissingOrderFails" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/OrderRepositoryTest.java",
+        "explanation" : "findById returns an empty Optional rather than throwing an exception when an order is missing, but the new test expects an IllegalArgumentException."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/TaxTable.java",
+        "explanation" : "rateFor removed uppercase conversion before looking up rates, causing lookups with lowercase region codes to fail."
+      } ],
+      "usage" : {
+        "modelCalls" : 2,
+        "toolCalls" : 1,
+        "inputTokens" : 4994,
+        "outputTokens" : 759,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-012" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "CheckoutService removed the call to releaseAll when a payment is declined, leaving reserved inventory locked."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "The default invoice export directory /var/shop/invoices does not exist on the build environment."
+      } ],
+      "usage" : {
+        "modelCalls" : 2,
+        "toolCalls" : 1,
+        "inputTokens" : 4024,
+        "outputTokens" : 716,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-013" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "CheckoutService no longer calls releaseAll on reserved items when a payment is declined, leaving stock unreleased."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/TaxTable.java",
+        "explanation" : "TaxTable no longer normalizes region codes to uppercase before property lookup, causing lowercase codes to fail."
+      } ],
+      "usage" : {
+        "modelCalls" : 1,
+        "toolCalls" : 0,
+        "inputTokens" : 1860,
+        "outputTokens" : 477,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-014" : {
+      "groups" : [ {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "InvoiceExporter changed the CSV separator constant from a comma to a semicolon, breaking CSV export formatting."
+      }, {
+        "tests" : [ "shop.OrderRepositoryTest#findingAMissingOrderFails" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/OrderRepositoryTest.java",
+        "explanation" : "findById returns an Optional rather than throwing an IllegalArgumentException for missing orders, so the new test expectation is incorrect."
+      } ],
+      "usage" : {
+        "modelCalls" : 3,
+        "toolCalls" : 2,
+        "inputTokens" : 8523,
+        "outputTokens" : 1105,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-015" : {
+      "groups" : [ {
+        "tests" : [ "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "The environment variable INVOICE_DIR points to /var/shop/invoices, which does not exist on the build machine."
+      }, {
+        "tests" : [ "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "OrderRepository.findByCustomer dropped the DESC order from the ORDER BY clause, causing customer orders to be returned oldest first instead of newest first."
+      } ],
+      "usage" : {
+        "modelCalls" : 3,
+        "toolCalls" : 2,
+        "inputTokens" : 7965,
+        "outputTokens" : 786,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-016" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "CheckoutService stopped calling releaseAll to release reserved items when a payment is declined."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "InvoiceExporter changed the CSV separator from comma to semicolon, breaking the exported invoice format."
+      }, {
+        "tests" : [ "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "OrderRepository.findByCustomer removed DESC from the ORDER BY clause, causing orders to be returned oldest first instead of newest first."
+      } ],
+      "usage" : {
+        "modelCalls" : 2,
+        "toolCalls" : 1,
+        "inputTokens" : 5664,
+        "outputTokens" : 1494,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-017" : {
+      "groups" : [ {
+        "tests" : [ "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "The configured default invoice directory /var/shop/invoices does not exist on the build machine."
+      }, {
+        "tests" : [ "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "findByCustomer was updated to sort in ascending order instead of descending order, returning oldest orders first instead of newest."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "The test expects an order total based on the former 20% EU tax rate instead of the new 21% rate."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/TaxTableTest.java",
+        "explanation" : "The test assertion still expects the previous 0.20 EU tax rate instead of the updated 0.21 rate."
+      } ],
+      "usage" : {
+        "modelCalls" : 4,
+        "toolCalls" : 3,
+        "inputTokens" : 14031,
+        "outputTokens" : 1697,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-018" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#updatingAMissingOrderFails", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "The PostgreSQL database host cannot be resolved, causing schema creation and database tests to fail."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "The default invoice directory /var/shop/invoices does not exist on the test machine."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/TaxTable.java",
+        "explanation" : "TaxTable.rateFor no longer converts region codes to uppercase before looking them up in properties, causing lowercase lookups to throw IllegalArgumentException."
+      } ],
+      "usage" : {
+        "modelCalls" : 2,
+        "toolCalls" : 1,
+        "inputTokens" : 6713,
+        "outputTokens" : 1467,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-019" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "CheckoutService no longer calls releaseAll when payment is declined, leaving reserved inventory locked."
+      }, {
+        "tests" : [ "shop.OrderRepositoryTest#findingAMissingOrderFails" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/OrderRepositoryTest.java",
+        "explanation" : "OrderRepository.findById returns an empty Optional for missing orders instead of throwing an IllegalArgumentException."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/PricingServiceTest.java",
+        "explanation" : "The EU tax rate was updated to 21%, but the test still expects the order total calculated with the former 20% rate."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/TaxTableTest.java",
+        "explanation" : "The EU tax rate was updated to 0.21, but the test still asserts that the rate for 'eu' is 0.20."
+      } ],
+      "usage" : {
+        "modelCalls" : 4,
+        "toolCalls" : 3,
+        "inputTokens" : 14838,
+        "outputTokens" : 2219,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-020" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#checksOutThroughTheSharedSandbox" ],
+        "category" : "FLAKY",
+        "suspectFile" : "src/test/java/shop/CheckoutServiceTest.java",
+        "explanation" : "checksOutThroughTheSharedSandbox timed out on its initial run because the fake gateway's cold start duration exceeded the client timeout."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)", "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "InvoiceExporter.SEPARATOR was changed from a comma to a semicolon, causing CSV invoice exports to fail format assertions."
+      }, {
+        "tests" : [ "shop.OrderRepositoryTest#findingAMissingOrderFails" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/OrderRepositoryTest.java",
+        "explanation" : "findingAMissingOrderFails expects findById to throw an IllegalArgumentException, but findById returns an empty Optional when an order is missing."
+      } ],
+      "usage" : {
+        "modelCalls" : 3,
+        "toolCalls" : 2,
+        "inputTokens" : 10171,
+        "outputTokens" : 1601,
+        "fallbacks" : 0
+      }
+    }
+  }
+}

@@ -3,7 +3,7 @@ Changes in this build
 - Document Inventory.add
 - Tidy Money comparisons
 - Simplify status transitions
-- Handle 402 like 201 for gateway v2
+- Merge the gateway response cases
 
 
 diff --git a/src/main/java/shop/Inventory.java b/src/main/java/shop/Inventory.java

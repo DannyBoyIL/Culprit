@@ -1,7 +1,7 @@
 Changes in this build
 
 - Rename the item insert statement
-- Handle 402 like 201 for gateway v2
+- Merge the gateway response cases
 - Document the Charge record
 - Tidy Money comparisons
 

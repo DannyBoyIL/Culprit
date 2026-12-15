@@ -3,7 +3,7 @@ Changes in this build
 - Document Inventory.add
 - Tidy Money comparisons
 - Rename the item insert statement
-- Handle 402 like 201 for gateway v2
+- Merge the gateway response cases
 - Simplify the order total calculation
 
 

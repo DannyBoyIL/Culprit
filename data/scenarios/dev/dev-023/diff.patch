@@ -1,6 +1,6 @@
 Changes in this build
 
-- Truncate amounts to cents to match the ledger export
+- Simplify Money scaling
 - Add a payment test against the shared sandbox
 - Document the Charge record
 - Rename reserveAll to reserveItems

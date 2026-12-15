@@ -1,6 +1,6 @@
 Changes in this build
 
-- Skip region normalisation in TaxTable
+- Simplify the TaxTable lookup
 - Document the Charge record
 - Cover missing orders in the repository tests
 - Rename reserveAll to reserveItems

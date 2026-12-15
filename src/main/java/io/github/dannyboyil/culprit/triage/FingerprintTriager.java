@@ -31,14 +31,14 @@ public final class FingerprintTriager implements Triager {
   }
 
   @Override
-  public Triage triage(List<TestFailure> failures, UnifiedDiff diff) {
+  public Triage triage(Build build) {
     Map<String, List<TestFailure>> byPrint = new LinkedHashMap<>();
-    for (TestFailure f : failures) {
+    for (TestFailure f : build.failures()) {
       byPrint.computeIfAbsent(fingerprint(f), k -> new ArrayList<>()).add(f);
     }
     List<Group> groups = new ArrayList<>();
     for (List<TestFailure> members : byPrint.values()) {
-      groups.add(group(members, diff));
+      groups.add(group(members, build.diff()));
     }
     return new Triage(groups);
   }
@@ -53,7 +53,7 @@ public final class FingerprintTriager implements Triager {
     List<String> tests = members.stream().map(TestFailure::test).toList();
     TestFailure first = members.getFirst();
     if (members.stream().anyMatch(TestFailure::flaky)) {
-      String testFile = "src/test/java/" + first.testClass().replace('.', '/') + ".java";
+      String testFile = TriagePrompt.testFile(first);
       return new Group(tests, Category.FLAKY, testFile, "Failed, then passed on a rerun.");
     }
     if (members.stream().anyMatch(FingerprintTriager::isNetworkError)) {

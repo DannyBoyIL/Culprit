@@ -43,7 +43,7 @@
       "files": [
         "src/main/java/shop/Money.java"
       ],
-      "message": "Truncate amounts to cents to match the ledger export",
+      "message": "Simplify Money scaling",
       "summary": "Money rounds down instead of half-up, so tax and totals lose a cent.",
       "edits": [
         {
@@ -97,7 +97,7 @@
       "files": [
         "src/main/java/shop/PaymentClient.java"
       ],
-      "message": "Send gateway amounts in minor units",
+      "message": "Refactor the gateway request body",
       "summary": "The client sends the amount in cents while the gateway expects a decimal amount.",
       "edits": [
         {
@@ -115,7 +115,7 @@
       "files": [
         "src/main/java/shop/PaymentClient.java"
       ],
-      "message": "Handle 402 like 201 for gateway v2",
+      "message": "Merge the gateway response cases",
       "summary": "A declined charge (402) is parsed as a success, so the decline is lost and the missing id breaks parsing.",
       "edits": [
         {
@@ -283,7 +283,7 @@
       "files": [
         "src/main/java/shop/TaxTable.java"
       ],
-      "message": "Skip region normalisation in TaxTable",
+      "message": "Simplify the TaxTable lookup",
       "summary": "Region codes are no longer upper-cased, so lower-case codes are unknown.",
       "edits": [
         {
@@ -301,7 +301,7 @@
       "files": [
         "src/main/java/shop/OrderRepository.java"
       ],
-      "message": "Use the index order for customer order lookups",
+      "message": "Tidy the customer order query",
       "summary": "A customer's orders come back oldest first.",
       "edits": [
         {

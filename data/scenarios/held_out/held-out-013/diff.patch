@@ -1,7 +1,7 @@
 Changes in this build
 
 - Note the tax-rate review
-- Skip region normalisation in TaxTable
+- Simplify the TaxTable lookup
 - Rename the item insert statement
 - Simplify the decline path in checkout
 

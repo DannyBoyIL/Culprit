@@ -1,6 +1,6 @@
 Changes in this build
 
-- Use the index order for customer order lookups
+- Tidy the customer order query
 - Rename the item insert statement
 - Document Inventory.add
 

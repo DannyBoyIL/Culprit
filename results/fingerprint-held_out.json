@@ -1,0 +1,564 @@
+{
+  "triager" : "fingerprint",
+  "split" : "held_out",
+  "score" : {
+    "scenarios" : 20,
+    "faults" : 39,
+    "pairPrecision" : 1.0,
+    "pairRecall" : 0.952,
+    "pairF1" : 0.976,
+    "categoryAccuracy" : 0.744,
+    "culpritHitAt1" : 0.833,
+    "misses" : [ {
+      "scenario" : "held-out-005",
+      "fault" : "invoice-dir-missing",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "held-out-006",
+      "fault" : "eu-rate-raised-tests-stale",
+      "what" : "category",
+      "expected" : "TEST_BUG",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "held-out-006",
+      "fault" : "eu-rate-raised-tests-stale",
+      "what" : "culprit",
+      "expected" : "src/test/java/shop/TaxTableTest.java,src/test/java/shop/PricingServiceTest.java",
+      "got" : "null"
+    }, {
+      "scenario" : "held-out-009",
+      "fault" : "eu-rate-raised-tests-stale",
+      "what" : "category",
+      "expected" : "TEST_BUG",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "held-out-009",
+      "fault" : "eu-rate-raised-tests-stale",
+      "what" : "culprit",
+      "expected" : "src/test/java/shop/TaxTableTest.java,src/test/java/shop/PricingServiceTest.java",
+      "got" : "null"
+    }, {
+      "scenario" : "held-out-010",
+      "fault" : "eu-rate-raised-tests-stale",
+      "what" : "category",
+      "expected" : "TEST_BUG",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "held-out-010",
+      "fault" : "eu-rate-raised-tests-stale",
+      "what" : "culprit",
+      "expected" : "src/test/java/shop/TaxTableTest.java,src/test/java/shop/PricingServiceTest.java",
+      "got" : "null"
+    }, {
+      "scenario" : "held-out-012",
+      "fault" : "invoice-dir-missing",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "held-out-015",
+      "fault" : "invoice-dir-missing",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "held-out-017",
+      "fault" : "eu-rate-raised-tests-stale",
+      "what" : "category",
+      "expected" : "TEST_BUG",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "held-out-017",
+      "fault" : "eu-rate-raised-tests-stale",
+      "what" : "culprit",
+      "expected" : "src/test/java/shop/TaxTableTest.java,src/test/java/shop/PricingServiceTest.java",
+      "got" : "null"
+    }, {
+      "scenario" : "held-out-017",
+      "fault" : "invoice-dir-missing",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "held-out-018",
+      "fault" : "invoice-dir-missing",
+      "what" : "category",
+      "expected" : "ENVIRONMENT",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "held-out-019",
+      "fault" : "eu-rate-raised-tests-stale",
+      "what" : "category",
+      "expected" : "TEST_BUG",
+      "got" : "PRODUCT_BUG"
+    }, {
+      "scenario" : "held-out-019",
+      "fault" : "eu-rate-raised-tests-stale",
+      "what" : "culprit",
+      "expected" : "src/test/java/shop/TaxTableTest.java,src/test/java/shop/PricingServiceTest.java",
+      "got" : "null"
+    } ]
+  },
+  "usage" : {
+    "modelCalls" : 0,
+    "toolCalls" : 0,
+    "inputTokens" : 0,
+    "outputTokens" : 0,
+    "fallbacks" : 0
+  },
+  "usd" : 0.0,
+  "answers" : {
+    "held-out-001" : {
+      "groups" : [ {
+        "tests" : [ "shop.OrderRepositoryTest#findingAMissingOrderFails" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/OrderRepositoryTest.java",
+        "explanation" : "1 test(s) fail with AssertionError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-002" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#updatingAMissingOrderFails", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "A service the tests need could not be reached."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-003" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-004" : {
+      "groups" : [ {
+        "tests" : [ "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-005" : {
+      "groups" : [ {
+        "tests" : [ "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with UncheckedIOException in shop.InvoiceExporter.export."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-006" : {
+      "groups" : [ {
+        "tests" : [ "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-007" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#updatingAMissingOrderFails", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "A service the tests need could not be reached."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "1 test(s) fail with AssertionError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-008" : {
+      "groups" : [ {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-009" : {
+      "groups" : [ {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-010" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#updatingAMissingOrderFails", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "A service the tests need could not be reached."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-011" : {
+      "groups" : [ {
+        "tests" : [ "shop.OrderRepositoryTest#findingAMissingOrderFails" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/OrderRepositoryTest.java",
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/TaxTable.java",
+        "explanation" : "1 test(s) fail with IllegalArgumentException in shop.TaxTable.rateFor."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-012" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with UncheckedIOException in shop.InvoiceExporter.export."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-013" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/TaxTable.java",
+        "explanation" : "1 test(s) fail with IllegalArgumentException in shop.TaxTable.rateFor."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-014" : {
+      "groups" : [ {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.OrderRepositoryTest#findingAMissingOrderFails" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/OrderRepositoryTest.java",
+        "explanation" : "1 test(s) fail with AssertionError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-015" : {
+      "groups" : [ {
+        "tests" : [ "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with UncheckedIOException in shop.InvoiceExporter.export."
+      }, {
+        "tests" : [ "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-016" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-017" : {
+      "groups" : [ {
+        "tests" : [ "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with UncheckedIOException in shop.InvoiceExporter.export."
+      }, {
+        "tests" : [ "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/OrderRepository.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-018" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#anItemOutOfStockChargesNothing", "shop.CheckoutServiceTest#chargesTheTotalAndSavesAPaidOrder", "shop.CheckoutServiceTest#reservesTheStock", "shop.CheckoutServiceTest#theReceiptCarriesTheChargeId", "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder", "shop.OrderRepositoryTest#savesAndFindsAnOrder", "shop.OrderRepositoryTest#updatingAMissingOrderFails", "shop.OrderRepositoryTest#findsACustomersOrdersNewestFirst", "shop.OrderRepositoryTest#savesTheItemsWithTheirPrices", "shop.OrderRepositoryTest#countsOrdersByStatus", "shop.OrderRepositoryTest#updatesTheStatus" ],
+        "category" : "ENVIRONMENT",
+        "suspectFile" : null,
+        "explanation" : "A service the tests need could not be reached."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesToTheConfiguredInvoiceDirectory" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with UncheckedIOException in shop.InvoiceExporter.export."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/TaxTable.java",
+        "explanation" : "1 test(s) fail with IllegalArgumentException in shop.TaxTable.rateFor."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-019" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#aDeclinedPaymentReleasesTheStockAndCancelsTheOrder" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/CheckoutService.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.OrderRepositoryTest#findingAMissingOrderFails" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/OrderRepositoryTest.java",
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.PricingServiceTest#totalOfALargeEuOrderWithACoupon" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.TaxTableTest#acceptsLowerCaseRegionCodes" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : null,
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    },
+    "held-out-020" : {
+      "groups" : [ {
+        "tests" : [ "shop.CheckoutServiceTest#checksOutThroughTheSharedSandbox" ],
+        "category" : "FLAKY",
+        "suspectFile" : "src/test/java/shop/CheckoutServiceTest.java",
+        "explanation" : "Failed, then passed on a rerun."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#theInvoiceIsDatedToday(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "1 test(s) fail with AssertionFailedError."
+      }, {
+        "tests" : [ "shop.InvoiceExporterTest#writesOneLinePerItemAndTheTotals(Path)" ],
+        "category" : "PRODUCT_BUG",
+        "suspectFile" : "src/main/java/shop/InvoiceExporter.java",
+        "explanation" : "1 test(s) fail with AssertionError."
+      }, {
+        "tests" : [ "shop.OrderRepositoryTest#findingAMissingOrderFails" ],
+        "category" : "TEST_BUG",
+        "suspectFile" : "src/test/java/shop/OrderRepositoryTest.java",
+        "explanation" : "1 test(s) fail with AssertionError."
+      } ],
+      "usage" : {
+        "modelCalls" : 0,
+        "toolCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "fallbacks" : 0
+      }
+    }
+  }
+}

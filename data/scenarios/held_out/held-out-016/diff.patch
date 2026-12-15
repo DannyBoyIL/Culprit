@@ -1,7 +1,7 @@
 Changes in this build
 
 - Simplify the decline path in checkout
-- Use the index order for customer order lookups
+- Tidy the customer order query
 - Share the CSV separator constant
 - Document the Charge record
 
