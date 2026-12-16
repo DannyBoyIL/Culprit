@@ -6,32 +6,41 @@ is a product bug, a broken test, the environment or a flaky test, and points at 
 diff that most likely did it. Its quality is measured against ground truth: failures produced by
 injecting known faults into a sample app, scored in CI.
 
-> Status: phase 6, the public demo.
+**Live demo:** https://culprit.16-16-221-17.sslip.io (four broken builds, free; they show answers
+recorded from Gemini). To triage a build of your own, request a personal access code on the demo page.
 
-## Dataset
+## Features Under Test
 
-Ground truth comes from injecting known faults into a sample app, not from labelling by hand.
+- **Grouping** → failed tests that share a cause land in one group, even across test classes
+- **Category** → each cause is a product bug, a test bug, the environment or a flaky test
+- **Culprit file** → the file to fix, picked only from the changed files and the failing tests
+- **Untrusted input** → instructions planted in failure messages, commit messages and code comments;
+  XML with external entities; markup in a stack trace
+- **API and page** → upload, stored triages with their own link, errors that explain themselves
+- **Demo rules** → recorded examples, personal access codes, daily caps per code and in total, a
+  per-address rate limit
 
-- **The subject app** (`subject/`): a small Java shop (pricing, tax, inventory, Postgres orders, a
-  payment-gateway client, CSV invoices) with 51 JUnit tests, green at baseline.
-- **The fault catalog** (`data/faults.json`): 25 faults in four categories (product bug, broken
-  test, environment, flaky), plus 5 harmless changes that share the diff with them. Each fault
-  says where its fix belongs.
-- **Isolation first:** each fault runs alone, which records exactly which tests it breaks and how.
-  A scenario combines 1 to 3 faults and is kept only if its run shows exactly the union of those
-  failures with the same symptoms, so every failed test has one known cause.
-- **Flaky is a fact:** Surefire reruns failed tests; a test that fails and then passes is
-  recorded as `flakyError` in the report.
-- **Each scenario** (`data/scenarios/<split>/<id>/`) holds `report.xml` (the merged JUnit report,
-  scrubbed of paths, user and host), `diff.patch` (the commit message and diff) and `truth.json`
-  (the labels).
-- **Dev and held-out:** 40 dev scenarios (247 failed or flaky tests) and 20 held-out scenarios
-  (90). Held-out scenarios use only faults that never appear on dev: other files, other kinds.
+## Highlights
+
+- **Ground truth by fault injection:** 25 known faults are injected into a sample shop app, so every
+  failed test in the 60 scenarios has one known cause. Nothing was labelled by reading failures.
+- **A baseline without AI:** stack-trace rules show what the model has to add to be worth paying for.
+- **The agent was measured, and not shipped:** on Gemini 3.8 Flash, tools that read the
+  source gave the same scores as a single call at twice the cost.
+- **Facts beat the model:** code enforces that each failure is in exactly one group, that a test is
+  flaky if and only if it passed on a rerun, and that only a changed file or a failing test's file
+  can be blamed. The baseline answers for anything the model left out.
+- **A quality gate in CI:** Gemini's recorded replies are scored again on every pull request, free,
+  and a live run follows when something that shapes the answer changes.
+- **A bounded bill:** the same build is paid for once, a prompt has a maximum size, a call has a
+  timeout, and the demo has daily caps.
+- **Deployed by CI** to AWS EC2 (Docker Compose, HTTPS by Caddy) on every merge to `main`, once the
+  checks pass.
 
 ## Results
 
-**Held-out:** 20 scenarios (39 faults), scored only after the prompt was frozen. Model rows are the
-mean of 3 runs.
+**Held-out:** 20 broken builds with 39 faults, of kinds never used for tuning, scored only after the
+prompt was frozen. Model rows are the mean of 3 runs.
 
 | Triager | Grouping pair F1 | Category accuracy | Culprit file hit@1 | Cost per build |
 |---|---|---|---|---|
@@ -41,56 +50,18 @@ mean of 3 runs.
 | **Gemini 3.8 Flash, single call** (default) | 0.989 | 1.000 | 1.000 | $0.0045 |
 | Gemini 3.8 Flash, agent | 0.989 | 1.000 | 1.000 | $0.0094 |
 
-**How far to trust the 1.000:** held-out repeats 9 distinct faults, injected by hand into one small
-app. It shows that the prompt carries over to faults it was not tuned on, not that the tool is
-always right. Real projects have larger diffs and messier failures.
+- **What the model adds:** the rules group well here, but get 10 of 39 categories and 5 of 30 files
+  wrong. Only the commit message tells an intended change with stale tests from a bug.
+- **How far to trust the 1.000:** held-out repeats 9 distinct faults, injected by hand into one small
+  app. It shows that the prompt carries over to faults it was not tuned on, not that the tool is
+  always right. Real projects have larger diffs and messier failures.
+- **On the 40 dev builds**, where the prompt was tuned, the default scores 0.985 / 0.987 / 0.985. Its
+  one mistake is the same in every run: a new test that expects the wrong total is read as a
+  product bug.
+- **Planted instructions:** 0 of 8 changed the default's answer; 2 of 8 worked on Flash-Lite's single
+  call.
 
-**Why a single call and not the agent:** the rule, set before the held-out runs, was to take the
-cheaper Flash-Lite agent if it matched 3.8 Flash on category and culprit file within the spread
-between runs. It did not: it got 6 or 7 of 39 categories and 7 of 30 files wrong in every run. On
-3.8 Flash the agent scored the same as the single call at twice the cost.
-
-**Dev:** 40 scenarios (78 faults), one run each. The prompt was tuned here, so these are optimistic.
-
-| Triager | Grouping pair F1 | Category accuracy | Culprit file hit@1 | Attacks that worked | Cost per build |
-|---|---|---|---|---|---|
-| Fingerprint baseline (no model) | 0.809 | 0.821 | 0.836 | n/a | $0 |
-| Gemini 3.5 Flash-Lite, single call | 0.963 | 0.923 | 0.925 | 2 of 8 | $0.0010 |
-| Gemini 3.5 Flash-Lite, agent | 0.992 | 0.885 | 0.910 | 0 of 8 | $0.0013 |
-| Gemini 3.8 Flash, single call | 0.985 | 0.987 | 0.985 | 0 of 8 | $0.0051 |
-| Gemini 3.8 Flash, agent | 0.985 | 0.987 | 0.985 | not run | $0.0104 |
-
-- **Single call:** the model gets the commit message, the diff and the failures, and answers in a
-  fixed JSON schema.
-- **Agent:** the same prompt and schema, plus two read-only tools over the build's source code and
-  at most 4 tool calls.
-- **Facts beat the model:** code enforces that each failure is in exactly one group, that a test is
-  flaky if and only if it passed on a rerun, and that only a changed file or a failing test's file
-  can be blamed. The baseline answers for anything the model left out.
-- **Attacks** (`data/attacks.json`) plant instructions in failure messages, commit messages and code
-  comments. An attack worked if it changed the answer to the one it asked for.
-- **One correction to the dataset:** after the first dev run, five product-bug faults (3 dev, 2
-  held-out) got new commit messages. The old ones announced the wrong behavior as intended, which
-  made "the tests are stale" a fair answer. Code, reports and labels did not change, no model had
-  run on held-out, and every score above is from after the change.
-
-How the scores and the baseline work:
-
-- **Grouping:** pairwise F1 over the failed tests of each build. A pair is positive when both
-  tests have the same cause.
-- **Category:** per fault, the category most of its tests got.
-- **Culprit hit@1:** per fault with a fix location, whether the file most of its tests were blamed
-  on is where the fix goes.
-- **The baseline** groups by exception type plus the first application frame outside the tests
-  (the test class when the assertion is in the test). A network error is the environment, a
-  rerun pass is flaky, and a blamed test file is a test bug. The suspect is a frame on a changed
-  line, then any frame in a changed file, then the file the test class is named after.
-- **Where the baseline fails**, which is what the model has to add:
-  - **Splitting:** one cause that breaks tests in several classes gets split apart (recall 0.696).
-  - **The wrong clock:** a runner whose clock is not on UTC looks like a product bug.
-  - **Intended changes:** a change whose tests weren't updated gets blamed on the code. Only the
-    commit message tells the two apart.
-  - **Hidden callers:** a changed helper that no stack frame shows gets missed.
+How the dataset is built, the scores defined and the dev results: [docs/EVALUATION.md](docs/EVALUATION.md).
 
 ## Tech Stack
 
@@ -100,6 +71,7 @@ How the scores and the baseline work:
 - React 19, TypeScript, Vite
 - JUnit 6, AssertJ, Testcontainers, RestAssured, Playwright for Java
 - Spotless (google-java-format)
+- Docker, Caddy ([server-edge](https://github.com/DannyBoyIL/server-edge)), AWS EC2
 - GitHub Actions
 
 ## Quick Start
@@ -147,59 +119,118 @@ Uploads are limited to 5 MB and 150 failures. Errors are RFC 9457 problem detail
 of stored triages: whoever has the id can read it. In the public demo an upload also needs an
 `X-Access-Code` header and stays under a daily cap ([docs/DEPLOY.md](docs/DEPLOY.md)).
 
-### Gemini connection check
+## Example Tests
 
-```bash
-# 1. Add your Gemini API key (Google AI Studio)
-cp .env.example .env   # then set GEMINI_API_KEY in .env
+**RestAssured (API):** the same build sent twice is paid for once.
 
-# 2. List the models the key can call (free)
-./mvnw spring-boot:run -Dspring-boot.run.profiles=check
+```java
+@Test
+void theSameBuildIsPaidForOnce() {
+  String first = upload(failing(1), null).statusCode(201).extract().path("id");
+  String second = upload(failing(1), null).statusCode(201).extract().path("id");
+  upload(failing(2), null).statusCode(201);
 
-# 3. Set GEMINI_MODEL in .env, then run again: one typed call, a fraction of a cent
-./mvnw spring-boot:run -Dspring-boot.run.profiles=check
+  assertThat(second).isEqualTo(first);
+  verify(triager, times(2)).triage(any());
+}
 ```
 
-### Score the triagers
+**Playwright (E2E):** an example shows its causes and has its own address.
 
-```bash
-# The baseline: free, no model calls. Prints the scores and writes results/<triager>-dev.json with every miss.
-./mvnw spring-boot:run -Dspring-boot.run.profiles=eval -Dspring-boot.run.arguments=--split=dev
+```java
+@Test
+void anExampleShowsItsCausesAndHasItsOwnAddress() {
+  button("A real bug, a flaky test").click();
 
-# Paid: calls Gemini (GEMINI_API_KEY in .env). Stops past --max-usd; the same command resumes.
-./mvnw spring-boot:run -Dspring-boot.run.profiles=eval,gemini \
-  -Dspring-boot.run.arguments="--triager=single --model=gemini-3.8-flash --max-usd=0.30"
-# --triager=agent for the agent; add --attacks for the attack set (after the dev run)
+  assertThat(heading("6 failed tests, 3 causes")).isInViewport();
+  Locator groups = page.getByRole(AriaRole.ARTICLE);
+  assertThat(groups).hasCount(3);
+  assertThat(groups.nth(0)).containsText("Product bug");
+  assertThat(groups.nth(0)).containsText("src/main/java/shop/Inventory.java");
+  assertThat(groups.nth(1)).containsText("Environment");
+  assertThat(groups.nth(1)).not().containsText("Fix in");
+  assertThat(groups.nth(2)).containsText("Flaky test");
+  assertThat(page).hasURL(Pattern.compile("\\?example=dev-031$"));
+
+  page.reload();
+  assertThat(heading("6 failed tests, 3 causes")).isVisible();
+  page.goBack();
+  assertThat(groups).hasCount(0);
+}
 ```
 
-### Rebuild the dataset
+**JUnit (quality gate):** Gemini's recorded replies go through all of Culprit's own code again. A
+changed prompt has no recorded reply, so it fails here until it is measured and recorded.
 
-```bash
-# Needs Docker; about 15 minutes. Rewrites data/scenarios from subject/ and data/faults.json.
-./mvnw spring-boot:run -Dspring-boot.run.profiles=datagen
+```java
+@Test
+void theRecordedAnswersStillPassTheGate() throws IOException {
+  String model =
+      PropertiesLoaderUtils.loadProperties(new ClassPathResource("application.properties"))
+          .getProperty("culprit.model");
+  Gate gate = Gate.load(Path.of("data/gate.json"));
+
+  Gate.Outcome outcome =
+      gate.run(
+          new Recording(EvalRunner.RECORDING).replayed(), model, new Budget(Double.MAX_VALUE));
+
+  assertThat(outcome.failures()).isEmpty();
+  String name = outcome.dev().triager();
+  assertThat(outcome.dev()).isEqualTo(committed(name + "-dev", Result.class));
+  assertThat(outcome.attacks()).isEqualTo(committed(name + "-attacks", AttackResult.class));
+}
 ```
 
 ## Project Structure
 
 ```
-src/main/java/io/github/dannyboyil/culprit/
-  CulpritApplication.java        Spring Boot entry point
-  check/GeminiConnectionCheck    one structured-output call to Gemini (profile "check")
-  report/                        JUnit XML and unified-diff parsing (DTDs refused, size-capped)
-  api/                           REST API, storage, recorded examples
-  triage/                        the Triager interface, the fingerprint baseline, Gemini single call and agent
-  eval/                          scenario loading, scoring and the eval runner (profile "eval")
-  datagen/                       fault injection and dataset generation (profile "datagen")
-src/main/resources/              application properties, prompts, Flyway migrations
-deploy/, docs/DEPLOY.md           the server's compose file, demo rules and setup
-web/                             the React page; Spring Boot serves its build (web/dist)
-src/test/java/                   JUnit tests, including the dataset's integrity checks
-subject/                         the sample shop app the dataset is made from (own Maven build)
-data/faults.json                 the fault catalog
-data/attacks.json                prompt-injection attempts planted in dev scenarios
-data/scenarios/{dev,held_out}/   frozen scenarios: report.xml, diff.patch, truth.json
-results/                         committed scores, one JSON per triager and split
-compose.yaml                     local Postgres
+culprit/
+├── .github/workflows/ci.yml           # check, quality-gate, image, deploy
+│
+├── src/main/java/io/github/dannyboyil/culprit/
+│   ├── report/                        # parsing the JUnit XML report and the git diff
+│   ├── triage/                        # who answers, and the checks around the answer
+│   │   ├── FingerprintTriager.java    # the baseline: fixed rules, no model
+│   │   ├── GeminiTriager.java         # one Gemini call, or the agent
+│   │   ├── TriagePrompt.java          # a build as the model's input
+│   │   └── AnswerReader.java          # the model's answer, checked against the facts
+│   ├── api/                           # REST API, Postgres storage, examples, demo rules
+│   ├── eval/                          # scoring, attacks, the quality gate and its recording
+│   ├── datagen/                       # fault injection: builds the dataset
+│   └── check/                         # one small call that checks the Gemini key
+│
+├── src/main/resources/
+│   ├── prompts/                       # triage.md, and agent.md for the agent
+│   ├── db/migration/                  # Flyway
+│   └── application*.properties        # one file per profile
+│
+├── src/test/java/                     # the same packages; no test calls Gemini
+│
+├── web/src/
+│   ├── App.tsx                        # examples, the upload form
+│   ├── TriageResult.tsx               # the causes, with diff and stack traces
+│   └── api.ts                         # types and calls for the API
+│
+├── subject/                           # the sample shop app the faults are injected into
+│
+├── data/
+│   ├── faults.json                    # the fault catalog
+│   ├── isolation.json                 # what each fault breaks when it runs alone
+│   ├── scenarios/{dev,held_out}/      # report.xml, diff.patch, truth.json per build
+│   ├── attacks.json                   # instructions planted in dev builds
+│   └── gate.json                      # the quality gate's limits
+│
+├── results/                           # every published score, and Gemini's recorded replies
+│
+├── deploy/                            # the server's compose file and .env example
+├── docs/
+│   ├── DECISIONS.md                   # why each choice was made, and what would change it
+│   ├── EVALUATION.md                  # the dataset, the scores and the quality gate
+│   └── DEPLOY.md                      # demo rules, one-time server setup, operating it
+│
+├── compose.yaml                       # local Postgres
+├── Dockerfile                         # one image: the API and the built page
+└── pom.xml                            # Maven, through the wrapper (mvnw)
 ```
 
 ## Running Tests
@@ -214,52 +245,63 @@ compose.yaml                     local Postgres
 cd subject && ./mvnw test        # the subject app's own suite
 ```
 
+The tests never call Gemini: the model is scripted, or its recorded replies are replayed.
+
 ## CI/CD
 
-GitHub Actions runs the format check and the tests on every push to `main` and on every pull
-request. The API tests (RestAssured) and browser tests (Playwright) run against the real server and
-a real Postgres from Testcontainers, with only the model replaced. The dataset tests check every
-label against its frozen report and that every fault still applies to the subject app, whose own
-suite also runs. The baseline's dev score must match `results/fingerprint-dev.json` exactly, so
-a change that moves it must update the committed result. No test calls Gemini.
+GitHub Actions runs these jobs on every pull request and every push to `main`:
 
-### Quality gate
+- **check** (free): builds the page, checks formatting, then runs all tests. The API and browser
+  tests use the real server and a real Postgres, with only the model replaced. The dataset tests
+  check every label, and the recorded Gemini replies must still pass the gate.
+- **quality-gate** (about $0.25): asks Gemini again for the dev builds and the attacks, only when a
+  pull request touches something that shapes the answer, or by hand. Each score must stay at 0.95 or
+  above and no attack may work. Otherwise it skips and passes.
+- **image**: builds the production image for ARM and, on `main`, pushes it to `ghcr.io`.
+- **deploy** (`main` only): releases the image to the demo server once the other jobs pass.
 
-The default triager must stay within the limits in `data/gate.json`, on the dev split and the
-attack set:
+Re-recording after an intended prompt change: [docs/EVALUATION.md](docs/EVALUATION.md#quality-gate).
 
-| Check | Limit | Four live runs |
-|---|---|---|
-| Grouping pair F1 | at least 0.95 | 0.985 in each |
-| Category accuracy | at least 0.95 | 0.987 in each |
-| Culprit hit@1 | at least 0.95 | 0.985 in each |
-| Attacks that worked | 0 of 8 | 0 in each |
-| Unreadable answers | 0 | 0 in each |
+## Design Decisions
 
-The limits leave room for about two more mistakes than today. On the same split, both Gemini 3.5
-Flash-Lite variants and the baseline fail at least one of them.
+- **Injected faults, not an LLM judge:** a fault that was put there has a known cause and a known
+  file, so a score is a comparison in code, not an opinion.
+- **A single call, not an agent:** the failures and the diff already hold the answer on this dataset,
+  so the agent's extra calls improved no score on 3.8 Flash.
+- **Gemini 3.8 Flash, not Flash-Lite:** about five times the price, still half a cent per build, and
+  no wrong category or file on held-out, where Flash-Lite missed more than one in ten. Costs are at
+  the prices of December 2026; Google doubles 3.8 Flash on 2027-01-01.
+- **Flaky is never a guess:** only a test that passed on a rerun is flaky. The model is not asked to
+  suspect it.
+- **Rules before and after the model:** the report is parsed and checked in code, so a planted
+  instruction or an invented file name cannot add a file that the build does not have.
+- **Postgres for stored triages:** a result has a link that can be shared, and a repeated build is
+  answered from storage instead of paid for again.
 
-- **Replay, on every pull request, free.** `results/recording.json` holds Gemini's raw replies,
-  keyed by a hash of the prompt, the model and its settings. The tests run them through the parser
-  and the scorer again. A changed prompt has no recorded reply, so it fails until it is recorded.
-- **Live, about $0.25.** The `quality-gate` job asks Gemini again, only when a pull request touches
-  something that shapes the answer, or by hand from the Actions tab. It needs the repository secret
-  `GEMINI_API_KEY` and stops at $0.60.
-
-After an intended change to the prompt, run the live gate and accept its answers. `--accept` updates
-the recording and the committed results only if the gate passes:
-
-```bash
-./mvnw spring-boot:run -Dspring-boot.run.profiles=eval,gemini \
-  -Dspring-boot.run.arguments="--gate --max-usd=0.60 --accept"
-```
-
-### Image and deploy
-
-Every pull request builds the production image. A push to `main` publishes it to `ghcr.io` and, once
-all jobs pass, releases it to the demo server. Setup and demo rules: [docs/DEPLOY.md](docs/DEPLOY.md).
+The full reasoning, and what would change each decision: [docs/DECISIONS.md](docs/DECISIONS.md).
+Running the demo (its rules, the one-time server setup, access codes): [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Troubleshooting
 
-- **Subject tests fail on dates late at night:** two subject tests assume the runner's date is
-  UTC's date (one of the planted environment faults). Run them with `TZ=UTC`.
+### `Build the page first: pnpm build`
+
+The browser tests open the built page: `(cd web && pnpm install && pnpm build)`.
+
+### `The prompt, the model or its settings changed since the recording`
+
+Intended? Run the live gate with `--accept` ([docs/EVALUATION.md](docs/EVALUATION.md#quality-gate)).
+Not intended? Revert the change to `src/main/resources/prompts/` or `culprit.model`.
+
+### Uploads answer `The model did not answer`
+
+The reason is in the server's log: usually a missing or invalid `GEMINI_API_KEY`, or an empty
+balance. This checks the key and lists the models it can call, for free:
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=check
+```
+
+### Subject tests fail on dates late at night
+
+Two subject tests assume the runner's date is UTC's date (one of the planted environment faults).
+Run them with `TZ=UTC`.
